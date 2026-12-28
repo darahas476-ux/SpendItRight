@@ -177,13 +177,11 @@ class CampaignEngine:
 
     def _memo(self, r, posts: int, pinned: bool = False):
         pct_vs = ((r["pred_mid"] / max(r["baseline_views"], 1)) - 1) * 100
-        drivers = self.shap.get(r["creator_id"], [])
-        top_txt = f" Top LightGBM SHAP adjustment: {drivers[0]['factor']} ({drivers[0]['impact_log']:+.2f} log)." if drivers else ""
-        pin_txt = "Pinned by manager. " if pinned else ""
-        fit_note = "Direct category & topic fit for this brief." if r["category"].lower() in ("howto & style", "science & technology", "sports", "education") else "Backed for campus/youth demographic reach and cost efficiency."
+        pin_txt = "Pinned · " if pinned else ""
+        fit_note = "Direct topic fit" if r["category"].lower() in ("howto & style", "science & technology", "sports", "education") else "Broad youth reach & cost efficiency"
         if r["audit_status"] == "review_recommended":
-            return f"{pin_txt}Capped at 1 cautious test post. {fit_note} Forecast sits {pct_vs:+.0f}% vs recent baseline with prior variance worth checking.{top_txt}"
-        return f"{pin_txt}Back for {posts} post{'s' if posts > 1 else ''}. {fit_note} Forecast sits {pct_vs:+.0f}% vs recent baseline in a {r['trend_label']} niche ({r['pred_eng_pct']:.1f}% est. like rate).{top_txt}"
+            return f"{pin_txt}Capped at 1 test post (prior variance) · {fit_note} · Forecast {pct_vs:+.0f}% vs recent avg."
+        return f"{pin_txt}{fit_note} · Forecast {pct_vs:+.0f}% vs recent avg."
 
     def build_plan(self, goal: str, budget: int, objective: str = "views", exclude_flagged: bool = False,
                    exclude_ids=None, pinned_ids=None, brand_profile: dict = None, prev: dict = None):
