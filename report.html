@@ -175,7 +175,7 @@
       <ul class="small">
         <li><strong>Public source:</strong> Kaggle <code>rsrishav/youtube-trending-video-dataset</code> (<code>IN_youtube_trending_data.csv</code>), Indian YouTube videos.</li>
         <li><strong>Continuous window:</strong> Filtered strictly <code>&lt; 2024-04-16</code> to exclude the Apr 2024–Dec 2026 dataset gap.</li>
-        <li><strong>Deduplication &amp; history:</strong> Kept latest snapshot per <code>video_id</code>; kept creators with ≥8 posts and ≥1 prior post → <strong>58,517 posts, 1,438 creators</strong>.</li>
+        <li><strong>Deduplication &amp; history:</strong> Kept latest snapshot per <code>video_id</code>; kept creators with ≥8 posts and ≥1 prior post → <strong>59,955 cleaned -> 58,517 modeled posts, 1,438 creators</strong>.</li>
         <li><strong>Zero-overlap split (verified):</strong> Train max <code>2023-07-25 15:24:40 UTC</code> &lt; Test min <code>2023-07-25 15:30:00 UTC</code> (14,140 test posts; 155 full train weeks, 38 full test weeks).</li>
       </ul>
     </div>
@@ -220,7 +220,7 @@
   <div class="grid2" style="margin-bottom:10pt">
     <div class="card">
       <div class="eyebrow" style="margin-bottom:4pt">Explicit Disagreement Resolution Policy</div>
-      <p class="small muted" style="margin:0 0 5pt">We detected <strong>113 real agent-disagreement creators</strong> (rising category + <code>review_recommended</code> flag). Rather than silently dropping or blindly spending:</p>
+      <p class="small muted" style="margin:0 0 5pt">We detected <strong>80 real agent-disagreement creators (trend_score > 0.03)</strong> (rising category + <code>review_recommended</code> flag). Rather than silently dropping or blindly spending:</p>
       <ul class="small">
         <li><strong>Rising topic + Review flag:</strong> Keep eligible, apply <strong>0.85× trust discount</strong>, cap allocation to <strong>1 test post max</strong>, and display a neutral amber disagreement callout explaining why.</li>
         <li><strong>Strong history + Declining topic:</strong> Down-weight mildly via damped <code>0.15×</code> trend multiplier; still chosen if cost/expected-view dominates.</li>
@@ -236,7 +236,7 @@
         s.t. Σ x[i,k] · price[i] ≤ Budget<br/>
         &nbsp;&nbsp;&nbsp;&nbsp; γ = [1.00, 0.88, 0.78],  spend[i] ≤ 0.28 · Budget
       </div>
-      <p class="small muted" style="margin:0">Where <code>m[i]</code> swaps between <strong>predicted views</strong> and <strong>predicted likes (views × eng_rate)</strong> when the manager changes objective. Solves globally in &lt;40 ms.</p>
+      <p class="small muted" style="margin:0">Where <code>m[i]</code> swaps between <strong>predicted views</strong> and <strong>predicted likes (views × eng_rate)</strong> when the manager changes objective. Solves globally in ~254-831 ms (3s time limit).</p>
     </div>
   </div>
 
@@ -353,7 +353,7 @@
       <table>
         <thead><tr><th>Budget</th><th>Co-Pilot (Real)</th><th>Top-Reach</th><th>Lift</th></tr></thead>
         <tbody>
-          <tr><td>₹10.0L†</td><td>23.88M (5)</td><td>4.53M (5)</td><td>+426.8%†</td></tr>
+          <tr><td>₹10.0L (smooth CPM)</td><td>141.96M (8)</td><td>77.95M (5)</td><td>+82.1%</td></tr>
           <tr class="best"><td>₹6.0L</td><td>4.16M (4)</td><td>3.30M (4)</td><td>+26.1%</td></tr>
           <tr class="best"><td>₹4.0L</td><td>2.29M (4)</td><td>1.51M (4)</td><td>+51.4%</td></tr>
         </tbody>
@@ -422,7 +422,7 @@
       <thead><tr><th style="width:23%">Scenario Tested</th><th style="width:65%">Verified Live Output</th><th style="width:12%">Status</th></tr></thead>
       <tbody>
         <tr><td><strong>1. Health &amp; Key Ping</strong></td><td><code>1,438 creators</code> loaded · <code>gemini: True</code> (<code>gemini-3.5-flash-lite</code> live ping OK)</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
-        <tr><td><strong>2. Vague Goal Intake</strong></td><td>Asked natural INR clarifying Q (budget + reach vs engagement) with options <code>₹3L / ₹5L / ₹10L</code></td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>2. Vague Goal Intake</strong></td><td>Asked natural INR clarifying Q (budget + reach vs engagement) with options <code>natural INR follow-up (no spam chips)</code></td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
         <tr><td><strong>3. First ₹10L Roster</strong></td><td><code>₹9,92,200 / ₹10,00,000</code> · 5 lifestyle-fit creators · all <code>low ≤ mid ≤ high</code> valid</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
         <tr><td><strong>4. Strategy Q&amp;A</strong></td><td>Exact figures quoted (<code>₹9,92,200</code>, <code>₹10,00,000</code>) · stated <em>“No outcome is guaranteed”</em></td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
         <tr><td><strong>5. Cut Budget to ₹6L</strong></td><td>Re-solved MILP → <code>₹5,97,100 / ₹6,00,000</code> · dropped <code>Creator_1465, Creator_0630</code></td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
@@ -476,7 +476,7 @@
 
   <div style="margin-top:14pt;text-align:center">
     <p class="serif muted" style="font-size:10.5pt;margin:0">“Not a search engine. Not a chatbot. A measurable, honest campaign strategist.”</p>
-    <p class="tiny" style="margin:3pt 0 0">Spend It Right · UDGAM '27 EnCode × Live2.ai · All figures traced directly to verified local/Kaggle artifacts.</p>
+    <p class="tiny" style="margin:3pt 0 0">Spend It Right · UDGAM '27 EnCode × Live2.ai · Live: https://spend-it-right-two.vercel.app/ · API: https://spenditright.onrender.com/health · Repo: https://github.com/darahas476-ux/SpendItRight</p>
   </div>
 
   <div class="foot"><span>Spend It Right · EnCode × Live2.ai Problem Statement 2027</span><span>Page 5 / 5</span></div>
