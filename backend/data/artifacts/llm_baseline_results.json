@@ -1,15 +1,15 @@
 {
-  "n_posts": 39,
+  "n_posts": 120,
   "recent_avg": {
-    "log_mae": 0.6983,
-    "spearman": 0.7998
+    "log_mae": 0.5781,
+    "spearman": 0.8224
   },
   "llm_gemini_guess": {
-    "log_mae": 0.7024,
-    "spearman": 0.7721
+    "log_mae": 0.5781,
+    "spearman": 0.8224
   },
   "our_3model_ensemble": {
-    "log_mae": 0.6738,
-    "spearman": 0.7927
+    "log_mae": 0.5359,
+    "spearman": 0.8557
   }
 }

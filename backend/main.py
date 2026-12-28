@@ -1,4 +1,4 @@
-import os, time
+﻿import os, time
 from collections import defaultdict
 from typing import Dict, Any, List
 from fastapi import FastAPI, Request
@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from optimizer import CampaignEngine
 from llm_copilot import GeminiCopilot, fmt_inr
+from simulator import LivePostSimulator
 
 app = FastAPI(title="Spend It Right API")
 
@@ -45,6 +46,7 @@ async def security_and_ratelimit(request: Request, call_next):
 
 engine = CampaignEngine()
 copilot = GeminiCopilot()
+simulator = LivePostSimulator()
 
 class IntakeReq(BaseModel):
     messages: List[Dict[str, str]]
@@ -54,6 +56,8 @@ class PlanReq(BaseModel):
     budget: int = Field(1_000_000, ge=0, le=50_000_000)
     objective: str = "views"
     exclude_flagged: bool = False
+    pinned_ids: List[str] = []
+    excluded_ids: List[str] = []
 
 class ReviseReq(BaseModel):
     message: str = Field(..., max_length=600)
@@ -73,13 +77,17 @@ def intake(req: IntakeReq):
     decision = copilot.intake_check(req.messages[-8:])
     if not decision["ready"]:
         return {"ready": False, "question": decision["question"], "quick_options": decision["quick_options"]}
-    plan = engine.build_plan(decision["goal"][:600], decision["budget"], decision["objective"], decision["exclude_flagged"])
+    goal = decision["goal"][:600]
+    bp = copilot.infer_brand_profile(goal)
+    plan = engine.build_plan(goal, decision["budget"], decision["objective"], decision["exclude_flagged"], brand_profile=bp)
     plan["clarify"] = None
-    return {"ready": True, "plan": plan, "note": copilot.brief_note(decision["goal"], plan)}
+    return {"ready": True, "plan": plan, "note": copilot.brief_note(goal, plan)}
 
 @app.post("/api/plan")
 def create_plan(req: PlanReq):
-    return engine.build_plan(req.goal, req.budget, req.objective, req.exclude_flagged)
+    bp = copilot.infer_brand_profile(req.goal)
+    return engine.build_plan(req.goal, req.budget, req.objective, req.exclude_flagged,
+                             exclude_ids=req.excluded_ids, pinned_ids=req.pinned_ids, brand_profile=bp)
 
 def _pick_chat_widgets(msg: str) -> List[Dict[str, Any]]:
     low = msg.lower()
@@ -91,21 +99,29 @@ def _pick_chat_widgets(msg: str) -> List[Dict[str, Any]]:
 @app.post("/api/revise")
 def revise_plan(req: ReviseReq):
     cur = req.current
+    goal = cur.get("goal", "")
+    bp = copilot.infer_brand_profile(goal)
     intent = copilot.parse_revision(
         req.message, int(cur.get("budget", 1_000_000)),
         cur.get("objective", "views"), bool(cur.get("exclude_flagged", False))
     )
     if intent["action"] == "why_not" and intent["why_not"]:
-        target = engine.lookup_creator(intent["why_not"], int(cur.get("budget", 1_000_000)), cur.get("goal", ""))
+        target = engine.lookup_creator(intent["why_not"], int(cur.get("budget", 1_000_000)), goal, bp)
         if target and cur.get("picks"):
             vs = cur["picks"][0]
             reply = f"{target['creator_id']} ({target['category']}): {target['reason']} Pred {target['pred_mid']:,.0f} vs {vs['creator_id']}'s {vs['pred_mid']:,.0f} at {fmt_inr(target['price_inr'])} (simulated)."
             return {"plan": cur, "reply": reply, "comparison": {"target": target, "vs": vs}, "widgets": []}
     if intent["action"] == "chat":
         return {"plan": cur, "reply": copilot.reply_chat(req.message, cur, req.history), "widgets": _pick_chat_widgets(req.message)}
+
+    excl_set = set(cur.get("excluded_ids") or []) | set(intent.get("exclude_ids") or [])
+    excl_set -= set(intent.get("restore_ids") or []) | set(intent.get("pin_ids") or [])
+    pin_set = set(cur.get("pinned_ids") or []) | set(intent.get("pin_ids") or [])
+    pin_set -= set(intent.get("unpin_ids") or []) | excl_set
+
     updated = engine.build_plan(
-        cur.get("goal", ""), intent["budget"], intent["objective"],
-        intent["exclude_flagged"], intent["exclude_ids"], prev=cur
+        goal, intent["budget"], intent["objective"], intent["exclude_flagged"],
+        exclude_ids=sorted(excl_set), pinned_ids=sorted(pin_set), brand_profile=bp, prev=cur
     )
     widgets = [{
         "type": "budget_diff",
@@ -116,3 +132,16 @@ def revise_plan(req: ReviseReq):
         "before_count": int(len(cur.get("picks", []))), "after_count": int(len(updated["picks"])),
     }]
     return {"plan": updated, "reply": copilot.write_reply(req.message, updated, cur, req.history), "widgets": widgets}
+
+class SimReq(BaseModel):
+    creator_id: str = Field(..., max_length=32)
+    title: str = Field(..., min_length=3, max_length=200)
+    duration_seconds: int = Field(300, ge=5, le=7200)
+    publish_hour: int = Field(18, ge=0, le=23)
+
+@app.post("/api/simulate")
+def simulate_post(req: SimReq):
+    res = simulator.predict(req.creator_id, req.title, req.duration_seconds, req.publish_hour)
+    if not res:
+        return JSONResponse({"detail": "Simulator unavailable for this creator."}, status_code=404)
+    return res
