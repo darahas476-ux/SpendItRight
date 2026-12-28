@@ -208,6 +208,10 @@ class GeminiCopilot:
 
     def parse_revision(self, text: str, cur_budget: int, cur_obj: str, cur_excl: bool):
         base = self._rule_parse(text, cur_budget, cur_obj, cur_excl)
+        # Deterministic short-circuit for "Why not Creator_XXXX?" — Gemini can return chat instead
+        # of why_not on the free tier, so trust the regex parser whenever it already matched.
+        if base["action"] == "why_not":
+            return base
         if not self.enabled: return base
         try:
             prompt = (

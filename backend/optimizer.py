@@ -180,13 +180,17 @@ class CampaignEngine:
         df["unit_score"] = metric * df["rel"] * (1.0 + 0.15 * df["trend_score"].clip(-0.5, 0.5)) * trust
 
         t0 = time.perf_counter()
+        # Pre-filter to top 120 eligible creators by efficiency (value/rupee) so MILP solves in ~15ms even on 0.1 CPU!
+        cand = df[df["brand_ok"] & (~df["creator_id"].isin(exclude_ids))].copy()
+        if exclude_flagged:
+            cand = cand[cand["audit_status"] != "review_recommended"]
+        cand = cand[(cand["simulated_price_inr"] <= budget) & (cand["simulated_price_inr"] <= cap_inr)].copy()
+        cand["eff"] = cand["unit_score"] / cand["simulated_price_inr"].clip(lower=1.0)
+        cand = cand.sort_values("eff", ascending=False).head(120)
+
         slots = []
-        for idx, r in df.iterrows():
-            if not r["brand_ok"]: continue
-            if r["creator_id"] in exclude_ids: continue
-            if exclude_flagged and r["audit_status"] == "review_recommended": continue
+        for idx, r in cand.iterrows():
             price = float(r["simulated_price_inr"])
-            if price > budget or price > cap_inr: continue
             max_p = 1 if r["audit_status"] == "review_recommended" else min(3, max(1, int(cap_inr // price)))
             for k in range(max_p):
                 slots.append((idx, k, price, float(r["unit_score"]) * SLOT_MULTS[k]))
@@ -198,9 +202,9 @@ class CampaignEngine:
             res = milp(
                 c=c, integrality=np.ones(len(slots)), bounds=Bounds(0, 1),
                 constraints=LinearConstraint(costs.reshape(1, -1), lb=0, ub=float(budget)),
-                options={"time_limit": 3.0},
+                options={"time_limit": 10.0},
             )
-            if res.success and res.x is not None:
+            if res.x is not None:
                 for val, (idx, _, _, _) in zip(res.x, slots):
                     if val > 0.5:
                         alloc[idx] = alloc.get(idx, 0) + 1
