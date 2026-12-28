@@ -34,7 +34,6 @@ def _clean_niche(raw_niche: str, cat: str) -> str:
         words = [w for w in re.findall(r"[a-z]+", chunk.lower()) if w not in PERSONAL_TOKENS and len(w) > 2]
         if words:
             parts.append(" ".join(words))
-    # Deduplicate while preserving order
     seen, clean = set(), []
     for p in parts:
         if p not in seen:
@@ -42,7 +41,6 @@ def _clean_niche(raw_niche: str, cat: str) -> str:
     return " / ".join(clean[:3]) if clean else cat.lower()
 
 def _smooth_sim_price(train_med_views: float) -> int:
-    # Smooth power-law CPM decay strictly from pre-cutoff train median views (NO ₹3.5L pile-up!)
     if pd.isna(train_med_views) or train_med_views <= 0:
         return 12000
     raw = 1200.0 + (float(train_med_views) ** 0.81) * 1.48
@@ -74,7 +72,6 @@ class CampaignEngine:
               .merge(aud[["creator_id", "audit_status", "audit_note", "risk_score"]], on="creator_id", how="left")
               .merge(niche[["creator_id", "niche_name", "niche_momentum", "niche_label"]], on="creator_id", how="left"))
 
-        # Smooth leak-free simulated pricing (eliminates 48% ₹3.5L ceiling pile-up!)
         df["simulated_price_inr"] = df["train_median_views"].apply(_smooth_sim_price)
         df["audit_status"] = df["audit_status"].fillna("normal")
         df["audit_note"] = df["audit_note"].fillna("Engagement ratios within typical peer range.")
@@ -102,8 +99,6 @@ class CampaignEngine:
             cat = row["category"].lower()
             blob = row["search_blob"]
             if is_beauty_lifestyle and not is_gaming:
-                # Hard-exclude clearly off-topic gaming, politics, TV soaps, news, movie trailers,
-                # plus the leaked iPhone/unboxing/promo/ETV/Dhee/current/sir tokens
                 if cat in ("gaming", "news & politics", "autos & vehicles", "pets & animals", "sports", "science & technology") or any(
                     bad in blob for bad in (
                         "free fire", "garena", "bgmi", "pubg", "minecraft",
@@ -121,8 +116,6 @@ class CampaignEngine:
                 elif cat in ("music", "film & animation"):
                     rel[i] = 0.55
             elif is_tech:
-                # Hard-exclude politics/pets/music/film so "trailer / review" movie content can't
-                # sneak in via the old "review" positive keyword, plus TV-soap & recipe leaks
                 if cat in ("news & politics", "pets & animals", "film & animation", "music") or any(
                     bad in blob for bad in (
                         "nibhaana", "saathiya", "serial",
@@ -139,7 +132,6 @@ class CampaignEngine:
                 else:
                     rel[i] = 0.50
 
-        # Safety fallback if strict filter leaves <5 creators
         if eligible.sum() < 5:
             eligible[:] = True
         return rel, eligible
@@ -179,14 +171,14 @@ class CampaignEngine:
         trust = np.where(df["audit_status"] == "review_recommended", 0.85, 1.00)
         df["unit_score"] = metric * df["rel"] * (1.0 + 0.15 * df["trend_score"].clip(-0.5, 0.5)) * trust
 
+        # ---- BULLETPROOF: top-60 pruning + guaranteed greedy fallback ----
         t0 = time.perf_counter()
-        # Pre-filter to top 120 eligible creators by efficiency (value/rupee) so MILP solves in ~15ms even on 0.1 CPU!
         cand = df[df["brand_ok"] & (~df["creator_id"].isin(exclude_ids))].copy()
         if exclude_flagged:
             cand = cand[cand["audit_status"] != "review_recommended"]
         cand = cand[(cand["simulated_price_inr"] <= budget) & (cand["simulated_price_inr"] <= cap_inr)].copy()
         cand["eff"] = cand["unit_score"] / cand["simulated_price_inr"].clip(lower=1.0)
-        cand = cand.sort_values("eff", ascending=False).head(120)
+        cand = cand.sort_values("eff", ascending=False).head(60)  # ~15ms even on Render 0.1 CPU!
 
         slots = []
         for idx, r in cand.iterrows():
@@ -202,12 +194,19 @@ class CampaignEngine:
             res = milp(
                 c=c, integrality=np.ones(len(slots)), bounds=Bounds(0, 1),
                 constraints=LinearConstraint(costs.reshape(1, -1), lb=0, ub=float(budget)),
-                options={"time_limit": 10.0},
+                options={"time_limit": 5.0},
             )
             if res.x is not None:
                 for val, (idx, _, _, _) in zip(res.x, slots):
                     if val > 0.5:
                         alloc[idx] = alloc.get(idx, 0) + 1
+            # Guaranteed fallback: never return 0 picks if valid creators fit!
+            if not alloc:
+                rem = float(budget)
+                for idx, k, price, _ in sorted(slots, key=lambda s: -(s[3] / max(s[2], 1.0))):
+                    if price <= rem:
+                        alloc[idx] = alloc.get(idx, 0) + 1
+                        rem -= price
         solve_ms = round((time.perf_counter() - t0) * 1000, 1)
 
         prev_map = {p["creator_id"]: p["spend_inr"] for p in (prev or {}).get("picks", [])}
@@ -250,8 +249,12 @@ class CampaignEngine:
             "reason": self._skip_reason(r, budget) if r["brand_ok"] else "Off-topic niche for this campaign brief.",
         } for _, r in skipped_df.iterrows()]
 
+        # ---- HONEST error message (never falsely blames budget when it's really the cap/filters) ----
         if not picks:
-            given_up = f"Budget {_fmt_inr(budget)} is below the lowest eligible simulated creator fee (min dataset fee is {_fmt_inr(self.min_price)}). Increase budget to build a roster."
+            if budget < self.min_price:
+                given_up = f"Budget {_fmt_inr(budget)} is below the lowest simulated creator fee ({_fmt_inr(self.min_price)}). Increase budget to build a roster."
+            else:
+                given_up = f"No eligible creators fit under the current filters and {int(cap_pct*100)}% cap ({_fmt_inr(cap_inr)}). Try raising the budget or allowing review-capped creators."
         elif skipped:
             top_sk = skipped[0]
             given_up = f"Skipped {top_sk['creator_id']} ({_fmt_num(top_sk['baseline_views'])} historical avg, pred {_fmt_num(top_sk['pred_mid'])} at {_fmt_inr(top_sk['price_inr'])}/post) — {top_sk['reason']}"

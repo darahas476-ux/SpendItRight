@@ -6,7 +6,6 @@ MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
 BANNED_WORDS = ("scammer", "scam", "fraud", "fake", "bot ")
 
 def _load_keys() -> list[str]:
-    # Supports GEMINI_API_KEYS="key1,key2,..." OR single GEMINI_API_KEY="key1"
     raw = os.getenv("GEMINI_API_KEYS", "")
     single = os.getenv("GEMINI_API_KEY", "")
     candidates = [k.strip() for k in (raw + "," + single).split(",") if k.strip()]
@@ -102,11 +101,18 @@ class GeminiCopilot:
             s.add(int(prev.get("budget", 0))); s.add(int(prev.get("spent", 0)))
         return s
 
+    # ---- BULLETPROOF: order matters — crores → lakhs → k → plain ₹ ----
     def _extract_budget(self, text: str):
-        m_l = re.search(r"₹?\s*(\d+(?:\.\d+)?)\s*(?:lakh|lac|l)\b", text, re.I)
+        m_cr = re.search(r"₹?\s*(\d+(?:\.\d+)?)\s*(?:crores?|cr)\b", text, re.I)
+        if m_cr: return int(float(m_cr.group(1)) * 10_000_000)
+        m_l = re.search(r"₹?\s*(\d+(?:\.\d+)?)\s*(?:lakhs?|lacs?|l)\b", text, re.I)
         if m_l: return int(float(m_l.group(1)) * 100_000)
+        m_k = re.search(r"₹?\s*(\d+(?:\.\d+)?)\s*k\b", text, re.I)
+        if m_k: return int(float(m_k.group(1)) * 1_000)
         m_r = re.search(r"₹\s*([\d,]+)", text)
-        if m_r: return int(m_r.group(1).replace(",", ""))
+        if m_r:
+            val = int(m_r.group(1).replace(",", ""))
+            if val >= 1000: return val  # never mistake "₹10" from "₹10 lakhs" for ₹10!
         return None
 
     def _detect_objective(self, user_turns: list) -> str:
@@ -208,8 +214,6 @@ class GeminiCopilot:
 
     def parse_revision(self, text: str, cur_budget: int, cur_obj: str, cur_excl: bool):
         base = self._rule_parse(text, cur_budget, cur_obj, cur_excl)
-        # Deterministic short-circuit for "Why not Creator_XXXX?" — Gemini can return chat instead
-        # of why_not on the free tier, so trust the regex parser whenever it already matched.
         if base["action"] == "why_not":
             return base
         if not self.enabled: return base

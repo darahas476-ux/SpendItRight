@@ -174,7 +174,7 @@ function buildLocalPlan(goal: string, budget: number, objective: Objective, excl
 }
 
 function parseBudget(text: string): number | null {
-  const mL = text.match(/₹?\s*(\d+(?:\.\d+)?)\s*(?:lakh|lac|l)\b/i);
+  const mL = text.match(/₹?\s*(\d+(?:\.\d+)?)\s*(?:lakhs?|lacs?|l)\b/i);
   if (mL) return Math.round(parseFloat(mL[1]) * 100000);
   const mR = text.match(/₹\s*([\d,]+)/);
   if (mR) return parseInt(mR[1].replace(/,/g, ''), 10);
