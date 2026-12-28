@@ -9,7 +9,6 @@ import {
 } from 'lucide-react';
 import './index.css';
 
-import Ambient from './Ambient';
 type Objective = 'views' | 'engagement';
 type AuditStatus = 'normal' | 'review_recommended';
 type DiffTag = 'kept' | 'reduced' | 'added';
@@ -508,7 +507,6 @@ function App() {
 
   return (
     <div className="min-h-screen bg-canvas text-stone-900 antialiased [-webkit-tap-highlight-color:transparent]">
-      <Ambient calm={Boolean(plan)} party={approved} />
       <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[84rem] items-center justify-between gap-2 px-4 py-2 sm:px-6 sm:py-2.5">
           <button onClick={reset} className="flex min-h-11 items-center gap-2.5 rounded-lg px-1 text-left transition hover:opacity-80"><span className="h-2.5 w-2.5 rounded-full bg-stone-900" /><span className="font-serif text-[17px] font-medium tracking-tight text-stone-900">Spend It Right</span><span className="hidden text-xs text-stone-400 sm:inline">/ Live2.ai</span></button>
