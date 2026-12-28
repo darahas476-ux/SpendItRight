@@ -1,26 +1,13 @@
-import os, re, json
-from dotenv import load_dotenv
+﻿import os, re, json, time
+import numpy as np
+import pandas as pd
+from scipy.optimize import milp, LinearConstraint, Bounds
 
-load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
-MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
-BANNED_WORDS = ("scammer", "scam", "fraud", "fake", "bot ")
+DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
+ART_DIR = os.path.join(DATA_DIR, "artifacts")
+SLOT_MULTS = [1.00, 0.88, 0.78]
 
-def _load_keys() -> list[str]:
-    # Supports GEMINI_API_KEYS="key1,key2,..." OR single GEMINI_API_KEY="key1"
-    raw = os.getenv("GEMINI_API_KEYS", "")
-    single = os.getenv("GEMINI_API_KEY", "")
-    candidates = [k.strip() for k in (raw + "," + single).split(",") if k.strip()]
-    seen, out = set(), []
-    for k in candidates:
-        if k == "your_google_ai_studio_key_here" or k in seen:
-            continue
-        seen.add(k); out.append(k)
-    return out
-
-def _mask(k: str) -> str:
-    return f"{k[:6]}...{k[-4:]}" if len(k) > 10 else "***"
-
-def fmt_inr(n) -> str:
+def _fmt_inr(n):
     s = str(int(round(abs(float(n)))))
     if len(s) > 3:
         last3, rest = s[-3:], s[:-3]
@@ -30,323 +17,303 @@ def fmt_inr(n) -> str:
         s = ",".join(reversed(groups)) + "," + last3
     return ("-₹" if float(n) < 0 else "₹") + s
 
-def fmt_views(n) -> str:
-    n = float(n)
-    return f"{n/1e6:.2f}M" if n >= 1e6 else (f"{n/1e3:.0f}K" if n >= 1e3 else f"{round(n)}")
+def _fmt_num(n): return f"{n/1e6:.2f}M" if n >= 1e6 else (f"{n/1e3:.0f}K" if n >= 1e3 else f"{round(n)}")
 
-class GeminiCopilot:
+PERSONAL_TOKENS = {
+    "piyush", "gaurav", "mashura", "suhana", "taarak", "modi", "rahul", "gandhi", "salman",
+    "shahrukh", "virat", "dhoni", "rohit", "kapil", "nibhaana", "saathiya", "saath",
+    "anupama", "rishta", "yeh", "tmkoc", "jethalal", "carryminati", "bhuvan", "sourav",
+    "joshi", "triggered", "fukra", "elvish", "mc", "stan", "sidhu", "moosewala", "khesari"
+}
+def _clean_niche(raw_niche: str, cat: str) -> str:
+    if not isinstance(raw_niche, str) or not raw_niche.strip():
+        return cat.lower()
+    parts = []
+    for chunk in raw_niche.split("/"):
+        words = [w for w in re.findall(r"[a-z]+", chunk.lower()) if w not in PERSONAL_TOKENS and len(w) > 2]
+        if words: parts.append(" ".join(words))
+    seen, clean = set(), []
+    for p in parts:
+        if p not in seen: seen.add(p); clean.append(p)
+    return " / ".join(clean[:3]) if clean else cat.lower()
+
+def _smooth_sim_price(train_med_views: float) -> int:
+    if pd.isna(train_med_views) or train_med_views <= 0: return 12000
+    raw = 1200.0 + (float(train_med_views) ** 0.81) * 1.48
+    return int(round(max(12000.0, raw), -2))
+
+VERTICALS = [
+    ("beauty_skincare", ("sunscreen","skincare","skin","beauty","makeup","spf","serum","cream","hair","shampoo","perfume","cosmetic","glow"),
+     {"howto & style", "people & blogs"}, {"gaming","news & politics","autos & vehicles","pets & animals","sports","science & technology"},
+     ("skin","skincare","sunscreen","beauty","makeup","glow","hair","routine","grwm","fashion","college","haul","vlog","lifestyle","review"),
+     ("free fire","garena","bgmi","pubg","minecraft","modi","politics","news","trailer","teaser","iphone","unboxing","cricket")),
+    ("fitness_health", ("fitness","gym","workout","protein","diet","health","yoga","supplement","weight","exercise","athlete","running"),
+     {"sports", "howto & style", "people & blogs", "education"}, {"news & politics","autos & vehicles","pets & animals","film & animation","music"},
+     ("fitness","gym","workout","protein","diet","health","yoga","food","recipe","eat","morning","routine","cricket","football","sport"),
+     ("free fire","garena","bgmi","trailer","teaser","modi","politics","news","serial","iphone","wedding")),
+    ("tech_gadgets", ("phone","smartphone","headphone","earbuds","audio","laptop","tech","gadget","camera","watch","electronics","5g"),
+     {"science & technology", "education"}, {"news & politics","pets & animals","film & animation","music"},
+     ("tech","unbox","unboxing","iphone","samsung","phone","smartphone","laptop","earbud","audio","gadget","review","camera"),
+     ("trailer","teaser","serial","modi","politics","news","recipe","cooking","wedding","haryanvi","bhojpuri")),
+    ("food_snack", ("snack","food","drink","beverage","coffee","tea","chocolate","meal","kitchen","cooking","hostel"),
+     {"howto & style", "people & blogs", "comedy"}, {"news & politics","autos & vehicles","pets & animals","science & technology","gaming"},
+     ("food","recipe","cook","cooking","street","biryani","snack","eat","eating","kitchen","hostel","college","vlog","challenge"),
+     ("free fire","garena","bgmi","trailer","teaser","modi","politics","news","iphone","unboxing")),
+    ("fashion_youth", ("fashion","apparel","clothing","shoes","sneaker","backpack","bag","college","student","hostel","wear","style"),
+     {"howto & style", "people & blogs", "comedy"}, {"news & politics","autos & vehicles","pets & animals","science & technology","gaming"},
+     ("fashion","haul","outfit","style","college","student","hostel","vlog","routine","lifestyle","beauty","shopping"),
+     ("free fire","garena","bgmi","trailer","teaser","modi","politics","news","iphone","unboxing")),
+    ("finance_edtech", ("finance","invest","stock","bank","upi","credit","loan","course","coding","study","exam","career","edtech"),
+     {"education", "science & technology", "people & blogs"}, {"gaming","pets & animals","music","film & animation"},
+     ("finance","money","invest","stock","study","exam","upsc","jee","neet","career","job","coding","course","tutorial","guide","tips"),
+     ("free fire","garena","trailer","teaser","serial","comedy","prank","wedding","haryanvi")),
+    ("gaming", ("game","gaming","bgmi","free fire","minecraft","valorant","esports","console","keyboard"),
+     {"gaming", "science & technology"}, {"news & politics","pets & animals","howto & style"},
+     ("gaming","bgmi","pubg","free fire","minecraft","gta","valorant","gameplay","stream","esports","setup"),
+     ("serial","wedding","recipe","cooking","modi","politics")),
+    ("travel_auto", ("travel","trip","luggage","hotel","flight","bike","car","scooter","ev","suv","helmet"),
+     {"travel & events", "autos & vehicles", "people & blogs"}, {"news & politics","pets & animals","gaming"},
+     ("travel","trip","tour","vlog","bike","car","suv","ride","motovlog","hotel","ladakh","goa","manali"),
+     ("free fire","garena","serial","exam","upsc","trailer")),
+]
+
+class CampaignEngine:
     def __init__(self):
-        self.clients: list[tuple[str, object]] = []
-        self.active_idx = 0
-        self.active_model = None
-        keys = _load_keys()
-        print("\n" + "=" * 56)
-        if not keys:
-            print("[CHECK] GEMINI_API_KEYS : MISSING (set in .env / Render env)")
-            print("=" * 56 + "\n")
-            return
-        try:
-            from google import genai
-            from google.genai import types
-            http_opts = types.HttpOptions(timeout=12_000)
-            for k in keys:
-                self.clients.append((_mask(k), genai.Client(api_key=k, http_options=http_opts)))
-            print(f"[CHECK] Keys loaded     : {len(self.clients)} ({', '.join(m for m, _ in self.clients)})")
-            resp = self._call("Reply with the single word OK.")
-            print(f"[CHECK] Active          : key #{self.active_idx + 1} ({self.clients[self.active_idx][0]}) | {self.active_model}")
-            print(f"[CHECK] Live Ping       : OK ({resp[:20]})")
-        except Exception as e:
-            print(f"[CHECK] Live Ping       : FAILED ({e})")
-        print("=" * 56 + "\n")
+        self.creators = pd.read_csv(os.path.join(DATA_DIR, "final_creators.csv"))
+        ens = pd.read_csv(os.path.join(ART_DIR, "ensemble3_test_predictions.csv"))
+        eng = pd.read_csv(os.path.join(ART_DIR, "creator_engagement_preds.csv"))
+        aud = pd.read_csv(os.path.join(ART_DIR, "campaign_auditor_stats.csv"))
+        niche = pd.read_csv(os.path.join(ART_DIR, "creator_micro_niches.csv"))
+        self.shap = json.load(open(os.path.join(ART_DIR, "creator_shap_drivers.json")))
+        self.trend_cat = json.load(open(os.path.join(ART_DIR, "trend_scout_forecast.json")))
+        self.metrics = json.load(open(os.path.join(ART_DIR, "upgrade_metrics.json")))
+        topics_path = os.path.join(ART_DIR, "creator_topics.json")
+        self.topics = json.load(open(topics_path, encoding="utf-8")) if os.path.exists(topics_path) else {}
 
-    @property
-    def enabled(self): return len(self.clients) > 0
+        pred_agg = ens.groupby("creator_id").agg(
+            pred_low=("pred3_low", lambda s: float(np.expm1(np.clip(s.mean(), 0, 22)))),
+            pred_mid=("pred_log_blend3", lambda s: float(np.expm1(np.clip(s.mean(), 0, 22)))),
+            pred_high=("pred3_high", lambda s: float(np.expm1(np.clip(s.mean(), 0, 22)))),
+            baseline_views=("prev_log_views_mean5", lambda s: float(np.expm1(np.clip(s.mean(), 0, 22)))),
+            category=("category_name", lambda s: s.mode().iloc[0]),
+            n_test=("post_id", "count"),
+        ).reset_index()
 
-    def _call(self, prompt: str) -> str:
-        if not self.clients:
-            raise RuntimeError("No Gemini API keys configured.")
-        n = len(self.clients)
-        last_err = None
-        for offset in range(n):
-            idx = (self.active_idx + offset) % n
-            label, client = self.clients[idx]
-            for m in MODELS:
-                try:
-                    r = client.models.generate_content(model=m, contents=prompt)
-                    self.active_idx = idx
-                    self.active_model = m
-                    return (r.text or "").strip()
-                except Exception as e:
-                    last_err = e
-                    print(f"[GeminiCopilot] key #{idx + 1} ({label}) / {m} failed: {e}")
-        raise last_err
+        df = (pred_agg
+              .merge(self.creators[["creator_id", "train_median_views", "train_avg_views", "train_posts"]], on="creator_id", how="inner")
+              .merge(eng[["creator_id", "pred_eng_pct"]], on="creator_id", how="left")
+              .merge(aud[["creator_id", "audit_status", "audit_note", "risk_score"]], on="creator_id", how="left")
+              .merge(niche[["creator_id", "niche_name", "niche_momentum", "niche_label"]], on="creator_id", how="left"))
 
-    def _parse_json(self, raw: str) -> dict:
-        return json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip()))
+        df["simulated_price_inr"] = df["train_median_views"].apply(_smooth_sim_price)
+        df["audit_status"] = df["audit_status"].fillna("normal")
+        df["audit_note"] = df["audit_note"].fillna("Engagement ratios within typical peer range.")
+        df["risk_score"] = df["risk_score"].fillna(0.5)
+        df["pred_eng_pct"] = df["pred_eng_pct"].fillna(df["pred_eng_pct"].median())
+        df["raw_niche"] = df["niche_name"].fillna(df["category"].str.lower())
+        df["niche_name"] = [_clean_niche(n, c) for n, c in zip(df["raw_niche"], df["category"])]
+        df["topic_words"] = df["creator_id"].map(lambda c: self.topics.get(c, ""))
+        df["cat_trend"] = df["category"].map(lambda c: float(self.trend_cat.get(c, {}).get("growth_score", 0.0)))
+        df["trend_score"] = (0.5 * df["niche_momentum"].fillna(0.0) + 0.5 * df["cat_trend"]).round(4)
+        df["trend_label"] = df["trend_score"].map(lambda x: "rising" if x > 0.04 else ("declining" if x < -0.04 else "steady"))
+        df["search_blob"] = (df["category"] + " " + df["raw_niche"] + " " + df["topic_words"]).str.lower()
+        self.pool = df.reset_index(drop=True)
+        self.min_price = int(self.pool["simulated_price_inr"].min())
 
-    def _guard_text(self, text: str, allowed_rupees: set, fallback: str, expected_creator_count: int | None = None) -> str:
-        low = text.lower()
-        if any(w in low for w in BANNED_WORDS):
-            return fallback
-        for m in re.findall(r"₹\s*([\d,]+)", text):
-            if int(m.replace(",", "")) not in allowed_rupees:
-                return fallback
-        # Creator-count integrity: the LLM must never hallucinate a different total
-        # (e.g. it counted the truncated `picks[:6]` slice instead of the real roster).
-        if expected_creator_count is not None:
-            word_nums = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
-                         "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
-            for m in re.finditer(
-                r"\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+creators?\b",
-                text, re.I,
-            ):
-                tok = m.group(1).lower()
-                n = int(tok) if tok.isdigit() else word_nums.get(tok)
-                if n is not None and n != expected_creator_count:
-                    return fallback
-        return text
+    def _relevance_and_mask(self, goal: str):
+        low = goal.lower()
+        goal_toks = [t for t in re.findall(r"[a-z]{3,}", low) if t not in {
+            "the","and","for","with","have","lakh","lakhs","crore","launch","launching","brand",
+            "plan","budget","under","make","want","drive","maximize","views","reach","engagement","we","are"
+        }]
+        matched = [v for v in VERTICALS if any(k in low for k in v[1])]
+        pref_cats = set().union(*(v[2] for v in matched)) if matched else set()
+        avoid_cats = set().union(*(v[3] for v in matched)) - pref_cats if matched else set()
+        pos_kw = set().union(*(v[4] for v in matched)) | set(goal_toks) if matched else set(goal_toks)
+        neg_kw = set().union(*(v[5] for v in matched)) - pos_kw if matched else set()
 
-    def _allowed_inr(self, plan: dict, prev: dict = None) -> set:
-        s = {int(plan["budget"]), int(plan["spent"])}
-        if plan.get("trace", {}).get("cap_inr"): s.add(int(plan["trace"]["cap_inr"]))
-        for p in plan.get("picks", []):
-            s.add(int(p["spend_inr"])); s.add(int(p["price_inr"]))
+        rel = np.ones(len(self.pool), dtype=float)
+        eligible = np.ones(len(self.pool), dtype=bool)
+        for i, row in self.pool.iterrows():
+            cat = row["category"].lower()
+            blob = row["search_blob"]
+            if matched:
+                if cat in avoid_cats or any(nk in blob for nk in neg_kw):
+                    eligible[i] = False
+                    rel[i] = 0.20
+                    continue
+                score = 1.6 if cat in pref_cats else 0.70
+                hits = sum(1 for kw in pos_kw if kw in blob)
+                score *= (1.0 + min(3.5, 0.75 * hits))
+                rel[i] = score
+            else:
+                hits = sum(1 for kw in goal_toks if kw in blob)
+                rel[i] = 1.0 + min(4.0, 0.90 * hits)
+        if eligible.sum() < 8:
+            eligible[:] = True
+        return rel, eligible
+
+    def _cap_pct(self, budget: int) -> float:
+        return 0.28 if budget >= 800_000 else 0.45
+
+    def _skip_reason(self, r, budget: int, brand_ok: bool = True):
+        if not brand_ok:
+            return "Off-topic niche for this campaign brief."
+        cap_pct = self._cap_pct(budget)
+        cap_inr = budget * cap_pct
+        if float(r["simulated_price_inr"]) > cap_inr:
+            return f"Exceeds the {int(cap_pct*100)}% per-creator diversification cap ({_fmt_inr(r['simulated_price_inr'])} > {_fmt_inr(cap_inr)} max on a {_fmt_inr(budget)} budget) — held back to avoid over-concentrating spend."
+        if r["audit_status"] == "review_recommended":
+            return "Flagged for manual review — deprioritized under conservative risk weighting."
+        return "Lower brand-fit or predicted efficiency per rupee than selected roster."
+
+    def _memo(self, r, posts: int):
+        pct_vs = ((r["pred_mid"] / max(r["baseline_views"], 1)) - 1) * 100
+        drivers = self.shap.get(r["creator_id"], [])
+        top_txt = f" Largest LightGBM SHAP residual adjustment: {drivers[0]['factor']} ({drivers[0]['impact_log']:+.2f} log)." if drivers else ""
+        if r["audit_status"] == "review_recommended":
+            return f"Capped at 1 cautious test post. Forecast sits {pct_vs:+.0f}% vs recent baseline with prior variance worth checking.{top_txt}"
+        return f"Back for {posts} post{'s' if posts > 1 else ''}. Forecast sits {pct_vs:+.0f}% vs recent baseline in a {r['trend_label']} niche ({r['pred_eng_pct']:.1f}% est. like rate).{top_txt}"
+
+    def build_plan(self, goal: str, budget: int, objective: str = "views", exclude_flagged: bool = False,
+                   exclude_ids=None, prev: dict = None):
+        budget = max(0, int(budget))
+        exclude_ids = set(exclude_ids or [])
+        cap_pct = self._cap_pct(budget)
+        cap_inr = budget * cap_pct
+        rel, brand_ok = self._relevance_and_mask(goal)
+
+        df = self.pool.copy()
+        df["rel"] = rel
+        df["brand_ok"] = brand_ok
+        metric = np.where(objective == "engagement", df["pred_mid"] * (df["pred_eng_pct"] / 100.0), df["pred_mid"])
+        trust = np.where(df["audit_status"] == "review_recommended", 0.85, 1.00)
+        df["unit_score"] = metric * df["rel"] * (1.0 + 0.15 * df["trend_score"].clip(-0.5, 0.5)) * trust
+
+        t0 = time.perf_counter()
+        cand = df[df["brand_ok"] & (~df["creator_id"].isin(exclude_ids))].copy()
+        if exclude_flagged:
+            cand = cand[cand["audit_status"] != "review_recommended"]
+        cand = cand[(cand["simulated_price_inr"] <= budget) & (cand["simulated_price_inr"] <= cap_inr)].copy()
+        cand["eff"] = cand["unit_score"] / cand["simulated_price_inr"].clip(lower=1.0)
+        cand = cand.sort_values("eff", ascending=False).head(60)
+
+        slots = []
+        for idx, r in cand.iterrows():
+            price = float(r["simulated_price_inr"])
+            max_p = 1 if r["audit_status"] == "review_recommended" else min(3, max(1, int(cap_inr // price)))
+            for k in range(max_p):
+                slots.append((idx, k, price, float(r["unit_score"]) * SLOT_MULTS[k]))
+
+        alloc = {}
+        if slots:
+            c = np.array([-s[3] for s in slots], dtype=float)
+            costs = np.array([s[2] for s in slots], dtype=float)
+            res = milp(c=c, integrality=np.ones(len(slots)), bounds=Bounds(0, 1),
+                       constraints=LinearConstraint(costs.reshape(1, -1), lb=0, ub=float(budget)),
+                       options={"time_limit": 5.0})
+            if res.x is not None:
+                for val, (idx, _, _, _) in zip(res.x, slots):
+                    if val > 0.5: alloc[idx] = alloc.get(idx, 0) + 1
+            if not alloc:
+                rem = float(budget)
+                for idx, _, price, _ in sorted(slots, key=lambda s: -(s[3] / max(s[2], 1.0))):
+                    if price <= rem:
+                        alloc[idx] = alloc.get(idx, 0) + 1; rem -= price
+        solve_ms = round((time.perf_counter() - t0) * 1000, 1)
+
+        prev_map = {p["creator_id"]: p["spend_inr"] for p in (prev or {}).get("picks", [])}
+        picks = []
+        for idx, n_posts in sorted(alloc.items(), key=lambda kv: -kv[1] * float(df.loc[kv[0], "simulated_price_inr"])):
+            r = df.loc[idx]
+            mult = sum(SLOT_MULTS[:n_posts])
+            spend = int(n_posts * r["simulated_price_inr"])
+            old_sp = prev_map.get(r["creator_id"])
+            diff = ("added" if old_sp is None else ("reduced" if spend < old_sp else "kept")) if prev else None
+            conflict = None
+            if r["audit_status"] == "review_recommended" and r["trend_score"] > 0.03:
+                conflict = (f"Trend Scout sees {r['trend_score']*100:+.1f}% momentum, while Campaign Auditor flagged "
+                            f"prior spikes ({r['audit_note']}). Settled by capping to 1 test post (0.85× trust discount).")
+            picks.append({
+                "creator_id": r["creator_id"], "category": r["category"], "niche": r["niche_name"],
+                "posts": int(n_posts), "max_posts": 1 if r["audit_status"] == "review_recommended" else 3,
+                "price_inr": int(r["simulated_price_inr"]), "spend_inr": spend,
+                "pred_low": float(r["pred_low"] * mult), "pred_mid": float(r["pred_mid"] * mult),
+                "pred_high": float(r["pred_high"] * mult), "baseline_views": float(r["baseline_views"]),
+                "pred_eng_pct": round(float(r["pred_eng_pct"]), 2),
+                "trend_score": float(r["trend_score"]), "trend_label": r["trend_label"],
+                "audit_status": r["audit_status"], "audit_note": r["audit_note"],
+                "conflict_resolution": conflict, "memo": self._memo(r, int(n_posts)),
+                "shap": self.shap.get(r["creator_id"], [])[:3], "diff": diff,
+            })
+
+        spent = sum(p["spend_inr"] for p in picks)
+        total_low = sum(p["pred_low"] for p in picks)
+        total_mid = sum(p["pred_mid"] for p in picks)
+        total_high = sum(p["pred_high"] for p in picks)
+        avg_eng = sum(p["pred_eng_pct"] * p["pred_mid"] for p in picks) / max(total_mid, 1.0)
+
+        chosen_ids = {p["creator_id"] for p in picks}
+        skipped_df = df[~df["creator_id"].isin(chosen_ids)].sort_values(
+            ["brand_ok", "unit_score", "train_avg_views"], ascending=[False, False, False]
+        ).head(40)
+        skipped = [{
+            "creator_id": r["creator_id"], "category": r["category"], "price_inr": int(r["simulated_price_inr"]),
+            "pred_mid": float(r["pred_mid"]), "baseline_views": float(r["baseline_views"]),
+            "audit_status": r["audit_status"], "audit_note": r["audit_note"],
+            "reason": self._skip_reason(r, budget, bool(r["brand_ok"])),
+        } for _, r in skipped_df.iterrows()]
+
+        if not picks:
+            if budget < self.min_price:
+                given_up = f"Budget {_fmt_inr(budget)} is below the lowest simulated creator fee ({_fmt_inr(self.min_price)}). Increase budget to build a roster."
+            else:
+                given_up = f"No eligible creators fit under the current filters and {int(cap_pct*100)}% cap ({_fmt_inr(cap_inr)}). Try raising the budget or allowing review-capped creators."
+        elif skipped:
+            top_sk = skipped[0]
+            given_up = f"Skipped {top_sk['creator_id']} ({_fmt_num(top_sk['baseline_views'])} historical avg, pred {_fmt_num(top_sk['pred_mid'])} at {_fmt_inr(top_sk['price_inr'])}/post) — {top_sk['reason']}"
+        else:
+            given_up = "No higher-reach creators excluded."
+
+        diff_summary = None
         if prev:
-            s.add(int(prev.get("budget", 0))); s.add(int(prev.get("spent", 0)))
-        return s
+            parts = []
+            if prev.get("budget") != budget: parts.append(f"{_fmt_inr(prev['budget'])} → {_fmt_inr(budget)}")
+            if prev.get("objective") != objective: parts.append(f"Objective: {objective}")
+            if prev.get("exclude_flagged") != exclude_flagged: parts.append("Flagged removed" if exclude_flagged else "Flagged re-enabled")
+            dropped = [p["creator_id"] for p in prev.get("picks", []) if p["creator_id"] not in chosen_ids]
+            if dropped: parts.append(f"Dropped {', '.join(dropped[:3])}")
+            diff_summary = " · ".join(parts) or "Allocation unchanged"
 
-    # ---- BULLETPROOF budget parser: strips product-price phrases, ignores negatives,
-    #      requires full word lakh/lac OR explicit ₹ before L, supports crore / k / bare digits ----
-    def _extract_budget(self, text: str):
-        # Strip product price phrases like "under ₹15,000" or "below ₹2,000"
-        cleaned = re.sub(
-            r"\b(?:under|below|around|priced at)\s*₹?\s*[\d,]+(?:\.\d+)?\s*(?:k|lakhs?|lacs?|crores?|cr)?\b",
-            " ", text, flags=re.I,
-        )
-        # Ignore negative numbers explicitly
-        cleaned = re.sub(
-            r"(?<!\w)-\s*₹?\s*[\d,]+(?:\.\d+)?\s*(?:k|lakhs?|lacs?|crores?|cr)?",
-            " ", cleaned, flags=re.I,
-        )
-        m_cr = re.search(r"₹?\s*(\d+(?:\.\d+)?)\s*(?:crores?|cr)\b", cleaned, re.I)
-        if m_cr:
-            return int(float(m_cr.group(1)) * 10_000_000)
-        # Require full word lakh/lac OR explicit ₹ before L (so "20L backpack" never matches!)
-        m_l = re.search(
-            r"(?:₹?\s*(\d+(?:\.\d+)?)\s*(?:lakhs?|lacs?)|₹\s*(\d+(?:\.\d+)?)\s*l)\b",
-            cleaned, re.I,
-        )
-        if m_l:
-            return int(float(m_l.group(1) or m_l.group(2)) * 100_000)
-        m_k = re.search(r"₹\s*(\d+(?:\.\d+)?)\s*k\b", cleaned, re.I)
-        if m_k:
-            return int(float(m_k.group(1)) * 1_000)
-        m_r = re.search(r"₹\s*([\d,]+)", cleaned)
-        if m_r:
-            val = int(m_r.group(1).replace(",", ""))
-            if val >= 1000:
-                return val
-        m_bare = re.search(r"\b(\d{5,8})\b", cleaned)
-        if m_bare:
-            return int(m_bare.group(1))
-        return None
+        return {
+            "goal": goal, "budget": budget, "spent": spent, "objective": objective,
+            "exclude_flagged": exclude_flagged, "picks": picks, "skipped": skipped,
+            "total_low": total_low, "total_mid": total_mid, "total_high": total_high,
+            "avg_eng_pct": round(avg_eng, 2), "given_up": given_up,
+            "prove_wrong": [
+                "Trend Scout v3 active-trend direction accuracy is 42.3%; trend weight is damped to 0.15×.",
+                "80% CQR interval achieves 79.6% coverage — ~1 in 5 posts lands outside due to viral tails.",
+                "Creator fees use a smooth power-law CPM model from pre-cutoff medians; real negotiated rates vary.",
+            ],
+            "clarify": (None if prev else "Optimize for broad views or engagement rate? Switching re-runs the real ML optimizer."),
+            "diff_summary": diff_summary, "source": "live_api",
+            "trace": {
+                "pool_size": int(len(df)), "eligible_creators": int(len(cand)),
+                "slots_evaluated": int(len(slots)), "cap_inr": int(cap_inr), "cap_pct": int(cap_pct * 100),
+                "trend_weight": 0.15, "flagged_trust_mult": 0.85, "slot_mults": SLOT_MULTS,
+                "solve_ms": solve_ms, "conflict_picks": int(sum(1 for p in picks if p["conflict_resolution"])),
+            },
+        }
 
-    def _detect_objective(self, user_turns: list) -> str:
-        for turn in reversed(user_turns):
-            has_views = bool(re.search(r"\b(views?|reach|awareness|eyeballs?|impressions?)\b", turn, re.I))
-            has_eng   = bool(re.search(r"\b(engag\w*|likes?|saves?|comments?)\b", turn, re.I))
-            if has_views and not has_eng: return "views"
-            if has_eng and not has_views: return "engagement"
-            if has_views and has_eng:
-                return "views" if re.search(r"(max|focus|priorit|more|prefer)\w*\s+(on\s+)?(views?|reach)", turn, re.I) else "engagement"
-        return "views"
-
-    def _fmt_history(self, history: list) -> str:
-        if not history: return "(start of conversation)"
-        return "\n".join(f"{'Manager' if m['role']=='user' else 'Strategist'}: {m['text'][:240]}" for m in history[-6:])
-
-    def intake_check(self, messages: list):
-        user_turns = [m["text"].strip() for m in messages if m["role"] == "user" and m.get("text")]
-        user_text = " ".join(user_turns)
-        last_user = user_turns[-1] if user_turns else ""
-        convo = "\n".join(f"{m['role'].upper()}: {m['text']}" for m in messages)
-
-        if len(user_turns) <= 2 and re.fullmatch(r"(hi+|hey+|hello+|yo+|sup|good\s*(morning|afternoon|evening)|namaste|how are you\??|what can you do\??|help)[!.? ]*", last_user.lower()):
-            reply = "Hey! What are you launching, and roughly what budget (in ₹) are you working with?"
-            if self.enabled:
-                try:
-                    reply = self._call(
-                        f"You are Spend It Right, a sharp creator-marketing colleague. "
-                        f"The manager said: {last_user!r}. Reply in 1–2 warm, concise sentences asking what product/campaign they're launching and their rough budget in ₹. No bullets, no options, no USD."
-                    )
-                except Exception:
-                    pass
-            return {"ready": False, "question": reply, "quick_options": [],
-                    "goal": last_user, "budget": 1_000_000, "objective": "views", "exclude_flagged": False}
-
-        budget_guess = self._extract_budget(user_text)
-        obj_guess = self._detect_objective(user_turns)
-        excl_guess = bool(re.search(r"no flag|drop flag|safer|clean only|without flag|avoid flag|skip flag", user_text, re.I))
-        force_plan = bool(re.search(r"just (plan|build|show|go)|go ahead|plan it", last_user, re.I))
-
-        if budget_guess or force_plan or len(user_turns) >= 3:
-            clean_goal = " ".join(u for u in user_turns if not re.fullmatch(r"(hi+|hey+|hello+|yo+)[!.? ]*", u.lower()))
-            return {"ready": True, "question": None, "quick_options": [],
-                    "goal": clean_goal or last_user, "budget": budget_guess or 1_000_000,
-                    "objective": obj_guess, "exclude_flagged": excl_guess}
-
-        question = "Nice—what budget (in ₹) are you working with, and should I prioritize broad reach or stronger engagement?"
-        if self.enabled:
-            try:
-                question = self._call(
-                    f"You are Spend It Right, a calm colleague. Conversation:\n{convo}\n\n"
-                    f"Ask ONE natural follow-up (1–2 sentences) for their approximate budget in ₹ and whether reach or engagement matters more. No bullets, no USD, no preset options."
-                )
-            except Exception as e:
-                print(f"[intake_check fallback] {e}")
-        return {"ready": False, "question": question, "quick_options": [],
-                "goal": last_user, "budget": 1_000_000, "objective": obj_guess, "exclude_flagged": excl_guess}
-
-    def brief_note(self, goal: str, plan: dict) -> str:
-        if not plan["picks"]:
-            return plan.get("given_up", "Budget is below the lowest simulated creator fee—try raising your budget.")
-        top = plan["picks"][0]
-        n_creators = len(plan["picks"])
-        fallback = (
-            f"Anchored your {fmt_inr(plan['budget'])} brief around {n_creators} creators "
-            f"({fmt_inr(plan['spent'])} allocated, simulated). {top['creator_id']} leads with "
-            f"{fmt_views(top['pred_mid'])} predicted views; 80% reach spans "
-            f"{fmt_views(plan['total_low'])}–{fmt_views(plan['total_high'])}. Drag the slider or ask why anyone was skipped."
-        )
-        if not self.enabled:
-            return fallback
-        try:
-            facts = {
-                "goal": goal, "budget": fmt_inr(plan["budget"]), "spent": fmt_inr(plan["spent"]),
-                "objective": plan["objective"],
-                "range": f"{fmt_views(plan['total_low'])}–{fmt_views(plan['total_high'])}",
-                "avg_eng_pct": f"{plan['avg_eng_pct']:.1f}%",
-                "total_creators_count": n_creators,  # authoritative count
-                "picks_preview_only": [
-                    {"id": p["creator_id"], "niche": p["niche"], "spend": fmt_inr(p["spend_inr"]),
-                     "mid": fmt_views(p["pred_mid"]), "audit": p["audit_status"]}
-                    for p in plan["picks"][:6]
-                ],
-                "top_skipped": plan["given_up"],
-            }
-            raw = self._call(
-                f"Present this first creator plan to a colleague in 2–3 concise human sentences (no bullets). "
-                f"Highlight why the top pick fits and the key trade-off. "
-                f"You MUST state the exact total_creators_count ({n_creators} creators) — "
-                f"never count or restate picks_preview_only as the total. "
-                f"Copy exact ₹ strings verbatim; never invent numbers; never use scammer/fake/bot/fraud/guarantee. "
-                f"Facts (prices simulated): {json.dumps(facts)}"
-            )
-            return self._guard_text(raw, self._allowed_inr(plan), fallback, expected_creator_count=n_creators)
-        except Exception:
-            return fallback
-
-    def _rule_parse(self, text: str, cur_budget: int, cur_obj: str, cur_excl: bool):
-        b = self._extract_budget(text) or cur_budget
-        obj = self._detect_objective([text]) if re.search(r"\b(views?|reach|awareness|engag\w*|likes?|saves?|comments?)\b", text, re.I) else cur_obj
-        excl = True if re.search(r"drop flag|remove flag|exclude flag|safer|no review|clean only", text, re.I) else (False if re.search(r"allow flag|include flag|keep flag|allow cap", text, re.I) else cur_excl)
-        cid_m = re.search(r"Creator_\d{4}", text, re.I)
-        ask_why = bool(cid_m and re.search(r"why not|compare|what about|skip", text, re.I))
-        excl_ids = [cid_m.group(0)] if (cid_m and re.search(r"remove|drop|exclude|ban|\bno\b", text, re.I)) else []
-        changed = (b != cur_budget) or (obj != cur_obj) or (excl != cur_excl) or bool(excl_ids)
-        return {"action": "why_not" if ask_why else ("revise" if changed else "chat"),
-                "budget": b, "objective": obj, "exclude_flagged": excl,
-                "why_not": cid_m.group(0) if ask_why else None, "exclude_ids": excl_ids}
-
-    def parse_revision(self, text: str, cur_budget: int, cur_obj: str, cur_excl: bool):
-        base = self._rule_parse(text, cur_budget, cur_obj, cur_excl)
-        # Deterministic short-circuit for "Why not Creator_XXXX?" — Gemini can return chat instead
-        # of why_not on the free tier, so trust the regex parser whenever it already matched.
-        if base["action"] == "why_not":
-            return base
-        if not self.enabled: return base
-        try:
-            prompt = (
-                f"Classify message and extract edits as strict JSON ONLY. "
-                f"Current: budget={cur_budget}, objective='{cur_obj}', exclude_flagged={cur_excl}. Message: {text!r}. "
-                f"Keys: action ('chat'|'revise'|'why_not'), budget (int INR), objective ('views'|'engagement'), "
-                f"exclude_flagged (bool), why_not (Creator_XXXX or null), exclude_ids ([Creator_XXXX])."
-            )
-            p = self._parse_json(self._call(prompt))
-            return {
-                "action": p["action"] if p.get("action") in ("chat", "revise", "why_not") else base["action"],
-                "budget": int(p.get("budget") or base["budget"]),
-                "objective": p["objective"] if p.get("objective") in ("views", "engagement") else base["objective"],
-                "exclude_flagged": bool(p.get("exclude_flagged", base["exclude_flagged"])),
-                "why_not": p.get("why_not") or base["why_not"],
-                "exclude_ids": p.get("exclude_ids") or base["exclude_ids"],
-            }
-        except Exception:
-            return base
-
-    def reply_chat(self, user_msg: str, plan: dict, history: list = None) -> str:
-        fallback = (f"Currently allocating {fmt_inr(plan['spent'])} of {fmt_inr(plan['budget'])} across {len(plan['picks'])} creators "
-                    f"({fmt_views(plan['total_low'])}–{fmt_views(plan['total_high'])} expected 80% reach, {plan['avg_eng_pct']:.1f}% avg like rate). "
-                    "Review flags indicate statistical variance worth checking—no outcome is promised.")
-        if not self.enabled: return fallback
-        try:
-            n_creators = len(plan["picks"])
-            facts = {
-                "budget": fmt_inr(plan["budget"]), "spent": fmt_inr(plan["spent"]),
-                "objective": plan["objective"],
-                "range": f"{fmt_views(plan['total_low'])}–{fmt_views(plan['total_high'])}",
-                "avg_eng_pct": f"{plan['avg_eng_pct']:.1f}%",
-                "total_creators_count": n_creators,
-                "picks": [
-                    {"id": p["creator_id"], "niche": p["niche"], "spend": fmt_inr(p["spend_inr"]),
-                     "mid": fmt_views(p["pred_mid"]), "audit": p["audit_status"]}
-                    for p in plan["picks"]
-                ],
-                "given_up": plan.get("given_up"),
-            }
-            raw = self._call(
-                f"You are Spend It Right, a calm creator strategist.\nRecent:\n{self._fmt_history(history or [])}\n\n"
-                f"Manager asks: {user_msg!r}\nReply naturally in 2–3 short sentences. "
-                f"If you mention the roster size, use total_creators_count ({n_creators}). "
-                f"Copy exact ₹ strings verbatim; never invent numbers; never use scammer/scam/fraud/fake/bot/guarantee. "
-                f"Facts (prices simulated): {json.dumps(facts)}"
-            )
-            return self._guard_text(raw, self._allowed_inr(plan), fallback, expected_creator_count=n_creators)
-        except Exception:
-            return fallback
-
-    def write_reply(self, user_msg: str, plan: dict, prev: dict = None, history: list = None) -> str:
-        old_ids = {p["creator_id"] for p in (prev or {}).get("picks", [])}
-        new_ids = {p["creator_id"] for p in plan["picks"]}
-        dropped, added = sorted(old_ids - new_ids), sorted(new_ids - old_ids)
-        fallback = (
-            f"Adjusted to {fmt_inr(plan['budget'])} ({fmt_inr(plan['spent'])} across {len(plan['picks'])} creators). "
-            + (f"Dropped {', '.join(dropped[:3])}. " if dropped else "")
-            + (f"Added {', '.join(added[:3])}. " if added else "")
-            + f"Expected 80% reach: {fmt_views(plan['total_low'])}–{fmt_views(plan['total_high'])} ({plan['avg_eng_pct']:.1f}% avg like rate)."
-        )
-        if not self.enabled: return fallback
-        try:
-            n_creators = len(plan["picks"])
-            facts = {
-                "prev_budget": fmt_inr(prev["budget"]) if prev else None,
-                "new_budget": fmt_inr(plan["budget"]),
-                "new_spent": fmt_inr(plan["spent"]),
-                "prev_mid": fmt_views(prev["total_mid"]) if prev else None,
-                "new_mid": fmt_views(plan["total_mid"]),
-                "new_range": f"{fmt_views(plan['total_low'])}–{fmt_views(plan['total_high'])}",
-                "prev_eng": f"{prev['avg_eng_pct']:.1f}%" if prev else None,
-                "new_eng": f"{plan['avg_eng_pct']:.1f}%",
-                "total_creators_count": n_creators,
-                "dropped": dropped[:4], "added": added[:4], "objective": plan["objective"],
-            }
-            raw = self._call(
-                f"You are Spend It Right, a sharp strategist. Recent:\n{self._fmt_history(history or [])}\n\n"
-                f"Manager did: {user_msg!r}\nExplain the strategic trade-off in 2 natural sentences (no robotic status logs). "
-                f"If you mention the roster size, use total_creators_count ({n_creators}). "
-                f"Copy exact ₹ strings verbatim; never invent numbers; never use scammer/scam/fraud/fake/bot/guarantee. "
-                f"Facts (prices simulated): {json.dumps(facts)}"
-            )
-            return self._guard_text(raw, self._allowed_inr(plan, prev), fallback, expected_creator_count=n_creators)
-        except Exception:
-            return fallback
+    def lookup_creator(self, cid: str, budget: int = 1_000_000, goal: str = ""):
+        m = self.pool[self.pool["creator_id"].str.lower() == cid.lower()]
+        if m.empty: return None
+        r = m.iloc[0]
+        _, brand_ok = self._relevance_and_mask(goal) if goal else (None, np.ones(len(self.pool), dtype=bool))
+        is_ok = bool(brand_ok[m.index[0]])
+        return {
+            "creator_id": r["creator_id"], "category": r["category"], "price_inr": int(r["simulated_price_inr"]),
+            "pred_mid": float(r["pred_mid"]), "baseline_views": float(r["baseline_views"]),
+            "audit_status": r["audit_status"], "audit_note": r["audit_note"],
+            "reason": self._skip_reason(r, budget, is_ok),
+        }
