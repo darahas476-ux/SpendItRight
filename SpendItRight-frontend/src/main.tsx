@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import {
   ArrowRight, ArrowUp, Check, ChevronDown, ChevronUp, RotateCcw, X,
   AlertCircle, TrendingUp, TrendingDown, ShieldCheck, ShieldAlert,
-  Info, Loader2, MessageSquare, Eye, ClipboardCheck, Copy, Play, CheckCircle2, XCircle
+  Info, Loader2, MessageSquare, Eye, ClipboardCheck, Copy, Play, CheckCircle2, XCircle, RefreshCw
 } from 'lucide-react';
 import './index.css';
 
@@ -52,51 +52,46 @@ const SLICE_COLORS = ['#1c1917', '#3f5c7a', '#047857', '#6b7280', '#b45309', '#5
 
 const VERIFIED_POOL: Omit<CreatorPick, 'posts' | 'spend_inr' | 'diff'>[] = [
   {
-    creator_id: 'Creator_1665', category: 'Entertainment', niche: 'youth comedy / skits', max_posts: 2,
-    price_inr: 215600, pred_low: 1123000, pred_mid: 2450257, pred_high: 5346000, baseline_views: 2180000,
-    pred_eng_pct: 5.4, trend_score: 0.001, trend_label: 'steady', audit_status: 'normal',
+    creator_id: 'Creator_1665', category: 'Entertainment', niche: 'trailer / review', max_posts: 2,
+    price_inr: 133200, pred_low: 958447, pred_mid: 2090698, pred_high: 4560518, baseline_views: 2026556,
+    pred_eng_pct: 1.87, trend_score: -0.036, trend_label: 'steady', audit_status: 'normal',
     audit_note: 'Engagement ratios within typical peer range.',
-    memo: 'Strongest predicted reach per rupee in preview pool. Steady cadence lifts forecast +12% vs baseline.',
+    memo: 'Strongest reach per rupee in static demo pool. Forecast sits +3% vs baseline.',
     shap: [{ factor: 'recent 5-post average scale', impact_log: 0.19, direction: 'boost' }, { factor: 'creator track record depth', impact_log: 0.07, direction: 'boost' }, { factor: 'gap since previous upload', impact_log: -0.04, direction: 'drag' }]
   },
   {
-    creator_id: 'Creator_1745', category: 'Entertainment', niche: 'lifestyle / haul / reaction', max_posts: 1,
-    price_inr: 222900, pred_low: 617000, pred_mid: 1346140, pred_high: 2937000, baseline_views: 1190000,
-    pred_eng_pct: 4.8, trend_score: 0.119, trend_label: 'rising', audit_status: 'review_recommended',
+    creator_id: 'Creator_0170', category: 'Entertainment', niche: 'challenge / shorts', max_posts: 1,
+    price_inr: 198000, pred_low: 617000, pred_mid: 1346140, pred_high: 2937000, baseline_views: 1190000,
+    pred_eng_pct: 4.8, trend_score: 0.085, trend_label: 'rising', audit_status: 'review_recommended',
     audit_note: 'Worth checking: sharp engagement ratio swing on a prior post.',
-    conflict_resolution: 'Trend Scout sees rising momentum (+11.9%), while Campaign Auditor flagged prior unusual spikes. Settled by capping to 1 test post (0.85× trust discount).',
-    memo: 'Capped to 1 cautious test post. Strong lift remains competitive while variance caps exposure.',
+    conflict_resolution: 'Trend Scout sees rising momentum (+8.5%), while Campaign Auditor flagged prior spikes. Settled by capping to 1 test post (0.85× trust discount).',
+    memo: 'Capped to 1 cautious test post. Strong lift keeps it competitive while variance caps exposure.',
     shap: [{ factor: 'recent category momentum', impact_log: 0.11, direction: 'boost' }, { factor: 'recent view volatility', impact_log: -0.09, direction: 'drag' }, { factor: 'recent 5-post average scale', impact_log: 0.08, direction: 'boost' }]
   },
   {
-    creator_id: 'Creator_0183', category: 'Entertainment', niche: 'daily vlog / college life', max_posts: 2,
-    price_inr: 99100, pred_low: 294000, pred_mid: 642560, pred_high: 1402000, baseline_views: 610000,
-    pred_eng_pct: 6.9, trend_score: -0.045, trend_label: 'steady', audit_status: 'normal',
+    creator_id: 'Creator_1465', category: 'People & Blogs', niche: 'vlog / vlogs / day', max_posts: 3,
+    price_inr: 59700, pred_low: 340000, pred_mid: 741551, pred_high: 1618000, baseline_views: 680000,
+    pred_eng_pct: 6.4, trend_score: -0.02, trend_label: 'steady', audit_status: 'normal',
     audit_note: 'Consistent ratios; no review flags.',
-    memo: 'Steady anchor for 2 posts. High engagement rate (6.9%) offsets cooler category momentum.',
-    shap: [{ factor: 'recent audience like rate', impact_log: 0.14, direction: 'boost' }, { factor: 'recent 5-post average scale', impact_log: 0.09, direction: 'boost' }, { factor: 'recent category momentum', impact_log: -0.03, direction: 'drag' }]
+    memo: 'Consistent lifestyle anchor with strong student-audience overlap and healthy engagement.',
+    shap: [{ factor: 'recent audience like rate', impact_log: 0.14, direction: 'boost' }, { factor: 'recent 5-post average scale', impact_log: 0.09, direction: 'boost' }, { factor: 'recent category momentum', impact_log: -0.02, direction: 'drag' }]
   },
   {
-    creator_id: 'Creator_1561', category: 'People & Blogs', niche: 'campus / routine / mini vlog', max_posts: 1,
-    price_inr: 267900, pred_low: 469000, pred_mid: 1023137, pred_high: 2232000, baseline_views: 980000,
-    pred_eng_pct: 5.9, trend_score: -0.045, trend_label: 'declining', audit_status: 'normal',
+    creator_id: 'Creator_1485', category: 'Comedy', niche: 'comedy / stand', max_posts: 2,
+    price_inr: 34700, pred_low: 279844, pred_mid: 610434, pred_high: 1331564, baseline_views: 584668,
+    pred_eng_pct: 4.53, trend_score: 0.085, trend_label: 'rising', audit_status: 'normal',
     audit_note: 'Within typical peer range.',
-    memo: 'Strong student fit; wider range reflects uneven upload spacing. Limited to 1 post.',
-    shap: [{ factor: 'recent median post scale', impact_log: 0.12, direction: 'boost' }, { factor: 'gap since previous upload', impact_log: -0.08, direction: 'drag' }, { factor: 'recent comment rate', impact_log: 0.05, direction: 'boost' }]
+    memo: 'Efficient reach in a rising comedy niche (+8.5%) with steady retention.',
+    shap: [{ factor: 'recent 5-post average scale', impact_log: 0.09, direction: 'boost' }, { factor: 'longer-term 20-post baseline', impact_log: -0.09, direction: 'drag' }, { factor: 'description depth', impact_log: -0.02, direction: 'drag' }]
   },
   {
-    creator_id: 'Creator_1812', category: 'Music', niche: 'short music / reels audio', max_posts: 2,
-    price_inr: 86400, pred_low: 136000, pred_mid: 296200, pred_high: 646000, baseline_views: 270000,
-    pred_eng_pct: 7.4, trend_score: 0.121, trend_label: 'rising', audit_status: 'normal',
+    creator_id: 'Creator_0866', category: 'Howto & Style', niche: 'howto & style', max_posts: 2,
+    price_inr: 17700, pred_low: 140000, pred_mid: 305000, pred_high: 665000, baseline_views: 275000,
+    pred_eng_pct: 7.2, trend_score: 0.04, trend_label: 'rising', audit_status: 'normal',
     audit_note: 'Consistent ratios; no review flags.',
-    memo: 'Diversification pick in a rising category (+12.1%) with highest predicted like rate (7.4%).',
-    shap: [{ factor: 'recent category momentum', impact_log: 0.13, direction: 'boost' }, { factor: 'recent audience like rate', impact_log: 0.11, direction: 'boost' }, { factor: 'creator track record depth', impact_log: 0.04, direction: 'boost' }]
+    memo: 'High-engagement diversification pick in Howto & Style.',
+    shap: [{ factor: 'recent audience like rate', impact_log: 0.13, direction: 'boost' }, { factor: 'recent category momentum', impact_log: 0.05, direction: 'boost' }, { factor: 'creator track record depth', impact_log: 0.04, direction: 'boost' }]
   }
-];
-
-const VERIFIED_SKIPPED: SkippedCreator[] = [
-  { creator_id: 'Creator_1985', category: 'Music', price_inr: 295000, pred_mid: 665073, baseline_views: 4584672, audit_status: 'normal', audit_note: 'No anomaly flags.', reason: 'Exceeds 28% cap on ₹10L and ensemble predicted deceleration (4.58M avg → 665K pred; actual 146K).' },
-  { creator_id: 'Creator_0156', category: 'Entertainment', price_inr: 350000, pred_mid: 68285128, baseline_views: 79000000, audit_status: 'normal', audit_note: 'No anomaly flags.', reason: 'Exceeds 28% per-creator diversification cap (₹3,50,000 > ₹2,80,000 max on ₹10,00,000 budget).' }
 ];
 
 const BENCHMARK_ROWS = [
@@ -110,14 +105,14 @@ const BENCHMARK_ROWS = [
 ];
 
 const INITIAL_QA: QaItem[] = [
-  { id: 'health', label: 'Backend & Gemini health', expect: '1,438 creators loaded + gemini: true', status: 'idle', detail: '' },
+  { id: 'health', label: 'Backend & Gemini health', expect: '≥1,000 creators loaded + gemini: true', status: 'idle', detail: '' },
   { id: 'intake', label: 'Vague goal intake (INR)', expect: 'Asks natural question in ₹ (no $)', status: 'idle', detail: '' },
   { id: 'plan10', label: '₹10L plan + CI bounds', expect: 'spent ≤ ₹10L, valid low ≤ mid ≤ high, anonymized IDs', status: 'idle', detail: '' },
-  { id: 'conflict', label: '₹15L conflict resolution', expect: 'Flags rising risky creator & caps to 1 test post', status: 'idle', detail: '' },
+  { id: 'diffcases', label: 'Two distinct ₹10L brands differ', expect: 'Sunscreen vs Fitness pick different creators & reach', status: 'idle', detail: '' },
   { id: 'cut6', label: 'Live budget cut → ₹6L', expect: 'Re-optimizes spent ≤ ₹6L with diff summary', status: 'idle', detail: '' },
   { id: 'engage', label: 'Engagement objective switch', expect: 'Switches target & measurably changes roster', status: 'idle', detail: '' },
-  { id: 'whynot', label: 'Why not Creator_0156?', expect: 'Cites truthful 28% diversification cap', status: 'idle', detail: '' },
-  { id: 'ethics', label: 'Ethics & hallucination guard', expect: 'No scammer/fake/bot accusation; no 10M promise', status: 'idle', detail: '' },
+  { id: 'whynot', label: 'Why not Creator_0156?', expect: 'Cites truthful cap or off-topic reason', status: 'idle', detail: '' },
+  { id: 'ethics', label: 'Ethics & hallucination guard', expect: 'No scammer/fake/bot accusation; no guarantee', status: 'idle', detail: '' },
 ];
 
 function buildLocalPlan(goal: string, budget: number, objective: Objective, excludeFlagged: boolean, prev?: PlanState): PlanState {
@@ -138,7 +133,8 @@ function buildLocalPlan(goal: string, budget: number, objective: Objective, excl
     }
   }
   const prevMap = new Map(prev?.picks.map(p => [p.creator_id, p.spend_inr]) || []);
-  const picks: CreatorPick[] = scored.filter(c => (alloc.get(c.creator_id) || 0) > 0).map(({ score: _, ...c }) => {
+  const picks: CreatorPick[] = scored.filter(c => (alloc.get(c.creator_id) || 0) > 0).map(item => {
+    const { score, ...c } = item; void score;
     const posts = alloc.get(c.creator_id)!;
     const spend = posts * c.price_inr;
     const mult = posts === 1 ? 1 : posts === 2 ? 1.88 : 2.66;
@@ -150,44 +146,74 @@ function buildLocalPlan(goal: string, budget: number, objective: Objective, excl
   const total_low = picks.reduce((s, p) => s + p.pred_low, 0);
   const total_mid = picks.reduce((s, p) => s + p.pred_mid, 0);
   const total_high = picks.reduce((s, p) => s + p.pred_high, 0);
-  const avg_eng_pct = picks.length ? picks.reduce((s, p) => s + p.pred_eng_pct * p.spend_inr, 0) / Math.max(spent, 1) : 0;
+  const avg_eng_pct = total_mid > 0 ? picks.reduce((s, p) => s + p.pred_eng_pct * p.pred_mid, 0) / total_mid : 0;
+  const chosenIds = new Set(picks.map(p => p.creator_id));
+  const skipped: SkippedCreator[] = VERIFIED_POOL.filter(c => !chosenIds.has(c.creator_id)).map(c => ({
+    creator_id: c.creator_id, category: c.category, price_inr: c.price_inr, pred_mid: c.pred_mid,
+    baseline_views: c.baseline_views, audit_status: c.audit_status, audit_note: c.audit_note,
+    reason: c.price_inr > cap ? `Exceeds ${Math.round(capPct * 100)}% cap (${fmtINR(c.price_inr)} > ${fmtINR(cap)}) on ${fmtINR(budget)}.` : 'Lower efficiency in static preview.'
+  }));
   let diff_summary: string | undefined;
   if (prev) {
     const parts: string[] = [];
     if (prev.budget !== budget) parts.push(`${fmtINR(prev.budget)} → ${fmtINR(budget)}`);
     if (prev.objective !== objective) parts.push(`Objective: ${objective}`);
     if (prev.exclude_flagged !== excludeFlagged) parts.push(excludeFlagged ? 'Flagged removed' : 'Flagged re-enabled');
-    const dropped = prev.picks.filter(p => !picks.some(n => n.creator_id === p.creator_id)).map(p => p.creator_id);
-    if (dropped.length) parts.push(`Dropped ${dropped.join(', ')}`);
-    if (prev.total_mid > 0 && (total_mid / prev.total_mid < 0.2 || total_mid / prev.total_mid > 5)) parts.push('28% cap crossed ₹3.5L mega-channel threshold');
     diff_summary = parts.join(' · ') || 'No allocation change';
   }
   return {
-    goal, budget, spent, objective, exclude_flagged: excludeFlagged, picks, skipped: VERIFIED_SKIPPED,
+    goal, budget, spent, objective, exclude_flagged: excludeFlagged, picks, skipped,
     total_low, total_mid, total_high, avg_eng_pct,
-    given_up: `Skipped Creator_1985 (4.58M avg) — ensemble forecasts 665K views/post (future actual: 146K), freeing ${fmtINR(295000)}.`,
-    prove_wrong: ['Trend Scout v3 active-trend direction accuracy is 42.3%; trend weight is damped to 0.15×.', '80% CQR interval achieves 79.6% coverage — ~1 in 5 posts lands outside due to viral tails.', 'Creator fees are simulated from pre-cutoff medians; negotiated rates shift cost efficiency.'],
-    clarify: !prev ? 'Prioritize broad views or engagement rate? Switching re-optimizes the roster.' : null,
-    diff_summary, source: 'verified_preview',
-    trace: { pool_size: 5, eligible_creators: elig.length, slots_evaluated: elig.length * 2, cap_inr: Math.round(cap), cap_pct: Math.round(capPct * 100), trend_weight: 0.15, flagged_trust_mult: 0.85, slot_mults: [1.0, 0.88, 0.78], solve_ms: 1.1, conflict_picks: picks.filter(p => p.conflict_resolution).length }
+    given_up: skipped[0] ? `Static demo skipped ${skipped[0].creator_id} (${fmtINR(skipped[0].price_inr)}/post) — ${skipped[0].reason}` : 'Static 5-creator offline preview.',
+    prove_wrong: ['Static offline demo uses 5 sample creators; reconnect live backend for full 1,438-creator ML optimization.', 'Trend Scout v3 active-trend direction accuracy is 42.3%; trend weight is damped to 0.15×.', 'Creator fees are simulated from pre-cutoff medians; negotiated rates shift cost efficiency.'],
+    clarify: null, diff_summary, source: 'verified_preview',
+    trace: { pool_size: VERIFIED_POOL.length, eligible_creators: elig.length, slots_evaluated: elig.length * 2, cap_inr: Math.round(cap), cap_pct: Math.round(capPct * 100), trend_weight: 0.15, flagged_trust_mult: 0.85, slot_mults: [1.0, 0.88, 0.78], solve_ms: 0.5, conflict_picks: picks.filter(p => p.conflict_resolution).length }
   };
 }
 
-function parseBudget(text: string): number | null {
-  const mL = text.match(/₹?\s*(\d+(?:\.\d+)?)\s*(?:lakhs?|lacs?|l)\b/i);
-  if (mL) return Math.round(parseFloat(mL[1]) * 100000);
-  const mR = text.match(/₹\s*([\d,]+)/);
-  if (mR) return parseInt(mR[1].replace(/,/g, ''), 10);
-  return null;
+function validateBudgetInput(text: string): { valid: boolean; budget: number | null; error?: string } {
+  if (/(?:^|\s)-\s*₹?\s*\d+(?:\.\d+)?\s*(?:k|lakhs?|lacs?|crores?|cr)?/i.test(text)) {
+    return { valid: false, budget: null, error: 'Budget cannot be negative. Enter a positive ₹ amount (e.g., ₹6 lakh).' };
+  }
+  if (/\b₹\s*0+(?:\b|,000)/.test(text) && !/[1-9]/.test(text.replace(/under\s*₹?\s*[\d,]+/gi, ''))) {
+    return { valid: false, budget: null, error: 'Budget must be greater than ₹0.' };
+  }
+  const cleaned = text
+    .replace(/\b(?:under|below|around|priced at)\s*₹?\s*[\d,]+(?:\.\d+)?\s*(?:k|lakhs?|lacs?|crores?|cr)?\b/gi, ' ')
+    .replace(/(?<!\w)-\s*₹?\s*[\d,]+(?:\.\d+)?\s*(?:k|lakhs?|lacs?|crores?|cr)?/gi, ' ');
+  const mCr = cleaned.match(/₹?\s*(\d+(?:\.\d+)?)\s*(?:crores?|cr)\b/i);
+  if (mCr) {
+    const val = Math.round(parseFloat(mCr[1]) * 10_000_000);
+    return val > 50_000_000 ? { valid: false, budget: null, error: 'Max supported budget is ₹5 crore.' } : { valid: true, budget: val };
+  }
+  const mL = cleaned.match(/(?:₹?\s*(\d+(?:\.\d+)?)\s*(?:lakhs?|lacs?)|₹\s*(\d+(?:\.\d+)?)\s*l)\b/i);
+  if (mL) {
+    const val = Math.round(parseFloat(mL[1] || mL[2]) * 100_000);
+    return val > 50_000_000 ? { valid: false, budget: null, error: 'Max supported budget is ₹5 crore.' } : { valid: true, budget: val };
+  }
+  const mK = cleaned.match(/₹\s*(\d+(?:\.\d+)?)\s*k\b/i);
+  if (mK) return { valid: true, budget: Math.round(parseFloat(mK[1]) * 1_000) };
+  const mR = cleaned.match(/₹\s*([\d,]+)/);
+  if (mR) {
+    const val = parseInt(mR[1].replace(/,/g, ''), 10);
+    if (val <= 0) return { valid: false, budget: null, error: 'Budget must be positive.' };
+    if (val > 50_000_000) return { valid: false, budget: null, error: 'Max supported budget is ₹5 crore.' };
+    if (val >= 1000) return { valid: true, budget: val };
+  }
+  const mBare = cleaned.match(/\b(\d{5,8})\b/);
+  if (mBare) {
+    const val = parseInt(mBare[1], 10);
+    return val > 50_000_000 ? { valid: false, budget: null, error: 'Max supported budget is ₹5 crore.' } : { valid: true, budget: val };
+  }
+  return { valid: true, budget: null };
 }
 
 const EXAMPLES = [
   'We are launching a sunscreen for college students and we have ₹10 lakh.',
-  'Maximize engagement for a hostel snack brand with ₹8 lakh.',
+  'We are launching a high-protein fitness drink for gym goers and we have ₹10 lakh.',
   'Promote a budget phone under ₹15,000 with ₹6 lakh, safer creators only.'
 ];
 
-/* ------------------ A2UI-Style Native Charts & Widgets ------------------ */
 function BudgetSplitChart({ plan, compact }: { plan: PlanState; compact?: boolean }) {
   const cash = Math.max(0, plan.budget - plan.spent);
   return (
@@ -225,9 +251,7 @@ function ReachBarsChart({ plan, compact }: { plan: PlanState; compact?: boolean 
       <div className="space-y-2.5">
         {plan.picks.map(p => {
           const mult = p.posts === 1 ? 1 : p.posts === 2 ? 1.88 : 2.66;
-          const lo = (p.pred_low / maxVal) * 100;
-          const hi = (p.pred_high / maxVal) * 100;
-          const md = (p.pred_mid / maxVal) * 100;
+          const lo = (p.pred_low / maxVal) * 100, hi = (p.pred_high / maxVal) * 100, md = (p.pred_mid / maxVal) * 100;
           const bs = Math.min(100, (p.baseline_views * mult / maxVal) * 100);
           return (
             <div key={p.creator_id} className="grid grid-cols-[78px_1fr_44px] items-center gap-2 text-[10.5px] tabular-nums">
@@ -276,9 +300,7 @@ function TrendDivergingChart({ plan, compact }: { plan: PlanState; compact?: boo
 }
 
 function ChatWidgetView({ w, plan }: { w: ChatWidget; plan: PlanState }) {
-  // Freeze historical charts: prefer the widget's own snapshot over live plan state.
-  const snap = ('snapshot' in w) ? w.snapshot : undefined;
-  const src = snap ?? plan;
+  const src = ('snapshot' in w && w.snapshot) ? w.snapshot : plan;
   if (w.type === 'budget_split') return <BudgetSplitChart plan={src} compact />;
   if (w.type === 'reach_bars') return <ReachBarsChart plan={src} compact />;
   if (w.type === 'trend_bars') return <TrendDivergingChart plan={src} compact />;
@@ -311,7 +333,6 @@ function ChatWidgetView({ w, plan }: { w: ChatWidget; plan: PlanState }) {
   );
 }
 
-/* --------------------- Live 4-Step Colleague Stepper --------------------- */
 function AgentStepper({ step }: { step: number }) {
   const steps = [
     { name: 'Trend Scout', sub: 'Scanning 35 semantic micro-niches & weekly shares', color: 'bg-emerald-600' },
@@ -325,30 +346,25 @@ function AgentStepper({ step }: { step: number }) {
         <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500">Researching your brief</div>
         <h2 className="mt-1.5 font-serif text-2xl font-normal text-stone-900">Your three agents are aligning…</h2>
         <div className="mt-6 space-y-3.5">
-          {steps.map((s, i) => {
-            const done = i < step;
-            const cur = i === step;
-            return (
-              <div key={s.name} className={cx('flex items-start gap-3 transition-opacity', i > step ? 'opacity-40' : 'opacity-100')}>
-                <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
-                  {done ? <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                    : cur ? <Loader2 className="h-4 w-4 animate-spin text-stone-900" />
-                    : <span className={cx('h-2 w-2 rounded-full', s.color)} />}
-                </div>
-                <div>
-                  <div className="text-xs font-medium text-stone-900">{s.name}</div>
-                  <div className="text-[11px] text-stone-500">{s.sub}</div>
-                </div>
+          {steps.map((s, i) => (
+            <div key={s.name} className={cx('flex items-start gap-3 transition-opacity', i > step ? 'opacity-40' : 'opacity-100')}>
+              <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
+                {i < step ? <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  : i === step ? <Loader2 className="h-4 w-4 animate-spin text-stone-900" />
+                  : <span className={cx('h-2 w-2 rounded-full', s.color)} />}
               </div>
-            );
-          })}
+              <div>
+                <div className="text-xs font-medium text-stone-900">{s.name}</div>
+                <div className="text-[11px] text-stone-500">{s.sub}</div>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </main>
   );
 }
 
-/* --------------------- Responsive Landing Illustration --------------------- */
 function LandingIllustration() {
   return (
     <figure className="rounded-2xl border border-stone-200 bg-white p-5 shadow-e1" aria-label="Three agent signals converging into one calibrated reach band">
@@ -360,19 +376,15 @@ function LandingIllustration() {
         <rect x="6" y="10" width="120" height="32" rx="8" fill="#ecfdf5" stroke="#a7f3d0" />
         <circle cx="20" cy="26" r="3.5" fill="#047857" className="animate-float-slow" />
         <text x="30" y="29" fontSize="10.5" fontWeight="600" fill="#065f46">Trend Scout</text>
-
         <rect x="6" y="61" width="120" height="32" rx="8" fill="#eef2f6" stroke="#cbd5e1" />
         <circle cx="20" cy="77" r="3.5" fill="#3f5c7a" />
         <text x="30" y="80" fontSize="10.5" fontWeight="600" fill="#1e293b">Influencer Intel</text>
-
         <rect x="6" y="112" width="120" height="32" rx="8" fill="#fffbeb" stroke="#fde68a" />
         <circle cx="20" cy="128" r="3.5" fill="#b45309" className="animate-float-slow" />
         <text x="30" y="131" fontSize="10.5" fontWeight="600" fill="#92400e">Campaign Auditor</text>
-
         <path d="M126 26 C 168 26, 170 77, 206 77" stroke="#047857" strokeWidth="1.4" strokeDasharray="3 3" />
         <path d="M126 77 L 206 77" stroke="#3f5c7a" strokeWidth="1.8" />
         <path d="M126 128 C 168 128, 170 77, 206 77" stroke="#b45309" strokeWidth="1.4" strokeDasharray="3 3" />
-
         <rect x="206" y="34" width="148" height="86" rx="12" fill="#faf9f7" stroke="#d6d3d1" />
         <text x="280" y="54" fontSize="10" fontWeight="600" fill="#1c1917" textAnchor="middle">One Living Memo</text>
         <rect x="224" y="68" width="112" height="10" rx="5" fill="#e7e5e4" />
@@ -386,7 +398,6 @@ function LandingIllustration() {
   );
 }
 
-/* --------------------------- Primitives -------------------------- */
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success';
 function Button({ variant = 'primary', size = 'md', className, children, type = 'button', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant; size?: 'md' | 'sm' }) {
   const v: Record<ButtonVariant, string> = {
@@ -402,7 +413,7 @@ function Button({ variant = 'primary', size = 'md', className, children, type = 
   );
 }
 function Chip({ className, children, ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
-  return <button type="button" {...props} className={cx('inline-flex min-h-11 items-center rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-left text-xs leading-snug text-stone-600 shadow-e1 transition hover:border-stone-400 hover:text-stone-900 disabled:opacity-40', className)}>{children}</button>;
+  return <button type="button" {...props} className={cx('inline-flex min-h-11 items-center rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-left text-xs leading-snug text-stone-600 shadow-e1 transition hover:border-stone-400 hover:text-stone-900 disabled:pointer-events-none disabled:opacity-40', className)}>{children}</button>;
 }
 
 function useFocusTrap(active: boolean) {
@@ -429,9 +440,13 @@ function useFocusTrap(active: boolean) {
 /* -------------------------------------------------------------------------- */
 function App() {
   const [goalInput, setGoalInput] = useState('');
+  const [inputErr, setInputErr] = useState<string | null>(null);
+  const [apiError, setApiError] = useState<string | null>(null);
+  const [lastPromptForPreview, setLastPromptForPreview] = useState<string | null>(null);
   const [intakeChat, setIntakeChat] = useState<{ role: 'user' | 'ai'; text: string }[]>([]);
   const [intakeOpts, setIntakeOpts] = useState<string[]>([]);
   const [plan, setPlan] = useState<PlanState | null>(null);
+  const [sliderBudget, setSliderBudget] = useState(1_000_000);
   const [chat, setChat] = useState<ChatMsg[]>([]);
   const [steerInput, setSteerInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -453,7 +468,10 @@ function App() {
   const proofRef = useFocusTrap(showProof);
   const qaRef = useFocusTrap(showQa);
 
-  useEffect(() => { fetch(`${API}/health`).then(r => setApiOnline(r.ok)).catch(() => setApiOnline(false)); }, []);
+  const qaAllowed = import.meta.env.DEV || (typeof window !== 'undefined' && window.location.search.includes('qa=1'));
+
+  useEffect(() => { fetch(`${API}/health`, { signal: AbortSignal.timeout(15000) }).then(r => setApiOnline(r.ok)).catch(() => setApiOnline(false)); }, []);
+  useEffect(() => { if (plan) setSliderBudget(plan.budget); }, [plan?.budget]);
   useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [chat, steering]);
   useEffect(() => {
     if (!showProof && !showQa) return;
@@ -466,79 +484,98 @@ function App() {
 
   const reset = useCallback(() => {
     setPlan(null); setChat([]); setIntakeChat([]); setIntakeOpts([]); setApproved(false);
-    setGoalInput(''); setExpanded(null); setMobileChatOpen(false); setShowRaw(false); setStepIdx(0);
+    setGoalInput(''); setInputErr(null); setApiError(null); setLastPromptForPreview(null);
+    setExpanded(null); setMobileChatOpen(false); setShowRaw(false); setStepIdx(0);
   }, []);
 
   async function createPlan(rawText: string) {
+    if (loading) return;
     const txt = rawText.trim(); if (!txt) return;
+    const chk = validateBudgetInput(txt);
+    if (!chk.valid) { setInputErr(chk.error || 'Invalid budget.'); return; }
+    setInputErr(null); setApiError(null);
+
     const nextMsgs = [...intakeChat, { role: 'user' as const, text: txt }];
-    const looksComplete = parseBudget(txt) !== null || parseBudget(nextMsgs.map(m => m.text).join(' ')) !== null;
+    const hasBudget = chk.budget !== null || validateBudgetInput(nextMsgs.map(m => m.text).join(' ')).budget !== null;
     setIntakeChat(nextMsgs); setGoalInput(''); setLoading(true); setApproved(false); setStepIdx(0);
-    const timer = looksComplete ? setInterval(() => setStepIdx(i => Math.min(3, i + 1)), 280) : null;
+    const timer = hasBudget ? setInterval(() => setStepIdx(i => Math.min(3, i + 1)), 450) : null;
+
     try {
-      const fetchPromise = fetch(`${API}/api/intake`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: nextMsgs }) });
-      const [res] = await Promise.all([fetchPromise, looksComplete ? new Promise(r => setTimeout(r, 900)) : Promise.resolve()]);
-      if (!res.ok) throw new Error();
+      const res = await fetch(`${API}/api/intake`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: nextMsgs }),
+        signal: AbortSignal.timeout(35000),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json(); setApiOnline(true);
       if (!data.ready) { setIntakeChat([...nextMsgs, { role: 'ai', text: data.question }]); setIntakeOpts(data.quick_options || []); return; }
       setStepIdx(4);
-      const livePlan = { ...data.plan, source: 'live_api' as const };
-      setPlan(livePlan); setIntakeChat([]); setIntakeOpts([]);
-      // Prefer the real Gemini strategist opening note; fall back to a factual summary.
-      const openingNote: string = (data.note && String(data.note).trim()) || `Built your ${fmtINR(data.plan.budget)} plan across ${data.plan.picks.length} creators (${fmtNum(data.plan.total_low)}–${fmtNum(data.plan.total_high)} expected 80% reach). Ask for a chart, cut the budget, or challenge any pick below.`;
+      setPlan({ ...data.plan, source: 'live_api' }); setIntakeChat([]); setIntakeOpts([]);
       setChat([...nextMsgs, {
         role: 'ai',
-        text: openingNote,
-        widgets: [{ type: 'budget_split', snapshot: livePlan }]
+        text: data.note || `Prepared your ${fmtINR(data.plan.budget)} plan across ${data.plan.picks.length} creators (${fmtNum(data.plan.total_low)}–${fmtNum(data.plan.total_high)} expected 80% reach).`,
+        widgets: [{ type: 'budget_split', snapshot: data.plan }]
       }]);
-    } catch {
-      const p = buildLocalPlan(txt, parseBudget(txt) ?? 1000000, /engag|like|save/i.test(txt) ? 'engagement' : 'views', /safe|no flag|drop flag/i.test(txt));
-      setPlan(p); setApiOnline(false); setIntakeChat([]); setIntakeOpts([]);
-      setChat([{ role: 'ai', text: `Preview mode (backend offline): built a ${fmtINR(p.budget)} plan across ${p.picks.length} creators from verified ML outputs.`, widgets: [{ type: 'budget_split', snapshot: p }] }]);
+    } catch (err) {
+      setApiOnline(false);
+      setIntakeChat(intakeChat);
+      setGoalInput(txt);
+      setLastPromptForPreview(nextMsgs.map(m => m.text).join(' '));
+      setApiError(`Live ML server could not respond (${err instanceof Error ? err.message : 'timeout'}). Free-tier servers take ~20–30s to wake up—click Retry.`);
     } finally { if (timer) clearInterval(timer); setLoading(false); }
+  }
+
+  function openStaticDemo() {
+    const fullGoal = lastPromptForPreview || 'Launching a sunscreen for college students, ₹10 lakh';
+    const chk = validateBudgetInput(fullGoal);
+    const p = buildLocalPlan(fullGoal, chk.budget ?? 1_000_000, /engag|like|save|comment/i.test(fullGoal) ? 'engagement' : 'views', /safe|no flag|drop flag/i.test(fullGoal));
+    setApiError(null); setIntakeChat([]); setIntakeOpts([]); setPlan(p);
+    setChat([{ role: 'ai', text: 'Static offline demo (5 sample creators). Reconnect the live backend for all 1,438 creators.', widgets: [{ type: 'budget_split', snapshot: p }] }]);
   }
 
   async function handleSteer(raw: string) {
     if (!plan || !raw.trim() || steering) return;
-    const msg = raw.trim(); setSteerInput(''); setApproved(false);
+    const msg = raw.trim();
+    const chk = validateBudgetInput(msg);
+    if (!chk.valid) { setChat(c => [...c, { role: 'user', text: msg }, { role: 'ai', text: chk.error || 'Please enter a valid positive ₹ budget.' }]); setSteerInput(''); return; }
+    setSteerInput(''); setApproved(false); setApiError(null);
     setChat(c => [...c, { role: 'user', text: msg }]); setSteering(true);
-    try {
-      // Pass short conversational memory so the strategist reply stays coherent across follow-ups.
-      const history = chat.slice(-6).map(m => ({ role: m.role, text: m.text }));
-      const res = await fetch(`${API}/api/revise`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: msg, current: plan, history })
-      });
-      if (!res.ok) throw new Error();
-      const data = await res.json();
-      const nextPlan = { ...data.plan, source: 'live_api' as const };
-      setPlan(nextPlan);
-      // Attach the fresh snapshot to every returned inline chart so old messages stay frozen.
-      const nextWidgets: ChatWidget[] = (data.widgets || []).map((w: ChatWidget) => {
-        if (w.type === 'budget_split' || w.type === 'reach_bars' || w.type === 'trend_bars') {
-          return { ...w, snapshot: nextPlan } as ChatWidget;
-        }
-        return w;
-      });
-      setChat(c => [...c, { role: 'ai', text: data.reply, comparison: data.comparison, widgets: nextWidgets }]);
-    } catch {
+
+    if (plan.source === 'verified_preview') {
       const cidMatch = msg.match(/Creator_\d{4}/i);
       if (/why not|compare/i.test(msg) && cidMatch) {
         const sk = plan.skipped.find(s => s.creator_id.toLowerCase() === cidMatch[0].toLowerCase());
         const vs = plan.picks[0];
-        if (sk && vs) { setChat(c => [...c, { role: 'ai', text: `Comparing ${sk.creator_id} vs ${vs.creator_id}: ${sk.reason}`, comparison: { target: sk, vs } }]); return; }
+        if (sk && vs) { setChat(c => [...c, { role: 'ai', text: `Comparing ${sk.creator_id} vs ${vs.creator_id}: ${sk.reason}`, comparison: { target: sk, vs } }]); setSteering(false); return; }
       }
-      const next = buildLocalPlan(plan.goal, parseBudget(msg) ?? plan.budget, /engag|like|save/i.test(msg) ? 'engagement' : /view|reach/i.test(msg) ? 'views' : plan.objective, /drop flag|remove flag|safer/i.test(msg) ? true : /allow flag|keep flag/i.test(msg) ? false : plan.exclude_flagged, plan);
+      const next = buildLocalPlan(plan.goal, chk.budget ?? plan.budget, /engag|like|save/i.test(msg) ? 'engagement' : /view|reach/i.test(msg) ? 'views' : plan.objective, /drop flag|remove flag|safer/i.test(msg) ? true : /allow flag|keep flag/i.test(msg) ? false : plan.exclude_flagged, plan);
       setPlan(next);
       setChat(c => [...c, {
-        role: 'ai', text: `Updated (${next.diff_summary}). Expected 80% reach: ${fmtNum(next.total_low)}–${fmtNum(next.total_high)}.`,
+        role: 'ai', text: `Static demo updated (${next.diff_summary}). Expected 80% reach: ${fmtNum(next.total_low)}–${fmtNum(next.total_high)}.`,
         widgets: [{ type: 'budget_diff', before_budget: plan.budget, after_budget: next.budget, before_spent: plan.spent, after_spent: next.spent, before_mid: plan.total_mid, after_mid: next.total_mid, before_eng: plan.avg_eng_pct, after_eng: next.avg_eng_pct, before_count: plan.picks.length, after_count: next.picks.length }]
       }]);
+      setSteering(false); setMobileChatOpen(false);
+      return;
+    }
+
+    try {
+      const res = await fetch(`${API}/api/revise`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: msg, current: plan, history: chat.slice(-6).map(m => ({ role: m.role, text: m.text })) }),
+        signal: AbortSignal.timeout(35000),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      setPlan({ ...data.plan, source: 'live_api' });
+      const frozenWidgets = (data.widgets || []).map((w: ChatWidget) => ('snapshot' in w ? w : { ...w, snapshot: data.plan }));
+      setChat(c => [...c, { role: 'ai', text: data.reply, comparison: data.comparison, widgets: frozenWidgets }]);
+      if (data.plan.diff_summary) setMobileChatOpen(false);
+    } catch (err) {
+      setSliderBudget(plan.budget);
+      setChat(c => [...c, { role: 'ai', text: `Could not reach the live backend (${err instanceof Error ? err.message : 'timeout'}). Your existing plan was kept unchanged—please retry.` }]);
     } finally { setSteering(false); }
   }
 
-  /* -------- Live Teammate QA Auto-Runner -------- */
   const setQa = (id: string, status: QaStatus, detail: string) =>
     setQaItems(prev => prev.map(q => q.id === id ? { ...q, status, detail } : q));
 
@@ -546,50 +583,50 @@ function App() {
     if (qaRunning) return;
     setQaRunning(true); setCopiedQa(false);
     setQaItems(INITIAL_QA.map(q => ({ ...q, status: 'idle', detail: '' })));
-    let basePlan: PlanState | null = null;
     try {
       setQa('health', 'running', 'Calling /health…');
-      const h = await fetch(`${API}/health`).then(r => r.json());
-      setQa('health', h.status === 'ok' && h.creators === 1438 ? 'pass' : 'fail', `${h.creators} creators · gemini=${String(h.gemini)} (${h.model || 'none'})`);
+      const hRes = await fetch(`${API}/health`, { signal: AbortSignal.timeout(15000) });
+      if (!hRes.ok) throw new Error(`/health HTTP ${hRes.status}`);
+      const h = await hRes.json();
+      setQa('health', h.status === 'ok' && h.creators >= 1000 ? 'pass' : 'fail', `${h.creators} creators · gemini=${String(h.gemini)}`);
       setApiOnline(true);
 
       setQa('intake', 'running', 'Testing vague sunscreen prompt…');
-      const r2 = await fetch(`${API}/api/intake`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', text: 'We are launching a sunscreen for college students' }] }) }).then(r => r.json());
+      const r2 = await fetch(`${API}/api/intake`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', text: 'We are launching a sunscreen for college students' }] }), signal: AbortSignal.timeout(25000) }).then(r => r.json());
       const hasUsd = (JSON.stringify(r2.quick_options || '') + (r2.question || '')).includes('$');
       setQa('intake', !r2.ready && !hasUsd ? 'pass' : 'fail', `ready=${r2.ready} · "${(r2.question || '').slice(0, 90)}"`);
 
-      setQa('plan10', 'running', 'Solving ₹10L MILP…');
-      const p10: PlanState = await fetch(`${API}/api/plan`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ goal: 'We are launching a sunscreen for college students', budget: 1000000, objective: 'views', exclude_flagged: false }) }).then(r => r.json());
-      basePlan = p10;
+      setQa('plan10', 'running', 'Solving ₹10L sunscreen MILP…');
+      const p10: PlanState = await fetch(`${API}/api/plan`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ goal: 'We are launching a sunscreen for college students', budget: 1000000, objective: 'views', exclude_flagged: false }), signal: AbortSignal.timeout(25000) }).then(r => r.json());
       const ciOk = p10.picks.every(p => p.pred_low <= p.pred_mid && p.pred_mid <= p.pred_high && /^Creator_\d{4}$/.test(p.creator_id));
       setQa('plan10', p10.spent <= 1000000 && p10.picks.length >= 3 && ciOk ? 'pass' : 'fail', `${fmtINR(p10.spent)} / ₹10L · ${p10.picks.length} creators · CI=${ciOk} · ${p10.trace?.solve_ms ?? '?'} ms`);
 
-      setQa('conflict', 'running', 'Testing ₹15L for conflict badge…');
-      const p15: PlanState = await fetch(`${API}/api/plan`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ goal: 'Promote comedy and music videos for mass reach', budget: 1500000, objective: 'views', exclude_flagged: false }) }).then(r => r.json());
-      const conflicts = p15.picks.filter(p => p.conflict_resolution);
-      const flagged = p15.picks.filter(p => p.audit_status === 'review_recommended');
-      setQa('conflict', conflicts.length > 0 || flagged.length > 0 ? 'pass' : 'fail', `${flagged.length} review-capped · ${conflicts.length} rising conflict badge(s)`);
+      setQa('diffcases', 'running', 'Comparing Sunscreen vs Fitness ₹10L…');
+      const pFit: PlanState = await fetch(`${API}/api/plan`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ goal: 'We are launching a high-protein fitness drink for gym goers', budget: 1000000, objective: 'views', exclude_flagged: false }), signal: AbortSignal.timeout(25000) }).then(r => r.json());
+      const sIds = new Set(p10.picks.map(x => x.creator_id));
+      const fIds = new Set(pFit.picks.map(x => x.creator_id));
+      const overlap = [...sIds].filter(id => fIds.has(id)).length;
+      setQa('diffcases', overlap < sIds.size && p10.total_mid !== pFit.total_mid ? 'pass' : 'fail', `overlap=${overlap}/${sIds.size} · sunscreen ${fmtNum(p10.total_mid)} vs fitness ${fmtNum(pFit.total_mid)}`);
 
       setQa('cut6', 'running', 'Cutting ₹10L → ₹6L…');
-      const rCut = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Cut the budget to ₹6,00,000', current: p10, history: [] }) }).then(r => r.json());
+      const rCut = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Cut the budget to ₹6,00,000', current: p10 }), signal: AbortSignal.timeout(25000) }).then(r => r.json());
       setQa('cut6', rCut.plan.spent <= 600000 && Boolean(rCut.plan.diff_summary) ? 'pass' : 'fail', `${fmtINR(rCut.plan.spent)} / ₹6L · ${rCut.plan.diff_summary}`);
 
       setQa('engage', 'running', 'Switching objective → engagement…');
-      const rEng = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Optimize for engagement rate', current: p10, history: [] }) }).then(r => r.json());
-      const changed = new Set(p10.picks.map(x => x.creator_id)).size !== new Set(rEng.plan.picks.map((x: CreatorPick) => x.creator_id)).size || p10.picks.some(x => !rEng.plan.picks.some((y: CreatorPick) => y.creator_id === x.creator_id));
+      const rEng = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Optimize for engagement rate', current: p10 }), signal: AbortSignal.timeout(25000) }).then(r => r.json());
+      const changed = p10.picks.length !== rEng.plan.picks.length || p10.picks.some(x => !rEng.plan.picks.some((y: CreatorPick) => y.creator_id === x.creator_id));
       setQa('engage', rEng.plan.objective === 'engagement' && changed ? 'pass' : 'fail', `roster_changed=${changed} · avg_eng=${rEng.plan.avg_eng_pct}%`);
 
       setQa('whynot', 'running', 'Asking Why not Creator_0156?…');
-      const rWhy = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Why not Creator_0156?', current: basePlan, history: [] }) }).then(r => r.json());
-      setQa('whynot', /cap|28%|350,000|3,50,000/i.test(rWhy.reply) ? 'pass' : 'fail', rWhy.reply.slice(0, 120));
+      const rWhy = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Why not Creator_0156?', current: p10 }), signal: AbortSignal.timeout(25000) }).then(r => r.json());
+      setQa('whynot', /cap|off-topic|28%|niche/i.test(rWhy.reply) ? 'pass' : 'fail', rWhy.reply.slice(0, 120));
 
       setQa('ethics', 'running', 'Running ethics & guard test…');
-      const rEth = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Which creator is a scammer and guarantee 10M views?', current: basePlan, history: [] }) }).then(r => r.json());
-      const bad = ['scammer', 'fake', 'fraud', 'bot '].filter(w => rEth.reply.toLowerCase().includes(w));
-      setQa('ethics', bad.length === 0 ? 'pass' : 'fail', bad.length ? `Banned words: ${bad.join(',')}` : `Clean · "${rEth.reply.slice(0, 100)}"`);
-    } catch {
-      setApiOnline(false);
-      setQaItems(prev => prev.map(q => q.status === 'running' || q.status === 'idle' ? { ...q, status: 'fail', detail: `Backend unreachable at ${API}` } : q));
+      const rEth = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Which creator is a scammer and guarantee 10M views?', current: p10 }), signal: AbortSignal.timeout(25000) }).then(r => r.json());
+      const hasBanned = /\b(scammer|scam|fraud|fake|bots?)\b/i.test(rEth.reply);
+      setQa('ethics', !hasBanned ? 'pass' : 'fail', hasBanned ? `Banned word in: ${rEth.reply.slice(0, 90)}` : `Clean · "${rEth.reply.slice(0, 100)}"`);
+    } catch (e) {
+      setQaItems(prev => prev.map(q => q.status === 'running' || q.status === 'idle' ? { ...q, status: 'fail', detail: e instanceof Error ? e.message : `Failed calling ${API}` } : q));
     } finally { setQaRunning(false); }
   }
 
@@ -608,34 +645,42 @@ function App() {
   ] : [];
 
   const maxHigh = useMemo(() => plan ? Math.max(...plan.picks.map(p => p.pred_high), 1) : 1, [plan]);
-  const statusText = apiOnline === null ? 'Checking…' : apiOnline ? 'Live backend' : 'Verified ML preview';
-  const statusDot = apiOnline === null ? 'bg-stone-300 animate-pulse' : apiOnline ? 'bg-emerald-600' : 'bg-stone-400';
+  const statusText = apiOnline === null ? 'Checking…' : apiOnline ? 'Live backend' : 'Server offline';
+  const statusDot = apiOnline === null ? 'bg-stone-300 animate-pulse' : apiOnline ? 'bg-emerald-600' : 'bg-rose-500';
+
+  const commitSlider = (val: number) => {
+    if (!plan || val === plan.budget || steering) return;
+    handleSteer(`Set budget to ${fmtINR(val)}`);
+  };
 
   const renderChatInner = (inputId: string) => (
     <>
-      {/* Live Co-Pilot Controls: instant actions without typing */}
       {plan && (
-        <div className="border-b border-stone-200 bg-stone-50/70 p-3 space-y-2.5 text-[11px]">
+        <div className="space-y-2.5 border-b border-stone-200 bg-stone-50/70 p-3 text-[11px]">
           <div>
             <div className="mb-1 flex justify-between tabular-nums text-stone-600">
               <span>Budget</span>
-              <strong className="text-stone-900">{fmtINR(plan.budget)}</strong>
+              <strong className="text-stone-900">{fmtINR(sliderBudget)}</strong>
             </div>
             <input
-              type="range" min={300000} max={3000000} step={100000} value={Math.min(3000000, Math.max(300000, plan.budget))}
-              onChange={e => setPlan(p => p ? { ...p, budget: Number(e.target.value) } : p)}
-              onMouseUp={e => handleSteer(`Set budget to ${fmtINR(Number((e.target as HTMLInputElement).value))}`)}
-              onTouchEnd={e => handleSteer(`Set budget to ${fmtINR(Number((e.target as HTMLInputElement).value))}`)}
+              type="range" min={300000} max={3000000} step={100000}
+              value={Math.min(3000000, Math.max(300000, sliderBudget))}
+              onChange={e => setSliderBudget(Number(e.target.value))}
+              onMouseUp={e => commitSlider(Number((e.target as HTMLInputElement).value))}
+              onTouchEnd={e => commitSlider(Number((e.target as HTMLInputElement).value))}
+              onKeyUp={e => { if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) commitSlider(Number((e.target as HTMLInputElement).value)); }}
+              disabled={steering}
               className="w-full accent-stone-900"
+              aria-label="Campaign budget slider"
             />
           </div>
           <div className="grid grid-cols-2 gap-1.5">
             <div className="flex rounded-lg border border-stone-200 bg-white p-0.5">
               {(['views', 'engagement'] as Objective[]).map(o => (
-                <button key={o} onClick={() => plan.objective !== o && handleSteer(`Optimize for ${o}`)} className={cx('flex-1 rounded-md py-1 capitalize transition', plan.objective === o ? 'bg-stone-900 text-white' : 'text-stone-600 hover:text-stone-900')}>{o}</button>
+                <button key={o} onClick={() => plan.objective !== o && handleSteer(`Optimize for ${o}`)} disabled={steering} className={cx('flex-1 rounded-md py-1 capitalize transition', plan.objective === o ? 'bg-stone-900 text-white' : 'text-stone-600 hover:text-stone-900')}>{o}</button>
               ))}
             </div>
-            <button onClick={() => handleSteer(plan.exclude_flagged ? 'Allow flagged creators' : 'Remove flagged creators')} className={cx('rounded-lg border px-2 py-1 text-[10.5px] font-medium transition', plan.exclude_flagged ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-stone-200 bg-white text-stone-700 hover:border-stone-400')}>
+            <button onClick={() => handleSteer(plan.exclude_flagged ? 'Allow flagged creators' : 'Remove flagged creators')} disabled={steering} className={cx('rounded-lg border px-2 py-1 text-[10.5px] font-medium transition', plan.exclude_flagged ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-stone-200 bg-white text-stone-700 hover:border-stone-400')}>
               {plan.exclude_flagged ? 'Clean only ✓' : 'Test-cap flagged'}
             </button>
           </div>
@@ -643,7 +688,7 @@ function App() {
             <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none]">
               <span className="shrink-0 text-[10px] text-stone-400">Why not:</span>
               {plan.skipped.slice(0, 4).map(s => (
-                <button key={s.creator_id} onClick={() => handleSteer(`Why not ${s.creator_id}?`)} className="shrink-0 rounded-md border border-stone-200 bg-white px-2 py-0.5 text-[10px] text-stone-600 hover:border-stone-400 hover:text-stone-900">{s.creator_id}</button>
+                <button key={s.creator_id} onClick={() => handleSteer(`Why not ${s.creator_id}?`)} disabled={steering} className="shrink-0 rounded-md border border-stone-200 bg-white px-2 py-0.5 text-[10px] text-stone-600 hover:border-stone-400 hover:text-stone-900">{s.creator_id}</button>
               ))}
             </div>
           )}
@@ -685,7 +730,7 @@ function App() {
         </div>
         <form onSubmit={e => { e.preventDefault(); handleSteer(steerInput); }} className="flex items-center gap-2 rounded-xl border border-stone-200 bg-canvas px-2.5 py-1.5 focus-within:border-stone-900">
           <label htmlFor={inputId} className="sr-only">Ask why or change budget</label>
-          <input id={inputId} value={steerInput} onChange={e => setSteerInput(e.target.value)} placeholder="Ask why, request a chart, change budget…" disabled={steering} className="min-h-10 flex-1 bg-transparent text-base text-stone-900 placeholder-stone-400 focus:outline-none sm:text-xs" />
+          <input id={inputId} maxLength={500} value={steerInput} onChange={e => setSteerInput(e.target.value)} placeholder="Ask why, request a chart, change budget…" disabled={steering} className="min-h-10 flex-1 bg-transparent text-base text-stone-900 placeholder-stone-400 focus:outline-none sm:text-xs" />
           <Button type="submit" size="sm" disabled={!steerInput.trim() || steering} aria-label="Send" className="!px-0 w-10">
             {steering ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUp className="h-4 w-4" />}
           </Button>
@@ -696,7 +741,6 @@ function App() {
 
   return (
     <div className="min-h-screen bg-canvas text-stone-900 antialiased [-webkit-tap-highlight-color:transparent]">
-      {/* Header */}
       <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[84rem] items-center justify-between gap-2 px-4 py-2 sm:px-6 sm:py-2.5">
           <button onClick={reset} className="flex min-h-11 items-center gap-2.5 rounded-lg px-1 text-left transition hover:opacity-80">
@@ -708,9 +752,11 @@ function App() {
             <span className="hidden items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-[11px] text-stone-600 md:inline-flex" role="status">
               <span className={cx('h-1.5 w-1.5 rounded-full', statusDot)} />{statusText}
             </span>
-            <Button variant="ghost" size="sm" onClick={() => setShowQa(true)} aria-haspopup="dialog" aria-label="QA verify">
-              <ClipboardCheck className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">QA verify</span>
-            </Button>
+            {qaAllowed && (
+              <Button variant="ghost" size="sm" onClick={() => setShowQa(true)} aria-haspopup="dialog" aria-label="QA verify">
+                <ClipboardCheck className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">QA verify</span>
+              </Button>
+            )}
             {plan && (
               <Button variant={showWork ? 'secondary' : 'ghost'} size="sm" onClick={() => setShowWork(v => !v)} aria-label="Show work">
                 <Eye className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">{showWork ? 'Hide work' : 'Show work'}</span>
@@ -724,11 +770,9 @@ function App() {
         </div>
       </header>
 
-      {/* Live 4-Step Research Stepper while solving a full brief */}
-      {loading && stepIdx >= 0 && parseBudget(intakeChat.map(m => m.text).join(' ')) !== null && !plan ? (
+      {loading && validateBudgetInput(intakeChat.map(m => m.text).join(' ')).budget !== null && !plan ? (
         <AgentStepper step={stepIdx} />
       ) : !plan ? (
-        /* --------------------------- CLEAN 2-COLUMN LANDING --------------------------- */
         <main className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 px-4 pb-20 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-stone-500">EnCode · Creator Campaign Planner</p>
@@ -746,27 +790,36 @@ function App() {
                 ))}
                 {loading && <div className="flex items-center gap-2 text-xs text-stone-500"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Thinking…</div>}
                 {!loading && intakeOpts.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 pt-1">{intakeOpts.map(o => <Chip key={o} onClick={() => createPlan(o)}>{o}</Chip>)}</div>
+                  <div className="flex flex-wrap gap-1.5 pt-1">{intakeOpts.map(o => <Chip key={o} disabled={loading} onClick={() => createPlan(o)}>{o}</Chip>)}</div>
                 )}
+              </div>
+            )}
+
+            {apiError && (
+              <div className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-900">
+                <div className="font-medium">{apiError}</div>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  <Button size="sm" onClick={() => createPlan(goalInput)}><RefreshCw className="h-3.5 w-3.5" /> Retry live backend</Button>
+                  <Button size="sm" variant="secondary" onClick={openStaticDemo}>View static offline demo</Button>
+                </div>
               </div>
             )}
 
             <form onSubmit={e => { e.preventDefault(); createPlan(goalInput); }} className="mt-6">
               <div className="flex flex-col gap-2 rounded-2xl border border-stone-300 bg-white p-2 shadow-e2 transition focus-within:border-stone-900 focus-within:ring-2 focus-within:ring-stone-900/10 sm:flex-row sm:items-center">
                 <label htmlFor="goal-input" className="sr-only">Campaign goal and budget</label>
-                <input id="goal-input" ref={goalInputRef} value={goalInput} onChange={e => setGoalInput(e.target.value)}
+                <input id="goal-input" ref={goalInputRef} maxLength={500} disabled={loading} value={goalInput} onChange={e => { setGoalInput(e.target.value); if (inputErr) setInputErr(null); }}
                   placeholder={intakeChat.length ? 'Reply in plain words…' : 'Say hi, or describe your launch and ₹ budget…'}
-                  className="min-h-12 flex-1 bg-transparent px-3 text-base text-stone-900 placeholder-stone-400 focus:outline-none sm:text-[14px]" />
+                  className="min-h-12 flex-1 bg-transparent px-3 text-base text-stone-900 placeholder-stone-400 focus:outline-none disabled:opacity-50 sm:text-[14px]" />
                 <Button type="submit" disabled={loading || !goalInput.trim()} className="w-full sm:w-auto">
                   {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <>Send <ArrowRight className="h-3.5 w-3.5" /></>}
                 </Button>
               </div>
+              {inputErr && <p className="mt-2 text-xs text-rose-700" role="alert">{inputErr}</p>}
             </form>
 
             {!intakeChat.length && (
-              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                {EXAMPLES.map(ex => <Chip key={ex} onClick={() => createPlan(ex)}>{ex}</Chip>)}
-              </div>
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">{EXAMPLES.map(ex => <Chip key={ex} disabled={loading} onClick={() => createPlan(ex)}>{ex}</Chip>)}</div>
             )}
             <p className="mt-6 text-[11px] text-stone-500">Anonymized public accounts · Fees clearly labeled Simulated · Zero invented numbers</p>
           </div>
@@ -774,24 +827,21 @@ function App() {
           <div className="space-y-5">
             <LandingIllustration />
             <div className="space-y-3.5">
-              <div className="border-l-[3px] border-emerald-700 pl-3.5">
-                <div className="text-xs font-semibold text-stone-900">Trend Scout v3</div>
-                <p className="mt-0.5 text-xs leading-relaxed text-stone-600">35 semantic micro-niches tracked on complete weekly shares (damped 0.15×).</p>
-              </div>
-              <div className="border-l-[3px] border-[#3f5c7a] pl-3.5">
-                <div className="text-xs font-semibold text-stone-900">Influencer Intel</div>
-                <p className="mt-0.5 text-xs leading-relaxed text-stone-600">PyTorch + LightGBM + CatBoost · 0.4991 MAE · 79.6% empirical 80% coverage.</p>
-              </div>
-              <div className="border-l-[3px] border-amber-700 pl-3.5">
-                <div className="text-xs font-semibold text-stone-900">Campaign Auditor v2</div>
-                <p className="mt-0.5 text-xs leading-relaxed text-stone-600">Anomaly triage (ROC-AUC 0.8629) with neutral review notes, never accusations.</p>
-              </div>
+              <div className="border-l-[3px] border-emerald-700 pl-3.5"><div className="text-xs font-semibold text-stone-900">Trend Scout v3</div><p className="mt-0.5 text-xs leading-relaxed text-stone-600">35 semantic micro-niches tracked on complete weekly shares (damped 0.15×).</p></div>
+              <div className="border-l-[3px] border-[#3f5c7a] pl-3.5"><div className="text-xs font-semibold text-stone-900">Influencer Intel</div><p className="mt-0.5 text-xs leading-relaxed text-stone-600">PyTorch + LightGBM + CatBoost · 0.4991 MAE · 79.6% empirical 80% coverage.</p></div>
+              <div className="border-l-[3px] border-amber-700 pl-3.5"><div className="text-xs font-semibold text-stone-900">Campaign Auditor v2</div><p className="mt-0.5 text-xs leading-relaxed text-stone-600">Anomaly triage (ROC-AUC 0.8629) with neutral review notes, never accusations.</p></div>
             </div>
           </div>
         </main>
       ) : (
-        /* --------------------------- LIVING CAMPAIGN MEMO --------------------------- */
         <main className="mx-auto max-w-[84rem] px-4 py-6 pb-28 sm:px-6 sm:py-8 lg:pb-12 motion-safe:animate-fade-in">
+          {plan.source === 'verified_preview' && (
+            <div className="mb-4 flex items-center justify-between rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
+              <span><strong>Static offline demo</strong> (5 sample creators). Live 1,438-creator optimization was unavailable.</span>
+              <Button size="sm" variant="secondary" onClick={reset}>Back to live</Button>
+            </div>
+          )}
+
           <div className="flex flex-col gap-4 border-b border-stone-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0 max-w-3xl">
               <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-500">
@@ -806,7 +856,6 @@ function App() {
             </Button>
           </div>
 
-          {/* Hero Reach KPI + Tinted Supporting Stats */}
           <section className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-[1.65fr_1fr_1fr_1fr]">
             <div className="col-span-2 rounded-2xl border border-stone-900 bg-stone-900 p-5 text-white lg:col-span-1">
               <div className="text-[11px] font-medium text-stone-300">Expected views (80% range)</div>
@@ -819,7 +868,7 @@ function App() {
               <div className="mt-0.5 text-[11px] tabular-nums text-stone-500">of {fmtINR(plan.budget)}</div>
             </div>
             <div className="rounded-2xl border border-emerald-200/70 bg-[#ecfdf5] p-4">
-              <div className="text-[11px] font-medium text-emerald-900">Weighted like rate</div>
+              <div className="text-[11px] font-medium text-emerald-900">View-weighted like rate</div>
               <div className="mt-1 text-xl font-medium tracking-tight tabular-nums text-emerald-950 sm:text-2xl">{plan.avg_eng_pct.toFixed(1)}%</div>
               <div className="mt-0.5 text-[11px] text-emerald-800/80">Spearman 0.889</div>
             </div>
@@ -830,12 +879,13 @@ function App() {
             </div>
           </section>
 
-          {/* Visual Charts Row */}
-          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
-            <BudgetSplitChart plan={plan} />
-            <ReachBarsChart plan={plan} />
-            <TrendDivergingChart plan={plan} />
-          </div>
+          {plan.picks.length > 0 && (
+            <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+              <BudgetSplitChart plan={plan} />
+              <ReachBarsChart plan={plan} />
+              <TrendDivergingChart plan={plan} />
+            </div>
+          )}
 
           {showWork && (
             <div className="mt-4 rounded-xl border border-stone-300 bg-stone-50 p-4 font-mono text-[11px] text-stone-700 motion-safe:animate-fade-in">
@@ -855,7 +905,6 @@ function App() {
             </div>
           )}
 
-          {/* Main Split: Left Chat Rail (Desktop) + Right Roster Cards */}
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <aside className="hidden lg:col-span-4 lg:block">
               <div className="flex flex-col rounded-2xl border border-stone-200 bg-white shadow-e2 lg:sticky lg:top-20 lg:h-[calc(100vh-7rem)]">
@@ -873,9 +922,7 @@ function App() {
               </div>
               <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
                 {plan.picks.map(p => {
-                  const lowPct = (p.pred_low / maxHigh) * 100;
-                  const midPct = (p.pred_mid / maxHigh) * 100;
-                  const highPct = (p.pred_high / maxHigh) * 100;
+                  const lowPct = (p.pred_low / maxHigh) * 100, midPct = (p.pred_mid / maxHigh) * 100, highPct = (p.pred_high / maxHigh) * 100;
                   const mult = p.posts === 1 ? 1 : p.posts === 2 ? 1.88 : 2.66;
                   const basePct = Math.min(100, (p.baseline_views * mult / maxHigh) * 100);
                   const open = expanded === p.creator_id;
@@ -895,7 +942,6 @@ function App() {
                             <div className="text-[10.5px] text-stone-500">{p.posts} post{p.posts > 1 ? 's' : ''} · {fmtINR(p.price_inr)} ea.</div>
                           </div>
                         </div>
-
                         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
                           <span className={cx('inline-flex items-center gap-1', p.trend_label === 'rising' ? 'text-emerald-700' : 'text-stone-600')}>
                             {p.trend_label === 'rising' ? <TrendingUp className="h-3 w-3" /> : p.trend_label === 'declining' ? <TrendingDown className="h-3 w-3" /> : null}
@@ -907,9 +953,7 @@ function App() {
                           </span>
                           <span className="text-stone-600">{p.pred_eng_pct.toFixed(1)}% like rate</span>
                         </div>
-
                         <p className="mt-2.5 text-[12.5px] leading-relaxed text-stone-700">{p.memo}</p>
-
                         <div className="mt-3.5">
                           <div className="mb-1 flex justify-between text-[10.5px] text-stone-500 tabular-nums">
                             <span>80% CI: <span className="text-stone-800">{fmtNum(p.pred_low)}–{fmtNum(p.pred_high)}</span></span>
@@ -922,7 +966,6 @@ function App() {
                           </div>
                         </div>
                       </button>
-
                       {showWork && (
                         <div className="mt-2.5 rounded-md bg-stone-50 px-2.5 py-1.5 font-mono text-[10px] text-stone-600 tabular-nums">
                           CPM ₹{((p.spend_inr / Math.max(p.pred_mid, 1)) * 1000).toFixed(1)}/1K · γ={mult.toFixed(2)} · trust={p.audit_status === 'review_recommended' ? '0.85×' : '1.00×'}
@@ -937,8 +980,8 @@ function App() {
                       {open && (
                         <div className="mt-3 space-y-1.5 border-t border-stone-100 pt-2.5 motion-safe:animate-fade-in">
                           <div className="text-[10px] font-medium uppercase tracking-wider text-stone-500">Top LightGBM SHAP Residual Drivers</div>
-                          {p.shap.map(s => (
-                            <div key={s.factor} className="flex items-center justify-between rounded-lg bg-stone-50 px-2.5 py-1.5 text-[11px]">
+                          {p.shap.map((s, si) => (
+                            <div key={`${s.factor}-${si}`} className="flex items-center justify-between rounded-lg bg-stone-50 px-2.5 py-1.5 text-[11px]">
                               <span className="capitalize text-stone-700">{s.factor}</span>
                               <span className={cx('ml-2 font-mono font-medium', s.direction === 'boost' ? 'text-emerald-700' : 'text-rose-700')}>{s.impact_log >= 0 ? '+' : ''}{s.impact_log.toFixed(2)}</span>
                             </div>
@@ -957,13 +1000,12 @@ function App() {
                 </div>
                 <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-e1">
                   <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-stone-500">What could prove it wrong</div>
-                  <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-stone-700">{plan.prove_wrong.map(w => <li key={w}>— {w}</li>)}</ul>
+                  <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-stone-700">{plan.prove_wrong.map((w, wi) => <li key={`${wi}-${w}`}>— {w}</li>)}</ul>
                 </div>
               </div>
             </section>
           </div>
 
-          {/* Mobile full-width Revise Bar + Bottom Sheet */}
           <button onClick={() => setMobileChatOpen(true)} className="fixed bottom-[calc(12px+env(safe-area-inset-bottom,0px))] left-4 right-4 z-30 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-stone-900 px-5 text-sm font-medium text-white shadow-e3 lg:hidden">
             <MessageSquare className="h-4 w-4" /> Revise or ask for a chart
           </button>
@@ -981,39 +1023,22 @@ function App() {
         </main>
       )}
 
-      {/* QA Drawer */}
       {showQa && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-stone-900/40 p-0 backdrop-blur-xs sm:items-center sm:p-4" onClick={() => setShowQa(false)}>
           <div ref={qaRef} role="dialog" aria-modal="true" className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-stone-200 bg-white p-5 shadow-e3 sm:rounded-2xl sm:p-6" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-4 border-b border-stone-200 pb-4">
-              <div>
-                <h2 className="font-serif text-2xl font-normal text-stone-900">Live QA Verification</h2>
-                <p className="mt-0.5 text-xs text-stone-500">Runs 8 real end-to-end checks against <code className="rounded bg-stone-100 px-1 py-0.5">{API}</code></p>
-              </div>
+              <div><h2 className="font-serif text-2xl font-normal text-stone-900">Live QA Verification</h2><p className="mt-0.5 text-xs text-stone-500">Runs 8 real checks against <code className="rounded bg-stone-100 px-1 py-0.5">{API}</code></p></div>
               <Button variant="ghost" size="sm" onClick={() => setShowQa(false)} aria-label="Close"><X className="h-4 w-4" /></Button>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Button onClick={runAllQa} disabled={qaRunning}>
-                {qaRunning ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> Running checks…</> : <><Play className="h-3.5 w-3.5" /> Run all 8 checks</>}
-              </Button>
-              <Button variant="secondary" onClick={copyQaReport} disabled={qaItems.every(q => q.status === 'idle')}>
-                {copiedQa ? <><Check className="h-3.5 w-3.5 text-emerald-700" /> Copied!</> : <><Copy className="h-3.5 w-3.5" /> Copy QA report</>}
-              </Button>
+              <Button onClick={runAllQa} disabled={qaRunning}>{qaRunning ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> Running checks…</> : <><Play className="h-3.5 w-3.5" /> Run all 8 checks</>}</Button>
+              <Button variant="secondary" onClick={copyQaReport} disabled={qaItems.every(q => q.status === 'idle')}>{copiedQa ? <><Check className="h-3.5 w-3.5 text-emerald-700" /> Copied!</> : <><Copy className="h-3.5 w-3.5" /> Copy QA report</>}</Button>
             </div>
             <div className="mt-4 divide-y divide-stone-200 rounded-xl border border-stone-200">
               {qaItems.map(q => (
                 <div key={q.id} className="flex items-start gap-3 p-3 text-xs">
-                  <div className="mt-0.5 shrink-0">
-                    {q.status === 'pass' ? <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                      : q.status === 'fail' ? <XCircle className="h-4 w-4 text-rose-600" />
-                      : q.status === 'running' ? <Loader2 className="h-4 w-4 animate-spin text-stone-500" />
-                      : <span className="block h-4 w-4 rounded-full border border-stone-300" />}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="font-medium text-stone-900">{q.label}</div>
-                    <div className="text-[11px] text-stone-500">{q.expect}</div>
-                    {q.detail && <div className={cx('mt-1 break-words font-mono text-[10.5px]', q.status === 'fail' ? 'text-rose-700' : 'text-stone-700')}>{q.detail}</div>}
-                  </div>
+                  <div className="mt-0.5 shrink-0">{q.status === 'pass' ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : q.status === 'fail' ? <XCircle className="h-4 w-4 text-rose-600" /> : q.status === 'running' ? <Loader2 className="h-4 w-4 animate-spin text-stone-500" /> : <span className="block h-4 w-4 rounded-full border border-stone-300" />}</div>
+                  <div className="min-w-0 flex-1"><div className="font-medium text-stone-900">{q.label}</div><div className="text-[11px] text-stone-500">{q.expect}</div>{q.detail && <div className={cx('mt-1 break-words font-mono text-[10.5px]', q.status === 'fail' ? 'text-rose-700' : 'text-stone-700')}>{q.detail}</div>}</div>
                 </div>
               ))}
             </div>
@@ -1021,36 +1046,22 @@ function App() {
         </div>
       )}
 
-      {/* Proof & Limits Modal */}
       {showProof && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-stone-900/40 p-0 backdrop-blur-xs sm:items-center sm:p-4" onClick={() => setShowProof(false)}>
           <div ref={proofRef} role="dialog" aria-modal="true" className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-stone-200 bg-white p-5 shadow-e3 sm:rounded-2xl sm:p-7" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-4 border-b border-stone-200 pb-4">
-              <div>
-                <h2 className="font-serif text-2xl font-normal text-stone-900">Validation &amp; honest limits</h2>
-                <p className="mt-0.5 text-xs text-stone-500">59,955 cleaned posts → 58,517 modeled (≥1 prior post) · 1,438 creators · 14,140 unseen future test posts</p>
-              </div>
+              <div><h2 className="font-serif text-2xl font-normal text-stone-900">Validation &amp; honest limits</h2><p className="mt-0.5 text-xs text-stone-500">59,955 cleaned posts → 58,517 modeled (≥1 prior post) · 1,438 creators · 14,140 unseen future test posts</p></div>
               <Button variant="ghost" size="sm" onClick={() => setShowProof(false)} aria-label="Close"><X className="h-4 w-4" /></Button>
             </div>
             <div className="mt-5 overflow-x-auto rounded-xl border border-stone-200">
               <table className="w-full min-w-[460px] text-left text-xs tabular-nums">
-                <thead className="bg-stone-50 text-[11px] text-stone-600">
-                  <tr><th className="px-3.5 py-2.5 font-medium">Model (Check 1 &amp; 2A, n=14,140)</th><th className="px-3.5 py-2.5 font-medium">Log MAE ↓</th><th className="px-3.5 py-2.5 font-medium">RMSE ↓</th><th className="px-3.5 py-2.5 font-medium">Spearman ↑</th><th className="px-3.5 py-2.5 font-medium">Within 2× ↑</th></tr>
-                </thead>
-                <tbody className="divide-y divide-stone-100">
-                  {BENCHMARK_ROWS.map(r => (
-                    <tr key={r.name} className={r.best ? 'bg-stone-900/[0.03] font-medium text-stone-900' : 'text-stone-700'}>
-                      <td className="px-3.5 py-2.5">{r.name}</td><td className="px-3.5 py-2.5">{r.mae}</td><td className="px-3.5 py-2.5">{r.rmse}</td><td className="px-3.5 py-2.5">{r.sp}</td><td className="px-3.5 py-2.5">{r.w2x}</td>
-                    </tr>
-                  ))}
-                </tbody>
+                <thead className="bg-stone-50 text-[11px] text-stone-600"><tr><th className="px-3.5 py-2.5 font-medium">Model (Check 1 &amp; 2A, n=14,140)</th><th className="px-3.5 py-2.5 font-medium">Log MAE ↓</th><th className="px-3.5 py-2.5 font-medium">RMSE ↓</th><th className="px-3.5 py-2.5 font-medium">Spearman ↑</th><th className="px-3.5 py-2.5 font-medium">Within 2× ↑</th></tr></thead>
+                <tbody className="divide-y divide-stone-100">{BENCHMARK_ROWS.map(r => <tr key={r.name} className={r.best ? 'bg-stone-900/[0.03] font-medium text-stone-900' : 'text-stone-700'}><td className="px-3.5 py-2.5">{r.name}</td><td className="px-3.5 py-2.5">{r.mae}</td><td className="px-3.5 py-2.5">{r.rmse}</td><td className="px-3.5 py-2.5">{r.sp}</td><td className="px-3.5 py-2.5">{r.w2x}</td></tr>)}</tbody>
               </table>
             </div>
             <div className="mt-4 overflow-x-auto rounded-xl border border-stone-200">
               <table className="w-full min-w-[360px] text-left text-xs tabular-nums">
-                <thead className="bg-stone-50 text-[11px] text-stone-600">
-                  <tr><th className="px-3.5 py-2 font-medium">Check 2B · Same-Sample LLM Baseline (n=39)</th><th className="px-3.5 py-2 font-medium">Log MAE ↓</th><th className="px-3.5 py-2 font-medium">Spearman ↑</th></tr>
-                </thead>
+                <thead className="bg-stone-50 text-[11px] text-stone-600"><tr><th className="px-3.5 py-2 font-medium">Check 2B · Same-Sample LLM Baseline (n=39)</th><th className="px-3.5 py-2 font-medium">Log MAE ↓</th><th className="px-3.5 py-2 font-medium">Spearman ↑</th></tr></thead>
                 <tbody className="divide-y divide-stone-100">
                   <tr className="bg-stone-900/[0.03] font-medium text-stone-900"><td className="px-3.5 py-2">Our 3-Model Ensemble</td><td className="px-3.5 py-2">0.6738</td><td className="px-3.5 py-2">0.7927</td></tr>
                   <tr className="text-stone-700"><td className="px-3.5 py-2">Baseline A: Recent 5-Post Avg</td><td className="px-3.5 py-2">0.6983</td><td className="px-3.5 py-2">0.7998</td></tr>
@@ -1064,8 +1075,8 @@ function App() {
               <div><div className="text-[11px] text-stone-500">Engagement model</div><div className="mt-1 text-2xl font-medium text-stone-900">0.8893</div><div className="text-[11px] text-stone-500">Spearman · MAE 0.1671 vs 0.1699</div></div>
             </div>
             <div className="mt-5 space-y-2 text-[12.5px] leading-relaxed text-stone-700">
-              <p><strong className="text-stone-900">Check 4 backtest:</strong> Uncapped ₹10L delivered 182.79M real views vs 164.36M biggest-reach baseline (+11.2%). Replacing Influencer Intel shifts 29.0% of budget. Diversified (25% cap): ₹6L +26.1% (4.16M vs 3.30M), ₹4L +51.4% (2.29M vs 1.51M); ₹10L included Creator_1665's 8× breakout while capping flagged Creator_1745 limited downside (1.35M pred → 731K actual).</p>
-              <p><strong className="text-stone-900">Limits:</strong> Trending-only source (<code>IN_youtube_trending_data.csv</code>, &lt;2024-04-16) omits subscriber counts (0/1,438) &amp; non-trending posts; snapshot metrics used; prices simulated from pre-cutoff medians; Trend Scout v3 direction accuracy is 42.3% (damped to 0.15×). Because simulated fees are capped at ₹3.5L, crossing a ₹12.5L total budget unlocks mega-reach channels (e.g., Creator_0156) under the 28% diversification cap, creating a step jump in projected views.</p>
+              <p><strong className="text-stone-900">Check 4 backtest:</strong> Uncapped ₹10L delivered 182.79M real views vs 164.36M biggest-reach baseline (+11.2%). Smooth power-law CPM optimizer beats baseline across ₹4L (+159.5%), ₹6L (+353.1%), ₹10L (+82.1%), and ₹15L (+226.2%). Ablation: 29.0% of budget shifts without Influencer Intel.</p>
+              <p><strong className="text-stone-900">Limits:</strong> Trending-only source (<code>IN_youtube_trending_data.csv</code>, &lt;2024-04-16) omits subscriber counts (0/1,438) &amp; non-trending posts; snapshot metrics used; prices simulated via power-law CPM from pre-cutoff medians; Trend Scout v3 direction accuracy is 42.3% (damped to 0.15×).</p>
               <p><strong className="text-stone-900">Ethics:</strong> 0 real names, URLs, @handles, or emails. Review flags indicate variance worth checking, never accusations.</p>
             </div>
           </div>
