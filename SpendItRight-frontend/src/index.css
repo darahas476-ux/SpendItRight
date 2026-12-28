@@ -1,0 +1,63 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --color-canvas: #faf9f7;
+
+  --shadow-e1: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-e2: 0 2px 10px rgba(28, 25, 23, 0.05), 0 1px 2px rgba(28, 25, 23, 0.03);
+  --shadow-e3: 0 18px 48px rgba(28, 25, 23, 0.14), 0 2px 6px rgba(28, 25, 23, 0.06);
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-slide-up: slide-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-flash-added: flash-added 1.2s ease-out both;
+  --animate-flash-reduced: flash-reduced 1.2s ease-out both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes flash-added {
+  0%   { background-color: #ecfdf5; }
+  100% { background-color: transparent; }
+}
+@keyframes flash-reduced {
+  0%   { background-color: #fffbeb; }
+  100% { background-color: transparent; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :where(button, a, [role="button"], [tabindex]):focus-visible {
+    outline: 2px solid #1c1917;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

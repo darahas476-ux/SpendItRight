@@ -1,0 +1,103 @@
+{
+  "Autos & Vehicles": {
+    "growth_score": 0.1745,
+    "label": "rising",
+    "share_pct": 0.96,
+    "forecast_share_pct": 0.65,
+    "recent_12w_posts": 4.0
+  },
+  "Comedy": {
+    "growth_score": 0.1188,
+    "label": "rising",
+    "share_pct": 4.98,
+    "forecast_share_pct": 5.77,
+    "recent_12w_posts": 18.5
+  },
+  "Education": {
+    "growth_score": 0.0804,
+    "label": "rising",
+    "share_pct": 2.68,
+    "forecast_share_pct": 2.83,
+    "recent_12w_posts": 9.92
+  },
+  "Entertainment": {
+    "growth_score": 0.0014,
+    "label": "steady",
+    "share_pct": 47.27,
+    "forecast_share_pct": 48.51,
+    "recent_12w_posts": 168.58
+  },
+  "Film & Animation": {
+    "growth_score": 0.0103,
+    "label": "steady",
+    "share_pct": 2.14,
+    "forecast_share_pct": 1.98,
+    "recent_12w_posts": 7.83
+  },
+  "Gaming": {
+    "growth_score": -0.0754,
+    "label": "declining",
+    "share_pct": 6.54,
+    "forecast_share_pct": 5.35,
+    "recent_12w_posts": 24.58
+  },
+  "Howto & Style": {
+    "growth_score": -0.0316,
+    "label": "steady",
+    "share_pct": 2.71,
+    "forecast_share_pct": 2.59,
+    "recent_12w_posts": 9.17
+  },
+  "Music": {
+    "growth_score": 0.1205,
+    "label": "rising",
+    "share_pct": 8.15,
+    "forecast_share_pct": 11.01,
+    "recent_12w_posts": 29.75
+  },
+  "News & Politics": {
+    "growth_score": 0.1807,
+    "label": "rising",
+    "share_pct": 3.75,
+    "forecast_share_pct": 3.1,
+    "recent_12w_posts": 14.08
+  },
+  "Nonprofits & Activism": {
+    "growth_score": 0.0,
+    "label": "insufficient_history",
+    "share_pct": 0.0
+  },
+  "People & Blogs": {
+    "growth_score": -0.0452,
+    "label": "declining",
+    "share_pct": 14.97,
+    "forecast_share_pct": 13.86,
+    "recent_12w_posts": 53.83
+  },
+  "Pets & Animals": {
+    "growth_score": 0.0,
+    "label": "insufficient_history",
+    "share_pct": 0.0
+  },
+  "Science & Technology": {
+    "growth_score": 0.3423,
+    "label": "rising",
+    "share_pct": 2.49,
+    "forecast_share_pct": 3.61,
+    "recent_12w_posts": 9.17
+  },
+  "Sports": {
+    "growth_score": 0.046,
+    "label": "rising",
+    "share_pct": 2.6,
+    "forecast_share_pct": 3.43,
+    "recent_12w_posts": 9.5
+  },
+  "Travel & Events": {
+    "growth_score": 0.0067,
+    "label": "steady",
+    "share_pct": 0.76,
+    "forecast_share_pct": 0.69,
+    "recent_12w_posts": 3.3
+  }
+}

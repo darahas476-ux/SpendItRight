@@ -1,0 +1,317 @@
+{
+  "0": {
+    "cluster_id": 0,
+    "name": "jabardasth / extra jabardasth / extra",
+    "momentum_score": -0.6,
+    "label": "declining",
+    "recent_share_pct": 0.05,
+    "test_share_pct": 0.04,
+    "train_posts": 184
+  },
+  "1": {
+    "cluster_id": 1,
+    "name": "comedy / stand / stand comedy",
+    "momentum_score": 0.0505,
+    "label": "rising",
+    "recent_share_pct": 4.57,
+    "test_share_pct": 3.62,
+    "train_posts": 2611
+  },
+  "2": {
+    "cluster_id": 2,
+    "name": "taarak / mehta ka / ka ooltah",
+    "momentum_score": -0.0517,
+    "label": "declining",
+    "recent_share_pct": 2.84,
+    "test_share_pct": 2.82,
+    "train_posts": 1274
+  },
+  "3": {
+    "cluster_id": 3,
+    "name": "promo / 2021 promo / 2023 promo",
+    "momentum_score": 0.3767,
+    "label": "rising",
+    "recent_share_pct": 2.61,
+    "test_share_pct": 3.33,
+    "train_posts": 1033
+  },
+  "4": {
+    "cluster_id": 4,
+    "name": "piyush / mein / diya",
+    "momentum_score": -0.2619,
+    "label": "declining",
+    "recent_share_pct": 2.12,
+    "test_share_pct": 2.29,
+    "train_posts": 805
+  },
+  "5": {
+    "cluster_id": 5,
+    "name": "song / songs / haryanvi",
+    "momentum_score": -0.1125,
+    "label": "declining",
+    "recent_share_pct": 5.97,
+    "test_share_pct": 6.07,
+    "train_posts": 3305
+  },
+  "6": {
+    "cluster_id": 6,
+    "name": "unboxing / iphone / pro",
+    "momentum_score": 0.1128,
+    "label": "rising",
+    "recent_share_pct": 2.44,
+    "test_share_pct": 2.82,
+    "train_posts": 1390
+  },
+  "7": {
+    "cluster_id": 7,
+    "name": "serial / episode / bhagya",
+    "momentum_score": -0.005,
+    "label": "steady",
+    "recent_share_pct": 8.46,
+    "test_share_pct": 10.12,
+    "train_posts": 3431
+  },
+  "8": {
+    "cluster_id": 8,
+    "name": "episode / presented / eng",
+    "momentum_score": 0.1308,
+    "label": "rising",
+    "recent_share_pct": 3.81,
+    "test_share_pct": 4.34,
+    "train_posts": 980
+  },
+  "9": {
+    "cluster_id": 9,
+    "name": "highlights / match / roman",
+    "momentum_score": -0.3875,
+    "label": "declining",
+    "recent_share_pct": 0.83,
+    "test_share_pct": 0.96,
+    "train_posts": 512
+  },
+  "10": {
+    "cluster_id": 10,
+    "name": "saath / nibhaana saathiya / nibhaana",
+    "momentum_score": -0.127,
+    "label": "declining",
+    "recent_share_pct": 4.24,
+    "test_share_pct": 4.04,
+    "train_posts": 1122
+  },
+  "11": {
+    "cluster_id": 11,
+    "name": "shorts / village / comedy",
+    "momentum_score": 0.0241,
+    "label": "steady",
+    "recent_share_pct": 3.81,
+    "test_share_pct": 3.17,
+    "train_posts": 1575
+  },
+  "12": {
+    "cluster_id": 12,
+    "name": "diwali / india / modi",
+    "momentum_score": 0.1794,
+    "label": "rising",
+    "recent_share_pct": 3.39,
+    "test_share_pct": 3.61,
+    "train_posts": 1518
+  },
+  "13": {
+    "cluster_id": 13,
+    "name": "trailer / vlog / teaser",
+    "momentum_score": 0.0253,
+    "label": "steady",
+    "recent_share_pct": 3.69,
+    "test_share_pct": 3.02,
+    "train_posts": 1728
+  },
+  "14": {
+    "cluster_id": 14,
+    "name": "gta / franklin / 000",
+    "momentum_score": 0.3534,
+    "label": "rising",
+    "recent_share_pct": 1.11,
+    "test_share_pct": 0.79,
+    "train_posts": 343
+  },
+  "15": {
+    "cluster_id": 15,
+    "name": "flowers / flowers ep / uppum mulakum",
+    "momentum_score": -0.0611,
+    "label": "declining",
+    "recent_share_pct": 2.26,
+    "test_share_pct": 1.73,
+    "train_posts": 771
+  },
+  "16": {
+    "cluster_id": 16,
+    "name": "serial / tamil serial / ethirneechal",
+    "momentum_score": -0.1338,
+    "label": "declining",
+    "recent_share_pct": 1.82,
+    "test_share_pct": 1.93,
+    "train_posts": 402
+  },
+  "17": {
+    "cluster_id": 17,
+    "name": "hindi",
+    "momentum_score": -0.0472,
+    "label": "steady",
+    "recent_share_pct": 3.23,
+    "test_share_pct": 3.5,
+    "train_posts": 1726
+  },
+  "18": {
+    "cluster_id": 18,
+    "name": "vlog / vlogs / day",
+    "momentum_score": 0.6317,
+    "label": "rising",
+    "recent_share_pct": 3.85,
+    "test_share_pct": 2.55,
+    "train_posts": 1249
+  },
+  "19": {
+    "cluster_id": 19,
+    "name": "boss / bigg / bigg boss",
+    "momentum_score": 0.8,
+    "label": "rising",
+    "recent_share_pct": 1.45,
+    "test_share_pct": 2.31,
+    "train_posts": 633
+  },
+  "20": {
+    "cluster_id": 20,
+    "name": "promo / dhee / etv",
+    "momentum_score": -0.4208,
+    "label": "declining",
+    "recent_share_pct": 1.25,
+    "test_share_pct": 1.73,
+    "train_posts": 823
+  },
+  "21": {
+    "cluster_id": 21,
+    "name": "food / challenge / recipe",
+    "momentum_score": -0.0221,
+    "label": "steady",
+    "recent_share_pct": 2.51,
+    "test_share_pct": 2.17,
+    "train_posts": 1216
+  },
+  "22": {
+    "cluster_id": 22,
+    "name": "wedding / birthday / marriage",
+    "momentum_score": -0.2485,
+    "label": "declining",
+    "recent_share_pct": 3.83,
+    "test_share_pct": 4.24,
+    "train_posts": 1857
+  },
+  "23": {
+    "cluster_id": 23,
+    "name": "minecraft / himlands / smp",
+    "momentum_score": 0.0051,
+    "label": "steady",
+    "recent_share_pct": 2.54,
+    "test_share_pct": 1.9,
+    "train_posts": 887
+  },
+  "24": {
+    "cluster_id": 24,
+    "name": "boss tamil / tamil season / bigg boss",
+    "momentum_score": 0.8,
+    "label": "rising",
+    "recent_share_pct": 0.02,
+    "test_share_pct": 1.13,
+    "train_posts": 387
+  },
+  "25": {
+    "cluster_id": 25,
+    "name": "shorts / mashura / suhana",
+    "momentum_score": -0.1963,
+    "label": "declining",
+    "recent_share_pct": 3.64,
+    "test_share_pct": 4.26,
+    "train_posts": 1585
+  },
+  "26": {
+    "cluster_id": 26,
+    "name": "india / highlights / england",
+    "momentum_score": 0.0088,
+    "label": "steady",
+    "recent_share_pct": 2.12,
+    "test_share_pct": 2.7,
+    "train_posts": 1131
+  },
+  "27": {
+    "cluster_id": 27,
+    "name": "radhakrishn / raasleela / radhakrishn raasleela",
+    "momentum_score": -0.0131,
+    "label": "steady",
+    "recent_share_pct": 2.1,
+    "test_share_pct": 0.88,
+    "train_posts": 252
+  },
+  "28": {
+    "cluster_id": 28,
+    "name": "punjabi / punjabi songs / songs",
+    "momentum_score": 0.0884,
+    "label": "rising",
+    "recent_share_pct": 1.73,
+    "test_share_pct": 1.54,
+    "train_posts": 1178
+  },
+  "29": {
+    "cluster_id": 29,
+    "name": "trailer / review / official trailer",
+    "momentum_score": -0.0741,
+    "label": "declining",
+    "recent_share_pct": 5.26,
+    "test_share_pct": 5.85,
+    "train_posts": 2397
+  },
+  "30": {
+    "cluster_id": 30,
+    "name": "free / garena / garena free",
+    "momentum_score": 0.4582,
+    "label": "rising",
+    "recent_share_pct": 2.28,
+    "test_share_pct": 2.0,
+    "train_posts": 1117
+  },
+  "31": {
+    "cluster_id": 31,
+    "name": "challenge / shorts / hours",
+    "momentum_score": -0.2216,
+    "label": "declining",
+    "recent_share_pct": 2.58,
+    "test_share_pct": 2.73,
+    "train_posts": 1789
+  },
+  "32": {
+    "cluster_id": 32,
+    "name": "recap / episode / coming",
+    "momentum_score": 0.8,
+    "label": "rising",
+    "recent_share_pct": 2.54,
+    "test_share_pct": 0.25,
+    "train_posts": 1147
+  },
+  "33": {
+    "cluster_id": 33,
+    "name": "sir / current / gaurav",
+    "momentum_score": 0.2654,
+    "label": "rising",
+    "recent_share_pct": 3.67,
+    "test_share_pct": 3.87,
+    "train_posts": 1336
+  },
+  "34": {
+    "cluster_id": 34,
+    "name": "vlog / shorts",
+    "momentum_score": -0.0131,
+    "label": "steady",
+    "recent_share_pct": 1.38,
+    "test_share_pct": 1.7,
+    "train_posts": 683
+  }
+}

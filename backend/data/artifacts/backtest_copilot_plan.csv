@@ -1,0 +1,4 @@
+creator_id,actual_test_avg_views,pred_mid_avg_views,pred_low_avg_views,actual_n_test,top_cat,simulated_price_inr,followers_snapshot,train_avg_views,audit_status,audit_note,trend_growth,trust_mult,max_posts,score_per_post,posts_bought,spend_inr,real_views_got
+Creator_0156,81785232.14285715,71330253.78430541,41836415.41636663,21,Entertainment,350000,,40347676.84313726,normal,unusual comment-to-view spike,-0.2533,1.0,3,66813265.463414274,2,700000,163570464.2857143
+Creator_0648,209863.61538461538,192807.64505247364,105467.30314734382,13,People & Blogs,66900,,47983.0,normal,patterns within typical peer range,-0.1676,1.0,3,184729.00472477498,1,66900,209863.61538461538
+Creator_1665,19010788.2,2742191.753104518,591683.2482453522,5,Entertainment,215600,,2278117.0,normal,patterns within typical peer range,-0.2533,1.0,3,2568542.4603391746,1,215600,19010788.2

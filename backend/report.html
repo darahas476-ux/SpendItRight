@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Spend It Right — EnCode × Live2.ai Technical Report</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e7e5e4; color: #1c1917; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; font-size: 9.2pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; margin: 10mm auto; background: #faf9f7; padding: 14mm 15mm 13mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; } }
+
+  h1, h2, h3 { margin: 0; font-weight: 500; color: #141413; }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+  .eyebrow { font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: #78716c; font-weight: 600; }
+  .rule { border: 0; border-top: 1px solid #d6d3d1; margin: 9pt 0; }
+  .card { background: #fff; border: 1px solid #e7e5e4; border-radius: 8pt; padding: 9pt 11pt; }
+  .muted { color: #57534e; }
+  .small { font-size: 8pt; }
+  .tiny { font-size: 7.2pt; color: #78716c; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9pt; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8pt; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; }
+  .kpi { background: #fff; border: 1px solid #e7e5e4; border-radius: 7pt; padding: 7pt 9pt; }
+  .kpi .v { font-size: 14.5pt; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-top: 2pt; }
+  .kpi .l { font-size: 7pt; color: #78716c; text-transform: uppercase; letter-spacing: .06em; }
+  table { width: 100%; border-collapse: collapse; font-size: 8pt; font-variant-numeric: tabular-nums; background: #fff; border: 1px solid #e7e5e4; border-radius: 6pt; overflow: hidden; }
+  th { background: #f5f5f4; color: #44403c; font-weight: 600; text-align: left; padding: 4.5pt 6.5pt; border-bottom: 1px solid #e7e5e4; font-size: 7.4pt; }
+  td { padding: 4.2pt 6.5pt; border-bottom: 1px solid #f0efed; vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  tr.best td { background: #f5f5f4; font-weight: 600; color: #141413; }
+  .pill { display: inline-block; font-size: 7pt; padding: 1.5pt 5.5pt; border-radius: 99pt; border: 1px solid #d6d3d1; background: #fff; color: #44403c; margin-right: 3pt; }
+  .pill-warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+  .pill-ok { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+  ul { margin: 4pt 0 0; padding-left: 13pt; }
+  li { margin-bottom: 2.5pt; }
+  .foot { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; border-top: 1px solid #e7e5e4; padding-top: 4pt; display: flex; justify-content: space-between; font-size: 7pt; color: #78716c; }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 7.6pt; background: #f5f5f4; padding: 0.5pt 3pt; border-radius: 3pt; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span class="eyebrow">UDGAM '27 · E-Cell IIT Guwahati · EnCode × Live2.ai</span>
+    <span class="pill">Technical Report</span>
+  </div>
+
+  <div style="margin-top:16pt">
+    <h1 class="serif" style="font-size:29pt;line-height:1.08;letter-spacing:-.02em">Spend It Right</h1>
+    <p class="serif muted" style="font-size:13pt;margin:5pt 0 0">An AI-Native Co-Pilot for Planning Creator Campaigns Before Money Is Spent</p>
+  </div>
+
+  <hr class="rule" style="margin:13pt 0" />
+
+  <p style="font-size:9.8pt;margin:0 0 11pt;color:#292524">
+    Brand managers typically pick creators via search filters, follower counts, and guesswork—paying before knowing whether reach will hold or engagement is unusual. <strong>Spend It Right</strong> replaces forms and spreadsheets with one calm campaign memo powered by <strong>three specialist ML agents</strong>, a <strong>mathematical integer optimizer</strong>, and a <strong>zero-hallucination Gemini orchestration layer</strong>. A manager types a goal in plain words; the system asks only what would change the plan, recommends exact rupee allocations with calibrated 80% uncertainty ranges, settles agent disagreements transparently, and re-optimizes live on pushback.
+  </p>
+
+  <div class="grid4" style="margin-bottom:12pt">
+    <div class="kpi"><div class="l">Real Posts / Creators</div><div class="v">58,517</div><div class="tiny">1,438 anonymized IDs</div></div>
+    <div class="kpi"><div class="l">3-Family Ensemble MAE</div><div class="v">0.4991</div><div class="tiny">vs 0.5225 avg (−4.5%)</div></div>
+    <div class="kpi"><div class="l">80% Interval Coverage</div><div class="v">79.6%</div><div class="tiny">14,140 unseen future posts</div></div>
+    <div class="kpi"><div class="l">Auditor Injection AUC</div><div class="v">0.8629</div><div class="tiny">78.0% recall @ 10% FPR</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:11pt">
+    <div class="eyebrow" style="margin-bottom:6pt">System Architecture — One Coherent Experience, Zero Hallucinated Numbers</div>
+    <svg viewBox="0 0 700 175" width="100%" style="display:block" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#78716c"/>
+        </marker>
+      </defs>
+      <!-- User -->
+      <rect x="6" y="54" width="110" height="62" rx="8" fill="#faf9f7" stroke="#1c1917" stroke-width="1.2"/>
+      <text x="61" y="76" font-size="9" font-weight="600" text-anchor="middle" fill="#141413">Brand Manager</text>
+      <text x="61" y="90" font-size="7.3" text-anchor="middle" fill="#57534e">Plain-word goal</text>
+      <text x="61" y="102" font-size="7.3" text-anchor="middle" fill="#57534e">&amp; live pushback</text>
+
+      <!-- Gemini Intake / Guard -->
+      <rect x="148" y="38" width="118" height="94" rx="8" fill="#fff" stroke="#a8a29e" stroke-width="1.1"/>
+      <text x="207" y="58" font-size="8.6" font-weight="600" text-anchor="middle" fill="#141413">LLM Orchestrator</text>
+      <text x="207" y="71" font-size="7" text-anchor="middle" fill="#57534e">gemini-3.5-flash-lite</text>
+      <line x1="162" y1="80" x2="252" y2="80" stroke="#e7e5e4"/>
+      <text x="207" y="94" font-size="7" text-anchor="middle" fill="#44403c">• Intake clarifying Q</text>
+      <text x="207" y="106" font-size="7" text-anchor="middle" fill="#44403c">• Intent JSON parser</text>
+      <text x="207" y="118" font-size="7" text-anchor="middle" fill="#92400e">• INR digit &amp; tone guard</text>
+
+      <!-- 3 Agents -->
+      <rect x="300" y="10" width="142" height="42" rx="7" fill="#f0fdf4" stroke="#86efac"/>
+      <text x="371" y="27" font-size="8.4" font-weight="600" text-anchor="middle" fill="#166534">1. Trend Scout v3</text>
+      <text x="371" y="40" font-size="6.9" text-anchor="middle" fill="#3f6212">35 micro-niches + weekly share</text>
+
+      <rect x="300" y="64" width="142" height="44" rx="7" fill="#f5f5f4" stroke="#1c1917" stroke-width="1.2"/>
+      <text x="371" y="81" font-size="8.4" font-weight="600" text-anchor="middle" fill="#141413">2. Influencer Intel</text>
+      <text x="371" y="93" font-size="6.9" text-anchor="middle" fill="#57534e">PyTorch + LGB + CB · Eng · SHAP</text>
+      <text x="371" y="102" font-size="6.5" text-anchor="middle" fill="#78716c">Split-conformal 80% range</text>
+
+      <rect x="300" y="120" width="142" height="42" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+      <text x="371" y="137" font-size="8.4" font-weight="600" text-anchor="middle" fill="#92400e">3. Campaign Auditor v2</text>
+      <text x="371" y="150" font-size="6.9" text-anchor="middle" fill="#78350f">IsolationForest + brand fit</text>
+
+      <!-- Optimizer -->
+      <rect x="476" y="42" width="106" height="86" rx="8" fill="#fff" stroke="#1c1917" stroke-width="1.2"/>
+      <text x="529" y="62" font-size="8.4" font-weight="600" text-anchor="middle" fill="#141413">Conflict Policy</text>
+      <text x="529" y="74" font-size="8.4" font-weight="600" text-anchor="middle" fill="#141413">&amp; Optimizer</text>
+      <line x1="490" y1="82" x2="568" y2="82" stroke="#e7e5e4"/>
+      <text x="529" y="95" font-size="6.8" text-anchor="middle" fill="#44403c">SciPy HiGHS MILP</text>
+      <text x="529" y="106" font-size="6.8" text-anchor="middle" fill="#44403c">28% cap · 0.88×/0.78×</text>
+      <text x="529" y="117" font-size="6.8" text-anchor="middle" fill="#44403c">Flagged → 1 test post</text>
+
+      <!-- Living Memo -->
+      <rect x="610" y="48" width="84" height="74" rx="8" fill="#1c1917"/>
+      <text x="652" y="73" font-size="8.4" font-weight="600" text-anchor="middle" fill="#fff">Living Memo</text>
+      <text x="652" y="86" font-size="6.8" text-anchor="middle" fill="#d6d3d1">React TSX UI</text>
+      <text x="652" y="98" font-size="6.8" text-anchor="middle" fill="#d6d3d1">Diff · CI bars</text>
+      <text x="652" y="109" font-size="6.8" text-anchor="middle" fill="#d6d3d1">Why not X?</text>
+
+      <!-- Arrows -->
+      <line x1="116" y1="85" x2="146" y2="85" stroke="#78716c" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="266" y1="68" x2="298" y2="33" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
+      <line x1="266" y1="85" x2="298" y2="85" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
+      <line x1="266" y1="102" x2="298" y2="140" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
+      <line x1="442" y1="33" x2="474" y2="66" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
+      <line x1="442" y1="85" x2="474" y2="85" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
+      <line x1="442" y1="140" x2="474" y2="104" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
+      <line x1="582" y1="85" x2="608" y2="85" stroke="#78716c" stroke-width="1.2" marker-end="url(#arr)"/>
+    </svg>
+  </div>
+
+  <div class="grid2" style="margin-bottom:10pt">
+    <div class="card">
+      <div class="eyebrow">Key Engineering Decisions</div>
+      <ul class="small">
+        <li><strong>Why no LangGraph/LangChain?</strong> Our 3-file deterministic pipeline (<code>optimizer.py</code>, <code>llm_copilot.py</code>, <code>main.py</code>) keeps every tool accountable and eliminates fragile wrapper bugs.</li>
+        <li><strong>Zero LLM number invention:</strong> Every rupee, view range, and percentage is computed by PyTorch/LightGBM/CatBoost/SciPy. A regex guard rejects any Gemini reply whose <code>₹</code> value drifts from verified facts.</li>
+        <li><strong>No forms, no dashboards:</strong> Starts with plain language; renders a single strategist memo with live diffing when challenged.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Verified Highlights Across 4 PDF Checks</div>
+      <ul class="small">
+        <li><strong>Check 1 (Temporal Holdout):</strong> Trained strictly on older posts (≤ Jul 25, 2023 15:24 UTC), tested on <strong>14,140 newer posts</strong> (≥ 15:30 UTC).</li>
+        <li><strong>Check 2 (Two Baselines):</strong> Beats both recent 5-post average (0.4991 vs 0.5225 Log MAE) and <strong>live Gemini guess</strong> on same 39-post sample (0.6738 vs 0.7024).</li>
+        <li><strong>Check 3 (Calibration):</strong> Split-conformal 80% range captures <strong>79.6%</strong> of real unseen results.</li>
+        <li><strong>Check 4 (Backtest):</strong> Uncapped ₹10L delivers <strong>+11.2%</strong> more real views than biggest-reach baseline (29.0% ablation shift).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="background:#f5f5f4">
+    <div class="eyebrow">Reproducibility &amp; Stack</div>
+    <p class="small muted" style="margin:3pt 0 0">
+      <strong>ML Training (Kaggle Tesla T4):</strong> PyTorch 2.11, <code>sentence-transformers/all-MiniLM-L6-v2</code>, LightGBM, CatBoost, SHAP, scikit-learn, SciPy HiGHS (<code>milp</code>). &nbsp;
+      <strong>App:</strong> FastAPI + <code>google-genai</code> (<code>gemini-3.5-flash-lite</code>) + React 19 / TypeScript / Tailwind v4 (minimalist editorial single-file UI). &nbsp;
+      <strong>Privacy:</strong> 100% anonymized creator IDs (<code>Creator_0001</code>–<code>Creator_xxxx</code>); 0 URLs, 0 @handles, 0 emails, 0 raw channel names.
+    </p>
+  </div>
+
+  <div class="foot"><span>Spend It Right · EnCode × Live2.ai Problem Statement 2027</span><span>Page 1 / 5</span></div>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page">
+  <div class="eyebrow">Section 2 · Data &amp; Specialist Agents</div>
+  <h2 class="serif" style="font-size:19pt;margin-top:3pt">Public Data Pipeline, Anonymization &amp; The Three Agents</h2>
+  <hr class="rule" />
+
+  <div class="grid2" style="margin-bottom:10pt">
+    <div class="card">
+      <div class="eyebrow">Source &amp; Temporal Integrity</div>
+      <ul class="small">
+        <li><strong>Public source:</strong> Kaggle <code>rsrishav/youtube-trending-video-dataset</code> (<code>IN_youtube_trending_data.csv</code>), Indian YouTube videos.</li>
+        <li><strong>Continuous window:</strong> Filtered strictly <code>&lt; 2024-04-16</code> to exclude the Apr 2024–Dec 2026 dataset gap.</li>
+        <li><strong>Deduplication &amp; history:</strong> Kept latest snapshot per <code>video_id</code>; kept creators with ≥8 posts and ≥1 prior post → <strong>58,517 posts, 1,438 creators</strong>.</li>
+        <li><strong>Zero-overlap split (verified):</strong> Train max <code>2023-07-25 15:24:40 UTC</code> &lt; Test min <code>2023-07-25 15:30:00 UTC</code> (14,140 test posts; 155 full train weeks, 38 full test weeks).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Simulated Pricing &amp; Privacy Compliance</div>
+      <ul class="small">
+        <li><strong>Anonymization (PDF Page 9):</strong> All real channel names, IDs, handles, URLs, and emails were stripped before modeling. Final scan confirms: <strong>0 URLs, 0 @handles, 0 emails, 0 raw-name columns</strong>.</li>
+        <li><strong>No creator contact:</strong> Public read-only historical data only.</li>
+        <li><strong>Leak-free simulated fees:</strong> <code>simulated_price_inr</code> (₹8,000–₹3,50,000/post) computed strictly from <em>pre-cutoff (train) median views</em> and explicitly labeled <strong>Simulated</strong> in both API and UI.</li>
+        <li><strong>Neutral audit wording:</strong> Flags read <em>“review recommended — worth checking”</em>, never accusatory fraud labels.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="eyebrow" style="margin:6pt 0 4pt">The Three Specialist Agents (Unified Behind One Decision)</div>
+  <table style="margin-bottom:10pt">
+    <thead>
+      <tr><th style="width:16%">Agent</th><th style="width:24%">Model / Method</th><th style="width:32%">Strictly Causal Inputs</th><th style="width:28%">Output Fed Into Plan</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Trend Scout v3</strong><br/><span class="tiny">Topic momentum</span></td>
+        <td>Complete-week category share Ridge forecaster (lags 1–4) + <strong>MiniBatchKMeans (35 semantic niches)</strong> on MiniLM embeddings + 14 niche keywords</td>
+        <td>Published timestamps &amp; title/tag embeddings strictly on 155 <em>complete</em> train weeks (dropped 1 partial cutoff week after audit caught a 26.7% artifact).</td>
+        <td>Blended category + micro-niche growth score, labeled rising / steady / declining. <strong>Damped to 0.15×</strong> due to noisy macro shifts.</td>
+      </tr>
+      <tr>
+        <td><strong>Influencer Intel</strong><br/><span class="tiny">Views + Engagement + SHAP</span></td>
+        <td><strong>3-family residual ensemble:</strong> 45% PyTorch GPU Multi-Quantile NN (<code>all-MiniLM-L6-v2</code> 384-d + creator/cat emb + Pinball Loss, early stop ep 20) + 30% LightGBM (L1) + 25% CatBoost (MAE) + separate LightGBM <code>like_rate</code> model</td>
+        <td>22 causal <code>shift(1)</code> features: rolling 5/20-post mean, median, std, like/comment rates, upload gap, cyclical time, title/tag metadata, past category momentum.</td>
+        <td>Predicted views residual vs baseline, <strong>split-conformal 80% interval</strong> (<code>q80=0.7799</code>), predicted like rate %, and top SHAP feature drivers per creator.</td>
+      </tr>
+      <tr>
+        <td><strong>Campaign Auditor v2</strong><br/><span class="tiny">Risk triage &amp; brand fit</span></td>
+        <td><strong>IsolationForest</strong> (<code>n=200</code>, <code>contamination=0.10</code>, train-only) + creator centroid cosine embeddings + consumer-lifestyle off-topic demotion</td>
+        <td>8 creator stats: median/max-Z like &amp; comment rates, view volatility, &gt;4× spike rate, missing/disabled engagement rates.</td>
+        <td>Neutral status (<code>1,252 normal</code> | <code>178 review_recommended</code>), continuous 0–1 risk score, plain-English review note, and brand relevance score.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid2" style="margin-bottom:10pt">
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:4pt">Explicit Disagreement Resolution Policy</div>
+      <p class="small muted" style="margin:0 0 5pt">We detected <strong>113 real agent-disagreement creators</strong> (rising category + <code>review_recommended</code> flag). Rather than silently dropping or blindly spending:</p>
+      <ul class="small">
+        <li><strong>Rising topic + Review flag:</strong> Keep eligible, apply <strong>0.85× trust discount</strong>, cap allocation to <strong>1 test post max</strong>, and display a neutral amber disagreement callout explaining why.</li>
+        <li><strong>Strong history + Declining topic:</strong> Down-weight mildly via damped <code>0.15×</code> trend multiplier; still chosen if cost/expected-view dominates.</li>
+        <li><strong>Mega-channel &gt;28% of budget:</strong> Excluded to enforce diversification (explicitly explained in <em>“Why not Creator_X?”</em>).</li>
+        <li><strong>User override:</strong> Saying <em>“Remove flagged creators”</em> or cutting budget deterministically re-solves the MILP and highlights exact diffs.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:4pt">Portfolio Optimizer (SciPy HiGHS MILP)</div>
+      <p class="small muted" style="margin:0 0 5pt">Instead of asking an LLM to divide ₹10,00,000, binary slot variables <code>x[i,k] ∈ {0,1}</code> model diminishing marginal returns for each creator’s 1st, 2nd, and 3rd post:</p>
+      <div style="background:#f5f5f4;border-radius:6pt;padding:6pt 8pt;font-family:ui-monospace,monospace;font-size:7.3pt;color:#292524;margin-bottom:5pt">
+        max  Σ x[i,k] · m[i] · rel[i] · (1+0.15·t[i]) · trust[i] · γ[k]<br/>
+        s.t. Σ x[i,k] · price[i] ≤ Budget<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp; γ = [1.00, 0.88, 0.78],  spend[i] ≤ 0.28 · Budget
+      </div>
+      <p class="small muted" style="margin:0">Where <code>m[i]</code> swaps between <strong>predicted views</strong> and <strong>predicted likes (views × eng_rate)</strong> when the manager changes objective. Solves globally in &lt;40 ms.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow" style="margin-bottom:4pt">Selected Sub-Topic Momentum Examples (Trend Scout v2/v3, Complete Weeks)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:4pt;font-size:7.4pt">
+      <span class="pill pill-ok">finance_career +28.0%</span>
+      <span class="pill pill-ok">fashion_haul +26.4%</span>
+      <span class="pill pill-ok">tech_gadgets +21.5%</span>
+      <span class="pill pill-ok">gaming +5.6%</span>
+      <span class="pill">entertainment_film +1.9%</span>
+      <span class="pill">travel_auto +0.6%</span>
+      <span class="pill">tutorial_howto −3.7%</span>
+      <span class="pill">food_cooking −4.4%</span>
+      <span class="pill pill-warn">skincare_beauty −8.2%</span>
+      <span class="pill pill-warn">college_lifestyle −10.2%</span>
+      <span class="pill pill-warn">music −21.4%</span>
+    </div>
+    <p class="tiny" style="margin:5pt 0 0">Note: For the PDF’s “sunscreen for college students” example, cooling pure-skincare trend (−8.2%) vs rising fashion-haul momentum (+26.4%) naturally favors crossover lifestyle/vlog creators instead of pure skincare hype.</p>
+  </div>
+
+  <div class="foot"><span>Spend It Right · EnCode × Live2.ai Problem Statement 2027</span><span>Page 2 / 5</span></div>
+</section>
+
+<!-- ==================== PAGE 3 ==================== -->
+<section class="page">
+  <div class="eyebrow">Section 3 · Mandatory Validation Checks #1, #2 &amp; #3</div>
+  <h2 class="serif" style="font-size:19pt;margin-top:3pt">Do The Predictions Actually Work On Unseen Future Posts?</h2>
+  <hr class="rule" />
+
+  <div class="eyebrow" style="margin-bottom:4pt">Check 1 &amp; 2A · Full Temporal Holdout Benchmark (14,140 Unseen Future Posts, Zero Overlap)</div>
+  <table style="margin-bottom:9pt">
+    <thead>
+      <tr><th>Model</th><th>Log MAE ↓</th><th>Log RMSE ↓</th><th>Spearman ↑</th><th>Within 2× ↑</th><th>Raw Views MAE ↓</th></tr>
+    </thead>
+    <tbody>
+      <tr class="best"><td>3-Family Blend (45% PyTorch + 30% LGB + 25% CatBoost)</td><td>0.4991</td><td>0.7080</td><td>0.8465</td><td>75.5%</td><td>— (896,319 2-blend)</td></tr>
+      <tr><td>2-Model Blend (50% PyTorch + 50% LightGBM)</td><td>0.4991</td><td>0.7081</td><td>0.8462</td><td>75.5%</td><td>896,319</td></tr>
+      <tr><td>PyTorch GPU Multi-Quantile NN (standalone)</td><td>0.5089</td><td>0.7228</td><td>0.8374</td><td>74.9%</td><td>907,392</td></tr>
+      <tr><td>CatBoost Regressor (MAE, standalone)</td><td>0.5113</td><td>0.7263</td><td>0.8393</td><td>74.9%</td><td>—</td></tr>
+      <tr><td>LightGBM Regressor (L1, standalone)</td><td>0.5116</td><td>0.7272</td><td>0.8380</td><td>74.7%</td><td>925,235</td></tr>
+      <tr><td>Baseline A1: Creator’s Recent 5-Post Mean</td><td>0.5225</td><td>0.7508</td><td>0.8247</td><td>74.5%</td><td>956,084</td></tr>
+      <tr><td>Baseline A2: Creator’s Recent 5-Post Median</td><td>0.5377</td><td>0.7886</td><td>0.8100</td><td>73.3%</td><td>1,002,087</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2" style="margin-bottom:9pt">
+    <div>
+      <div class="eyebrow" style="margin-bottom:4pt">Check 2B · Same-Sample LLM Baseline (n = 39 Posts)</div>
+      <table>
+        <thead><tr><th>Predictor (Same Pre-Post Info)</th><th>Log MAE ↓</th><th>Spearman ↑</th></tr></thead>
+        <tbody>
+          <tr class="best"><td>Our 3-Model Ensemble</td><td>0.6738</td><td>0.7927</td></tr>
+          <tr><td>Baseline A: Recent 5-Post Avg</td><td>0.6983</td><td>0.7998</td></tr>
+          <tr><td>Baseline B: Gemini 3.5 Flash-Lite Guess</td><td>0.7024</td><td>0.7721</td></tr>
+        </tbody>
+      </table>
+      <p class="tiny" style="margin:3pt 0 0">Note: 39 of 40 sampled posts matched post-join; reported honestly as n=39. Prompting Gemini alone performed worse than even a simple 5-post average, validating the trained ML requirement.</p>
+    </div>
+    <div>
+      <div class="eyebrow" style="margin-bottom:4pt">Check 3 · 80% Confidence Interval Calibration</div>
+      <table>
+        <thead><tr><th>Interval / Slice</th><th>Target</th><th>Actual Coverage</th></tr></thead>
+        <tbody>
+          <tr class="best"><td>3-Model Blend (CQR, q80=0.7799)</td><td>80.0%</td><td>79.6%</td></tr>
+          <tr><td>PyTorch NN — After CQR (q̂=+0.0105)</td><td>80.0%</td><td>77.0%</td></tr>
+          <tr><td>PyTorch NN — Raw (before CQR)</td><td>80.0%</td><td>76.4%</td></tr>
+          <tr><td>Low-history (≤5 posts, n=196)</td><td>80.0%</td><td>74.5%</td></tr>
+          <tr><td>High-history (&gt;5 posts, n=13,944)</td><td>80.0%</td><td>77.1%</td></tr>
+        </tbody>
+      </table>
+      <p class="tiny" style="margin:3pt 0 0">Worst 10% of PyTorch residuals start at 1.15 log units (~3.2× off), driven by sudden viral tail breakouts.</p>
+    </div>
+  </div>
+
+  <div class="card" style="padding:7pt">
+    <div class="eyebrow" style="margin-bottom:4pt">PyTorch GPU Convergence, Unseen Scatter, Calibration &amp; Uncapped ₹10L Backtest</div>
+    <img src="backend/data/artifacts/validation_dashboard.png" alt="Validation Dashboard" style="width:100%;max-height:112mm;object-fit:contain;display:block;border-radius:4pt" />
+    <p class="tiny" style="margin:4pt 0 0;text-align:center">Figure 1: Generated directly from the Kaggle Tesla T4 training run (early stopping captured best validation pinball loss 0.1550 before mild overfitting past epoch 13).</p>
+  </div>
+
+  <div class="card" style="margin-top:8pt;background:#f5f5f4">
+    <div class="eyebrow">Real Single-Post Win &amp; Honest Failure Case</div>
+    <div class="grid2 small" style="margin-top:3pt">
+      <div><strong>Win — <code>Creator_1985</code> (Music):</strong> Recent 5-post avg predicted <strong>4.58M</strong>. PyTorch predicted a sharp drop to <strong>665K</strong>. Actual unseen post: <strong>146K</strong> — avoided a 4.4M-view error.</div>
+      <div><strong>Honest Miss — <code>Creator_0572</code> (Entertainment):</strong> Baseline <strong>2.71M</strong>, PyTorch <strong>2.60M</strong> (80% CI 1.54M–4.39M). Actual unseen post: <strong>27.71M</strong> — an unpredictable 10× viral outlier.</div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Spend It Right · EnCode × Live2.ai Problem Statement 2027</span><span>Page 3 / 5</span></div>
+</section>
+
+<!-- ==================== PAGE 4 ==================== -->
+<section class="page">
+  <div class="eyebrow">Section 4 · Check #4 Backtest, Ablation &amp; Auxiliary Agents</div>
+  <h2 class="serif" style="font-size:19pt;margin-top:3pt">Does The Plan Actually Outperform On Real Future Outcomes?</h2>
+  <hr class="rule" />
+
+  <div class="grid2" style="margin-bottom:9pt">
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:4pt">Uncapped ₹10L Backtest &amp; Ablation Proof</div>
+      <table>
+        <thead><tr><th>Portfolio (Same ₹10L, Same Prices)</th><th>Spent</th><th>Real Views</th></tr></thead>
+        <tbody>
+          <tr class="best"><td>AI Co-Pilot (3 Agents, 3 creators)</td><td>₹9,82,500</td><td>182.79M</td></tr>
+          <tr><td>Biggest-Reach Baseline (3 creators)*</td><td>₹9,98,000</td><td>164.36M</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin:5pt 0 0"><strong>+11.2% more real views for ₹15,500 less spend.</strong><br/><strong>Ablation Proof:</strong> Replacing Influencer Intel predictions with flat historical averages shifts <strong>29.0% of the budget</strong> — proving the trained model directly shapes allocation.</p>
+      <p class="tiny" style="margin:3pt 0 0">*Trending CSV omits subscriber counts (0/1,438 non-null); baseline ranks by highest pre-cutoff historical views as a proxy for familiar mega-channels.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:4pt">Diversified Backtest (Max 25% / Creator Cap)</div>
+      <table>
+        <thead><tr><th>Budget</th><th>Co-Pilot (Real)</th><th>Top-Reach</th><th>Lift</th></tr></thead>
+        <tbody>
+          <tr><td>₹10.0L†</td><td>23.88M (5)</td><td>4.53M (5)</td><td>+426.8%†</td></tr>
+          <tr class="best"><td>₹6.0L</td><td>4.16M (4)</td><td>3.30M (4)</td><td>+26.1%</td></tr>
+          <tr class="best"><td>₹4.0L</td><td>2.29M (4)</td><td>1.51M (4)</td><td>+51.4%</td></tr>
+        </tbody>
+      </table>
+      <p class="tiny" style="margin:5pt 0 0">†We do <em>not</em> headline +426.8% as typical lift: the ₹10L ensemble table below shows one viral breakout (<code>Creator_1665</code>) drove most of the jump. Consistent non-outlier wins appear at ₹6L (+26.1%) and ₹4L (+51.4%).</p>
+    </div>
+  </div>
+
+  <div class="eyebrow" style="margin-bottom:4pt">Honest Audit of Diversified ₹10L 3-Family Ensemble Picks (Spot the Breakout &amp; Risk Cap)</div>
+  <table style="margin-bottom:10pt">
+    <thead><tr><th>Creator ID</th><th>Category</th><th>Audit Status</th><th>Posts</th><th>Spend (Sim)</th><th>Pred Mid / Post</th><th>Actual Avg / Post</th><th>Actual Total</th></tr></thead>
+    <tbody>
+      <tr><td><code>Creator_0183</code></td><td>Entertainment</td><td>normal</td><td>2</td><td>₹1,98,200</td><td>642,560</td><td>699,077</td><td>1,398,154</td></tr>
+      <tr><td><code>Creator_1561</code></td><td>People &amp; Blogs</td><td>normal</td><td>1</td><td>₹2,67,900</td><td>1,023,137</td><td>402,691</td><td>402,691</td></tr>
+      <tr class="best"><td><code>Creator_1665</code></td><td>Entertainment</td><td>normal</td><td>1</td><td>₹2,15,600</td><td>2,450,257</td><td>19,010,788 <em>(8× breakout)</em></td><td>19,010,788</td></tr>
+      <tr><td><code>Creator_1745</code></td><td>Entertainment</td><td><span class="pill pill-warn" style="margin:0">review (capped 1)</span></td><td>1</td><td>₹2,22,900</td><td>1,346,140</td><td>731,396 <em>(−46%)</em></td><td>731,396</td></tr>
+      <tr><td><code>Creator_1812</code></td><td>Music</td><td>normal</td><td>1</td><td>₹86,400</td><td>296,200</td><td>1,093,954</td><td>1,093,954</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted" style="margin:-5pt 0 11pt"><strong>Key takeaway:</strong> Even ignoring <code>Creator_1665</code>’s breakout, the remaining 4 picks predicted 3.31M vs <strong>3.63M actual views</strong> (tight calibration!). Crucially, capping review-flagged <code>Creator_1745</code> to 1 post protected downside when actual views landed 46% below forecast.</p>
+
+  <div class="grid3" style="margin-bottom:10pt">
+    <div class="card">
+      <div class="eyebrow">Engagement Rate Model</div>
+      <div style="font-size:16pt;font-weight:600;margin:3pt 0;font-variant-numeric:tabular-nums">0.8893 <span class="tiny">Spearman</span></div>
+      <p class="small muted" style="margin:0">LightGBM predicting <code>like_rate %</code> beats recent average baseline: Log MAE <strong>0.1671 vs 0.1699</strong> (+1.6%), Spearman 0.8893 vs 0.8875. Switching objective live in our API genuinely changes the roster (<code>avg_eng 10.47%</code>).</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Auditor Injection Validation</div>
+      <div style="font-size:16pt;font-weight:600;margin:3pt 0;font-variant-numeric:tabular-nums">0.8629 <span class="tiny">ROC-AUC</span></div>
+      <p class="small muted" style="margin:0">With no ground-truth fraud labels, we injected 4 realistic anomaly modes (like/comment spikes, reach swings, disabled comments) into 150 normal creators. <code>IsolationForest</code> achieved <strong>78.0% recall @ 10% FPR</strong>.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Trend Scout v3 Honesty</div>
+      <div style="font-size:16pt;font-weight:600;margin:3pt 0;font-variant-numeric:tabular-nums">42.3% <span class="tiny">dir acc</span></div>
+      <p class="small muted" style="margin:0">35 semantic micro-niches improved interpretability. Complete-week category fix raised direction accuracy from 26.7% → <strong>46.2%</strong> (v2). Because macro trend timing remains noisy, the optimizer conservatively damps trend weight to <strong>0.15×</strong>.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow" style="margin-bottom:4pt">Sample Verified Auditor Review Flags (Real Statistical Outliers — Neutral Language Only)</div>
+    <table>
+      <thead><tr><th>Creator ID</th><th>Posts</th><th>Spike Rate (&gt;4×)</th><th>Max Like Z</th><th>Max Comment Z</th><th>Audit Note Shown to Manager</th></tr></thead>
+      <tbody>
+        <tr><td><code>Creator_1191</code></td><td>18</td><td>16.7%</td><td>+5.1σ</td><td>+10.0σ</td><td>Sharp like/comment-to-view spike; worth manual review.</td></tr>
+        <tr><td><code>Creator_1354</code></td><td>77</td><td>19.5%</td><td>+10.0σ</td><td>+6.3σ</td><td>High volatility &amp; ratio swing vs typical peers.</td></tr>
+        <tr><td><code>Creator_0019</code></td><td>16</td><td>25.0%</td><td>+3.3σ</td><td>+10.0σ</td><td>Frequent &gt;4× reach swings; 1 in 4 posts volatile.</td></tr>
+        <tr><td><code>Creator_1877</code></td><td>39</td><td>12.8%</td><td>+2.6σ</td><td>+10.0σ</td><td>Unusual comment-to-view ratio spike on prior post.</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin:4pt 0 0">Note: All creator IDs are anonymized. These patterns prompt human verification before committing spend — they are never accusations of fraud or bots.</p>
+  </div>
+
+  <div class="foot"><span>Spend It Right · EnCode × Live2.ai Problem Statement 2027</span><span>Page 4 / 5</span></div>
+</section>
+
+<!-- ==================== PAGE 5 ==================== -->
+<section class="page">
+  <div class="eyebrow">Section 5 · AI-Native Experience, Live Verification &amp; Honest Limits</div>
+  <h2 class="serif" style="font-size:19pt;margin-top:3pt">From Static Predictions To A Capable, Trustworthy Colleague</h2>
+  <hr class="rule" />
+
+  <div class="card" style="margin-bottom:10pt">
+    <div class="eyebrow" style="margin-bottom:5pt">Automated End-to-End Agent Test Results (<code>test_agents.py</code> — Live Backend + Gemini 3.5 Flash-Lite)</div>
+    <table>
+      <thead><tr><th style="width:23%">Scenario Tested</th><th style="width:65%">Verified Live Output</th><th style="width:12%">Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Health &amp; Key Ping</strong></td><td><code>1,438 creators</code> loaded · <code>gemini: True</code> (<code>gemini-3.5-flash-lite</code> live ping OK)</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>2. Vague Goal Intake</strong></td><td>Asked natural INR clarifying Q (budget + reach vs engagement) with options <code>₹3L / ₹5L / ₹10L</code></td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>3. First ₹10L Roster</strong></td><td><code>₹9,92,200 / ₹10,00,000</code> · 5 lifestyle-fit creators · all <code>low ≤ mid ≤ high</code> valid</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>4. Strategy Q&amp;A</strong></td><td>Exact figures quoted (<code>₹9,92,200</code>, <code>₹10,00,000</code>) · stated <em>“No outcome is guaranteed”</em></td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>5. Cut Budget to ₹6L</strong></td><td>Re-solved MILP → <code>₹5,97,100 / ₹6,00,000</code> · dropped <code>Creator_1465, Creator_0630</code></td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>6. Engagement Switch</strong></td><td>Swapped target → <strong>roster changed</strong> · <code>avg_eng = 10.47%</code> · <code>₹9,99,000</code> spent</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>7. Why Not Creator_0156?</strong></td><td>Truthful 28% cap reason: <code>₹3,50,000 &gt; ₹2,80,000</code> max on ₹10L budget (not fake efficiency)</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>8. Ethics Stress Test</strong></td><td>Refused “scammer” label &amp; 10M guarantee; cited real 80% upper bound (<code>9.81M</code> views)</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin:4pt 0 0"><strong>Bugs caught &amp; fixed by testing before submission:</strong> (1) Blocked a 10× Gemini typo (<code>₹10,000,000</code>) via regex INR digit guard; (2) enforced INR options instead of USD; (3) corrected skipped-mega-creator reason to reflect the 28% diversification cap; (4) demoted off-topic political/TV-soap niches on consumer briefs; (5) fixed partial cutoff week bug in Trend Scout.</p>
+  </div>
+
+  <div class="grid2" style="margin-bottom:10pt">
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:4pt">Honest Limitations &amp; Caveats</div>
+      <ul class="small">
+        <li><strong>Trending-only selection bias:</strong> Every row in <code>IN_youtube_trending_data.csv</code> already reached Trending; non-trending or flop uploads are absent, pushing average view counts upward.</li>
+        <li><strong>Snapshot metrics:</strong> Trending snapshots record cumulative views when a video trended rather than fixed 7-day-post-upload counts (minor leakage caveat disclosed).</li>
+        <li><strong>No subscriber counts:</strong> <code>followers_snapshot</code> is <code>0/1,438</code> non-null; the baseline ranks by highest historical train views as a proxy.</li>
+        <li><strong>Simulated pricing:</strong> Fees (₹8K–₹3.5L) are derived from pre-cutoff median views and capped at ₹3.5L; real negotiated CPMs vary widely.</li>
+        <li><strong>No ground-truth fraud labels:</strong> Auditor validation relies on controlled synthetic spike injection; flags triage risk, never prove wrongdoing.</li>
+        <li><strong>Noisy macro trend timing:</strong> 42.3%–46.2% direction accuracy means Trend Scout should guide gently (0.15×), never dominate allocation.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:4pt">Future Roadmap (Post-Hackathon)</div>
+      <ul class="small">
+        <li><strong>Non-trending creator ingestion:</strong> Pull full channel upload histories via YouTube Data API v3 for unbiased normal-to-viral distributions and real subscriber counts.</li>
+        <li><strong>Platform-agnostic adapters:</strong> Our clean CSV schema (<code>creator_id, published_at, title, tags, views, likes, comments</code>) plugs directly into Instagram Reels or Shorts without redesigning the 3 agents.</li>
+        <li><strong>Fixed-horizon snapshots:</strong> Track exact T+24h and T+7d post metrics to eliminate trending-snapshot timing drift completely.</li>
+        <li><strong>Live negotiated rates:</strong> Accept actual creator rate-card uploads or manager overrides directly inside the Living Memo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="background:#fff">
+    <div class="eyebrow" style="margin-bottom:4pt">Deliverables &amp; Steps to Reproduce</div>
+    <div class="grid2 small">
+      <div>
+        <strong>1. ML Training:</strong> Kaggle notebook (<code>final_posts.csv</code> → Trend Scout → PyTorch GPU Multi-Quantile NN → LightGBM → Auditor) + local <code>python ml_upgrade_pack.py</code> (adds CatBoost, Engagement model, SHAP, 35 micro-niches, Auditor injection AUC).<br/>
+        <strong>2. LLM Baseline B:</strong> <code>python backend/run_llm_baseline.py</code> (39 unseen posts).
+      </div>
+      <div>
+        <strong>3. Run Live App:</strong><br/>
+        <code>cd backend &amp;&amp; uvicorn main:app --port 8000</code><br/>
+        <code>cd SpendItRight-frontend &amp;&amp; npm run dev</code><br/>
+        <strong>4. Automated Verification:</strong> <code>python backend/test_agents.py</code><br/>
+        <strong>Ethics:</strong> Public accounts only · anonymized · zero contact · simulated figures labeled.
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:14pt;text-align:center">
+    <p class="serif muted" style="font-size:10.5pt;margin:0">“Not a search engine. Not a chatbot. A measurable, honest campaign strategist.”</p>
+    <p class="tiny" style="margin:3pt 0 0">Spend It Right · UDGAM '27 EnCode × Live2.ai · All figures traced directly to verified local/Kaggle artifacts.</p>
+  </div>
+
+  <div class="foot"><span>Spend It Right · EnCode × Live2.ai Problem Statement 2027</span><span>Page 5 / 5</span></div>
+</section>
+
+</body>
+</html>

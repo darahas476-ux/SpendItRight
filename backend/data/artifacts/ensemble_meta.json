@@ -1,0 +1,17 @@
+{
+  "dataset_posts": 59955,
+  "creators": 1438,
+  "test_posts": 14140,
+  "split_cutoff": "2023-07-25 15:30:00+00:00",
+  "ensemble_log_mae": 0.4991,
+  "ensemble_log_rmse": 0.7081,
+  "ensemble_spearman": 0.8462,
+  "ensemble_within_2x_pct": 75.5,
+  "ensemble_80_coverage_pct": 78.6,
+  "q80_halfwidth_log": 0.7559,
+  "tree_model_name": "LightGBM (L1)",
+  "privacy_scan_clean": true,
+  "followers_available": false,
+  "note_baseline_proxy": "Trending CSV omits subscriber counts; baseline ranks by highest historical train views.",
+  "note_pricing": "All prices are SIMULATED from pre-cutoff median views."
+}

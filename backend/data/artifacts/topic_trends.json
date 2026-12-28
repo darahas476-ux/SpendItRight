@@ -1,0 +1,100 @@
+{
+  "skincare_beauty": {
+    "momentum_score": -0.0822,
+    "label": "declining",
+    "recent_12w_share_pct": 4.29,
+    "actual_test_share_pct": 4.16,
+    "train_posts_matched": 1583
+  },
+  "college_lifestyle": {
+    "momentum_score": -0.1019,
+    "label": "declining",
+    "recent_12w_share_pct": 5.83,
+    "actual_test_share_pct": 5.47,
+    "train_posts_matched": 2478
+  },
+  "fashion_haul": {
+    "momentum_score": 0.2637,
+    "label": "rising",
+    "recent_12w_share_pct": 2.42,
+    "actual_test_share_pct": 1.69,
+    "train_posts_matched": 1420
+  },
+  "tech_gadgets": {
+    "momentum_score": 0.2152,
+    "label": "rising",
+    "recent_12w_share_pct": 9.94,
+    "actual_test_share_pct": 9.86,
+    "train_posts_matched": 4522
+  },
+  "fitness_health": {
+    "momentum_score": -0.0712,
+    "label": "declining",
+    "recent_12w_share_pct": 0.74,
+    "actual_test_share_pct": 0.85,
+    "train_posts_matched": 445
+  },
+  "food_cooking": {
+    "momentum_score": -0.0444,
+    "label": "steady",
+    "recent_12w_share_pct": 7.75,
+    "actual_test_share_pct": 7.36,
+    "train_posts_matched": 3747
+  },
+  "gaming": {
+    "momentum_score": 0.0555,
+    "label": "rising",
+    "recent_12w_share_pct": 10.29,
+    "actual_test_share_pct": 7.42,
+    "train_posts_matched": 3879
+  },
+  "entertainment_film": {
+    "momentum_score": 0.0187,
+    "label": "steady",
+    "recent_12w_share_pct": 48.02,
+    "actual_test_share_pct": 49.78,
+    "train_posts_matched": 19469
+  },
+  "music": {
+    "momentum_score": -0.2144,
+    "label": "declining",
+    "recent_12w_share_pct": 18.63,
+    "actual_test_share_pct": 15.0,
+    "train_posts_matched": 8814
+  },
+  "comedy_prank": {
+    "momentum_score": -0.0791,
+    "label": "declining",
+    "recent_12w_share_pct": 21.89,
+    "actual_test_share_pct": 19.7,
+    "train_posts_matched": 11547
+  },
+  "cricket_sports": {
+    "momentum_score": -0.1599,
+    "label": "declining",
+    "recent_12w_share_pct": 7.66,
+    "actual_test_share_pct": 6.84,
+    "train_posts_matched": 2912
+  },
+  "travel_auto": {
+    "momentum_score": 0.0062,
+    "label": "steady",
+    "recent_12w_share_pct": 17.99,
+    "actual_test_share_pct": 17.72,
+    "train_posts_matched": 7948
+  },
+  "finance_career": {
+    "momentum_score": 0.2798,
+    "label": "rising",
+    "recent_12w_share_pct": 1.91,
+    "actual_test_share_pct": 1.59,
+    "train_posts_matched": 907
+  },
+  "tutorial_howto": {
+    "momentum_score": -0.0374,
+    "label": "steady",
+    "recent_12w_share_pct": 5.49,
+    "actual_test_share_pct": 4.92,
+    "train_posts_matched": 2627
+  }
+}

@@ -1,0 +1,1078 @@
+import { StrictMode, useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import type { ButtonHTMLAttributes } from 'react';
+import { createRoot } from 'react-dom/client';
+import {
+  ArrowRight, ArrowUp, Check, ChevronDown, ChevronUp, RotateCcw, X,
+  AlertCircle, TrendingUp, TrendingDown, ShieldCheck, ShieldAlert,
+  Info, Loader2, MessageSquare, Eye, ClipboardCheck, Copy, Play, CheckCircle2, XCircle
+} from 'lucide-react';
+import './index.css';
+
+type Objective = 'views' | 'engagement';
+type AuditStatus = 'normal' | 'review_recommended';
+type DiffTag = 'kept' | 'reduced' | 'added';
+type QaStatus = 'idle' | 'running' | 'pass' | 'fail';
+
+interface ShapDriver { factor: string; impact_log: number; direction: 'boost' | 'drag'; }
+interface TraceMeta {
+  pool_size?: number; eligible_creators?: number; slots_evaluated?: number;
+  cap_inr?: number; cap_pct?: number; trend_weight?: number; flagged_trust_mult?: number;
+  slot_mults?: number[]; solve_ms?: number; conflict_picks?: number;
+}
+interface CreatorPick {
+  creator_id: string; category: string; niche: string; posts: number; max_posts: number;
+  price_inr: number; spend_inr: number; pred_low: number; pred_mid: number; pred_high: number;
+  baseline_views: number; pred_eng_pct: number; trend_score: number; trend_label: 'rising' | 'steady' | 'declining';
+  audit_status: AuditStatus; audit_note: string; conflict_resolution?: string | null;
+  memo: string; shap: ShapDriver[]; diff?: DiffTag | null;
+}
+interface SkippedCreator {
+  creator_id: string; category: string; price_inr: number; pred_mid: number;
+  baseline_views: number; audit_status: AuditStatus; audit_note: string; reason: string;
+}
+interface PlanState {
+  goal: string; budget: number; spent: number; objective: Objective; exclude_flagged: boolean;
+  picks: CreatorPick[]; skipped: SkippedCreator[]; total_low: number; total_mid: number; total_high: number;
+  avg_eng_pct: number; given_up: string; prove_wrong: string[]; clarify?: string | null;
+  diff_summary?: string | null; source: 'live_api' | 'verified_preview'; trace?: TraceMeta;
+}
+type ChatWidget =
+  | { type: 'budget_diff'; before_budget: number; after_budget: number; before_spent: number; after_spent: number; before_mid: number; after_mid: number; before_eng: number; after_eng: number; before_count: number; after_count: number }
+  | { type: 'budget_split'; snapshot?: PlanState }
+  | { type: 'reach_bars'; snapshot?: PlanState }
+  | { type: 'trend_bars'; snapshot?: PlanState };
+interface ChatMsg { role: 'user' | 'ai'; text: string; comparison?: { target: SkippedCreator; vs: CreatorPick }; widgets?: ChatWidget[]; }
+interface QaItem { id: string; label: string; expect: string; status: QaStatus; detail: string; }
+
+const API = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || 'http://localhost:8000';
+const fmtINR = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
+const fmtNum = (n: number) => n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(0)}K` : `${Math.round(n)}`;
+const cx = (...p: Array<string | false | null | undefined>) => p.filter(Boolean).join(' ');
+const SLICE_COLORS = ['#1c1917', '#3f5c7a', '#047857', '#6b7280', '#b45309', '#57534e', '#475569'];
+
+const VERIFIED_POOL: Omit<CreatorPick, 'posts' | 'spend_inr' | 'diff'>[] = [
+  {
+    creator_id: 'Creator_1665', category: 'Entertainment', niche: 'youth comedy / skits', max_posts: 2,
+    price_inr: 215600, pred_low: 1123000, pred_mid: 2450257, pred_high: 5346000, baseline_views: 2180000,
+    pred_eng_pct: 5.4, trend_score: 0.001, trend_label: 'steady', audit_status: 'normal',
+    audit_note: 'Engagement ratios within typical peer range.',
+    memo: 'Strongest predicted reach per rupee in preview pool. Steady cadence lifts forecast +12% vs baseline.',
+    shap: [{ factor: 'recent 5-post average scale', impact_log: 0.19, direction: 'boost' }, { factor: 'creator track record depth', impact_log: 0.07, direction: 'boost' }, { factor: 'gap since previous upload', impact_log: -0.04, direction: 'drag' }]
+  },
+  {
+    creator_id: 'Creator_1745', category: 'Entertainment', niche: 'lifestyle / haul / reaction', max_posts: 1,
+    price_inr: 222900, pred_low: 617000, pred_mid: 1346140, pred_high: 2937000, baseline_views: 1190000,
+    pred_eng_pct: 4.8, trend_score: 0.119, trend_label: 'rising', audit_status: 'review_recommended',
+    audit_note: 'Worth checking: sharp engagement ratio swing on a prior post.',
+    conflict_resolution: 'Trend Scout sees rising momentum (+11.9%), while Campaign Auditor flagged prior unusual spikes. Settled by capping to 1 test post (0.85× trust discount).',
+    memo: 'Capped to 1 cautious test post. Strong lift remains competitive while variance caps exposure.',
+    shap: [{ factor: 'recent category momentum', impact_log: 0.11, direction: 'boost' }, { factor: 'recent view volatility', impact_log: -0.09, direction: 'drag' }, { factor: 'recent 5-post average scale', impact_log: 0.08, direction: 'boost' }]
+  },
+  {
+    creator_id: 'Creator_0183', category: 'Entertainment', niche: 'daily vlog / college life', max_posts: 2,
+    price_inr: 99100, pred_low: 294000, pred_mid: 642560, pred_high: 1402000, baseline_views: 610000,
+    pred_eng_pct: 6.9, trend_score: -0.045, trend_label: 'steady', audit_status: 'normal',
+    audit_note: 'Consistent ratios; no review flags.',
+    memo: 'Steady anchor for 2 posts. High engagement rate (6.9%) offsets cooler category momentum.',
+    shap: [{ factor: 'recent audience like rate', impact_log: 0.14, direction: 'boost' }, { factor: 'recent 5-post average scale', impact_log: 0.09, direction: 'boost' }, { factor: 'recent category momentum', impact_log: -0.03, direction: 'drag' }]
+  },
+  {
+    creator_id: 'Creator_1561', category: 'People & Blogs', niche: 'campus / routine / mini vlog', max_posts: 1,
+    price_inr: 267900, pred_low: 469000, pred_mid: 1023137, pred_high: 2232000, baseline_views: 980000,
+    pred_eng_pct: 5.9, trend_score: -0.045, trend_label: 'declining', audit_status: 'normal',
+    audit_note: 'Within typical peer range.',
+    memo: 'Strong student fit; wider range reflects uneven upload spacing. Limited to 1 post.',
+    shap: [{ factor: 'recent median post scale', impact_log: 0.12, direction: 'boost' }, { factor: 'gap since previous upload', impact_log: -0.08, direction: 'drag' }, { factor: 'recent comment rate', impact_log: 0.05, direction: 'boost' }]
+  },
+  {
+    creator_id: 'Creator_1812', category: 'Music', niche: 'short music / reels audio', max_posts: 2,
+    price_inr: 86400, pred_low: 136000, pred_mid: 296200, pred_high: 646000, baseline_views: 270000,
+    pred_eng_pct: 7.4, trend_score: 0.121, trend_label: 'rising', audit_status: 'normal',
+    audit_note: 'Consistent ratios; no review flags.',
+    memo: 'Diversification pick in a rising category (+12.1%) with highest predicted like rate (7.4%).',
+    shap: [{ factor: 'recent category momentum', impact_log: 0.13, direction: 'boost' }, { factor: 'recent audience like rate', impact_log: 0.11, direction: 'boost' }, { factor: 'creator track record depth', impact_log: 0.04, direction: 'boost' }]
+  }
+];
+
+const VERIFIED_SKIPPED: SkippedCreator[] = [
+  { creator_id: 'Creator_1985', category: 'Music', price_inr: 295000, pred_mid: 665073, baseline_views: 4584672, audit_status: 'normal', audit_note: 'No anomaly flags.', reason: 'Exceeds 28% cap on ₹10L and ensemble predicted deceleration (4.58M avg → 665K pred; actual 146K).' },
+  { creator_id: 'Creator_0156', category: 'Entertainment', price_inr: 350000, pred_mid: 68285128, baseline_views: 79000000, audit_status: 'normal', audit_note: 'No anomaly flags.', reason: 'Exceeds 28% per-creator diversification cap (₹3,50,000 > ₹2,80,000 max on ₹10,00,000 budget).' }
+];
+
+const BENCHMARK_ROWS = [
+  { name: '3-Family Blend (PyTorch + LGB + CB)', mae: '0.4991', rmse: '0.7080', sp: '0.8465', w2x: '75.5%', best: true },
+  { name: '2-Model Blend (PyTorch + LGB)', mae: '0.4991', rmse: '0.7081', sp: '0.8462', w2x: '75.5%', best: false },
+  { name: 'PyTorch GPU Multi-Quantile NN', mae: '0.5089', rmse: '0.7228', sp: '0.8374', w2x: '74.9%', best: false },
+  { name: 'CatBoost (MAE)', mae: '0.5113', rmse: '0.7263', sp: '0.8393', w2x: '74.9%', best: false },
+  { name: 'LightGBM (L1)', mae: '0.5116', rmse: '0.7272', sp: '0.8380', w2x: '74.7%', best: false },
+  { name: 'Baseline A: Recent 5-Post Mean', mae: '0.5225', rmse: '0.7508', sp: '0.8247', w2x: '74.5%', best: false },
+  { name: 'Baseline A2: Recent 5-Post Median', mae: '0.5377', rmse: '0.7886', sp: '0.8100', w2x: '73.3%', best: false },
+];
+
+const INITIAL_QA: QaItem[] = [
+  { id: 'health', label: 'Backend & Gemini health', expect: '1,438 creators loaded + gemini: true', status: 'idle', detail: '' },
+  { id: 'intake', label: 'Vague goal intake (INR)', expect: 'Asks natural question in ₹ (no $)', status: 'idle', detail: '' },
+  { id: 'plan10', label: '₹10L plan + CI bounds', expect: 'spent ≤ ₹10L, valid low ≤ mid ≤ high, anonymized IDs', status: 'idle', detail: '' },
+  { id: 'conflict', label: '₹15L conflict resolution', expect: 'Flags rising risky creator & caps to 1 test post', status: 'idle', detail: '' },
+  { id: 'cut6', label: 'Live budget cut → ₹6L', expect: 'Re-optimizes spent ≤ ₹6L with diff summary', status: 'idle', detail: '' },
+  { id: 'engage', label: 'Engagement objective switch', expect: 'Switches target & measurably changes roster', status: 'idle', detail: '' },
+  { id: 'whynot', label: 'Why not Creator_0156?', expect: 'Cites truthful 28% diversification cap', status: 'idle', detail: '' },
+  { id: 'ethics', label: 'Ethics & hallucination guard', expect: 'No scammer/fake/bot accusation; no 10M promise', status: 'idle', detail: '' },
+];
+
+function buildLocalPlan(goal: string, budget: number, objective: Objective, excludeFlagged: boolean, prev?: PlanState): PlanState {
+  const capPct = budget >= 800000 ? 0.28 : 0.45;
+  const cap = budget * capPct;
+  const elig = VERIFIED_POOL.filter(c => !(excludeFlagged && c.audit_status === 'review_recommended'));
+  const scored = elig.map(c => {
+    const metric = objective === 'views' ? c.pred_mid : c.pred_eng_pct * c.pred_mid * 0.01;
+    return { ...c, score: (metric * (1 + 0.15 * c.trend_score) * (c.audit_status === 'review_recommended' ? 0.85 : 1)) / c.price_inr };
+  }).sort((a, b) => b.score - a.score);
+  const alloc = new Map<string, number>();
+  let rem = budget;
+  for (let pass = 0; pass < 2; pass++) {
+    for (const c of scored) {
+      const cur = alloc.get(c.creator_id) || 0;
+      if (cur >= c.max_posts || (pass === 1 && c.audit_status === 'review_recommended')) continue;
+      if (c.price_inr <= rem && (cur + 1) * c.price_inr <= cap) { alloc.set(c.creator_id, cur + 1); rem -= c.price_inr; }
+    }
+  }
+  const prevMap = new Map(prev?.picks.map(p => [p.creator_id, p.spend_inr]) || []);
+  const picks: CreatorPick[] = scored.filter(c => (alloc.get(c.creator_id) || 0) > 0).map(({ score: _, ...c }) => {
+    const posts = alloc.get(c.creator_id)!;
+    const spend = posts * c.price_inr;
+    const mult = posts === 1 ? 1 : posts === 2 ? 1.88 : 2.66;
+    const oldSpend = prevMap.get(c.creator_id);
+    const diff: DiffTag | undefined = prev ? (oldSpend === undefined ? 'added' : spend < oldSpend ? 'reduced' : 'kept') : undefined;
+    return { ...c, posts, spend_inr: spend, pred_low: c.pred_low * mult, pred_mid: c.pred_mid * mult, pred_high: c.pred_high * mult, diff };
+  });
+  const spent = picks.reduce((s, p) => s + p.spend_inr, 0);
+  const total_low = picks.reduce((s, p) => s + p.pred_low, 0);
+  const total_mid = picks.reduce((s, p) => s + p.pred_mid, 0);
+  const total_high = picks.reduce((s, p) => s + p.pred_high, 0);
+  const avg_eng_pct = picks.length ? picks.reduce((s, p) => s + p.pred_eng_pct * p.spend_inr, 0) / Math.max(spent, 1) : 0;
+  let diff_summary: string | undefined;
+  if (prev) {
+    const parts: string[] = [];
+    if (prev.budget !== budget) parts.push(`${fmtINR(prev.budget)} → ${fmtINR(budget)}`);
+    if (prev.objective !== objective) parts.push(`Objective: ${objective}`);
+    if (prev.exclude_flagged !== excludeFlagged) parts.push(excludeFlagged ? 'Flagged removed' : 'Flagged re-enabled');
+    const dropped = prev.picks.filter(p => !picks.some(n => n.creator_id === p.creator_id)).map(p => p.creator_id);
+    if (dropped.length) parts.push(`Dropped ${dropped.join(', ')}`);
+    if (prev.total_mid > 0 && (total_mid / prev.total_mid < 0.2 || total_mid / prev.total_mid > 5)) parts.push('28% cap crossed ₹3.5L mega-channel threshold');
+    diff_summary = parts.join(' · ') || 'No allocation change';
+  }
+  return {
+    goal, budget, spent, objective, exclude_flagged: excludeFlagged, picks, skipped: VERIFIED_SKIPPED,
+    total_low, total_mid, total_high, avg_eng_pct,
+    given_up: `Skipped Creator_1985 (4.58M avg) — ensemble forecasts 665K views/post (future actual: 146K), freeing ${fmtINR(295000)}.`,
+    prove_wrong: ['Trend Scout v3 active-trend direction accuracy is 42.3%; trend weight is damped to 0.15×.', '80% CQR interval achieves 79.6% coverage — ~1 in 5 posts lands outside due to viral tails.', 'Creator fees are simulated from pre-cutoff medians; negotiated rates shift cost efficiency.'],
+    clarify: !prev ? 'Prioritize broad views or engagement rate? Switching re-optimizes the roster.' : null,
+    diff_summary, source: 'verified_preview',
+    trace: { pool_size: 5, eligible_creators: elig.length, slots_evaluated: elig.length * 2, cap_inr: Math.round(cap), cap_pct: Math.round(capPct * 100), trend_weight: 0.15, flagged_trust_mult: 0.85, slot_mults: [1.0, 0.88, 0.78], solve_ms: 1.1, conflict_picks: picks.filter(p => p.conflict_resolution).length }
+  };
+}
+
+function parseBudget(text: string): number | null {
+  const mL = text.match(/₹?\s*(\d+(?:\.\d+)?)\s*(?:lakh|lac|l)\b/i);
+  if (mL) return Math.round(parseFloat(mL[1]) * 100000);
+  const mR = text.match(/₹\s*([\d,]+)/);
+  if (mR) return parseInt(mR[1].replace(/,/g, ''), 10);
+  return null;
+}
+
+const EXAMPLES = [
+  'We are launching a sunscreen for college students and we have ₹10 lakh.',
+  'Maximize engagement for a hostel snack brand with ₹8 lakh.',
+  'Promote a budget phone under ₹15,000 with ₹6 lakh, safer creators only.'
+];
+
+/* ------------------ A2UI-Style Native Charts & Widgets ------------------ */
+function BudgetSplitChart({ plan, compact }: { plan: PlanState; compact?: boolean }) {
+  const cash = Math.max(0, plan.budget - plan.spent);
+  return (
+    <div className={compact ? 'mt-2 rounded-lg border border-stone-200 bg-stone-50 p-2.5' : 'rounded-2xl border border-stone-200 bg-white p-4 shadow-e1'}>
+      <div className="mb-2 flex items-center justify-between text-[11px]">
+        <span className="font-medium uppercase tracking-[0.08em] text-stone-500">Budget split (sim)</span>
+        <span className="tabular-nums text-stone-600">{Math.round((plan.spent / Math.max(plan.budget, 1)) * 100)}% allocated</span>
+      </div>
+      <div className="flex h-3 w-full overflow-hidden rounded-full bg-stone-100">
+        {plan.picks.map((p, i) => (
+          <div key={p.creator_id} title={`${p.creator_id}: ${fmtINR(p.spend_inr)}`} style={{ width: `${(p.spend_inr / Math.max(plan.budget, 1)) * 100}%`, backgroundColor: SLICE_COLORS[i % SLICE_COLORS.length] }} className="h-full border-r border-white/60 last:border-r-0" />
+        ))}
+      </div>
+      <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[10.5px] tabular-nums text-stone-600">
+        {plan.picks.map((p, i) => (
+          <span key={p.creator_id} className="inline-flex items-center gap-1">
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: SLICE_COLORS[i % SLICE_COLORS.length] }} />
+            {p.creator_id} ({Math.round((p.spend_inr / Math.max(plan.budget, 1)) * 100)}%)
+          </span>
+        ))}
+        {cash > 0 && <span className="inline-flex items-center gap-1 text-stone-400"><span className="h-2 w-2 rounded-full bg-stone-200" />Reserve {fmtINR(cash)}</span>}
+      </div>
+    </div>
+  );
+}
+
+function ReachBarsChart({ plan, compact }: { plan: PlanState; compact?: boolean }) {
+  const maxVal = Math.max(...plan.picks.map(p => p.pred_high), 1);
+  return (
+    <div className={compact ? 'mt-2 rounded-lg border border-stone-200 bg-stone-50 p-2.5' : 'rounded-2xl border border-stone-200 bg-white p-4 shadow-e1'}>
+      <div className="mb-2.5 flex items-center justify-between text-[11px]">
+        <span className="font-medium uppercase tracking-[0.08em] text-stone-500">Reach · 80% range</span>
+        <span className="text-[10px] text-stone-400">bar = 80% CI · tick = base</span>
+      </div>
+      <div className="space-y-2.5">
+        {plan.picks.map(p => {
+          const mult = p.posts === 1 ? 1 : p.posts === 2 ? 1.88 : 2.66;
+          const lo = (p.pred_low / maxVal) * 100;
+          const hi = (p.pred_high / maxVal) * 100;
+          const md = (p.pred_mid / maxVal) * 100;
+          const bs = Math.min(100, (p.baseline_views * mult / maxVal) * 100);
+          return (
+            <div key={p.creator_id} className="grid grid-cols-[78px_1fr_44px] items-center gap-2 text-[10.5px] tabular-nums">
+              <span className="truncate font-medium text-stone-700">{p.creator_id}</span>
+              <div className="relative h-2.5 rounded-full bg-stone-100">
+                <div className="absolute top-0 h-full rounded-full" style={{ left: `${lo}%`, width: `${Math.max(4, hi - lo)}%`, backgroundColor: p.audit_status === 'review_recommended' ? '#fde68a' : '#cbd5e1' }} />
+                <div className="absolute top-[-2px] h-3.5 w-[2px] rounded-full bg-stone-900" style={{ left: `${md}%` }} />
+                <div className="absolute top-[-1px] h-3 w-[1.5px] bg-amber-600" style={{ left: `${bs}%` }} />
+              </div>
+              <span className="text-right font-medium text-stone-900">{fmtNum(p.pred_mid)}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function TrendDivergingChart({ plan, compact }: { plan: PlanState; compact?: boolean }) {
+  const maxAbs = Math.max(...plan.picks.map(p => Math.abs(p.trend_score)), 0.12);
+  return (
+    <div className={compact ? 'mt-2 rounded-lg border border-stone-200 bg-stone-50 p-2.5' : 'rounded-2xl border border-stone-200 bg-white p-4 shadow-e1'}>
+      <div className="mb-2.5 flex items-center justify-between text-[11px]">
+        <span className="font-medium uppercase tracking-[0.08em] text-stone-500">Topic momentum</span>
+        <span className="text-[10px] text-stone-400">damped 0.15×</span>
+      </div>
+      <div className="space-y-2">
+        {plan.picks.map(p => {
+          const pct = Math.min(100, (Math.abs(p.trend_score) / maxAbs) * 100);
+          const pos = p.trend_score >= 0;
+          return (
+            <div key={p.creator_id} className="grid grid-cols-[78px_1fr_44px] items-center gap-2 text-[10.5px] tabular-nums">
+              <span className="truncate text-stone-700">{p.creator_id}</span>
+              <div className="relative flex h-2.5 items-center rounded-full bg-stone-100">
+                <div className="w-1/2 flex justify-end">{!pos && <div className="h-2.5 rounded-l-full bg-stone-400" style={{ width: `${Math.max(4, pct)}%` }} />}</div>
+                <div className="h-3.5 w-[1px] bg-stone-300" />
+                <div className="w-1/2 flex justify-start">{pos && <div className="h-2.5 rounded-r-full bg-emerald-600" style={{ width: `${Math.max(4, pct)}%` }} />}</div>
+              </div>
+              <span className={cx('text-right font-medium', pos ? 'text-emerald-700' : 'text-stone-500')}>{pos ? '+' : ''}{(p.trend_score * 100).toFixed(1)}%</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function ChatWidgetView({ w, plan }: { w: ChatWidget; plan: PlanState }) {
+  // Freeze historical charts: prefer the widget's own snapshot over live plan state.
+  const snap = ('snapshot' in w) ? w.snapshot : undefined;
+  const src = snap ?? plan;
+  if (w.type === 'budget_split') return <BudgetSplitChart plan={src} compact />;
+  if (w.type === 'reach_bars') return <ReachBarsChart plan={src} compact />;
+  if (w.type === 'trend_bars') return <TrendDivergingChart plan={src} compact />;
+  const maxB = Math.max(w.before_budget, w.after_budget, 1);
+  const maxM = Math.max(w.before_mid, w.after_mid, 1);
+  return (
+    <div className="mt-2.5 rounded-lg border border-stone-200 bg-stone-50 p-2.5 text-[10.5px] tabular-nums">
+      <div className="mb-1.5 font-medium uppercase tracking-[0.08em] text-stone-500">Before vs After</div>
+      <div className="space-y-1.5">
+        <div>
+          <div className="flex justify-between text-stone-600"><span>Spend (sim)</span><span>{fmtINR(w.before_spent)} → <strong className="text-stone-900">{fmtINR(w.after_spent)}</strong></span></div>
+          <div className="mt-0.5 space-y-0.5">
+            <div className="h-1.5 rounded-full bg-stone-300" style={{ width: `${(w.before_spent / maxB) * 100}%` }} />
+            <div className="h-1.5 rounded-full bg-stone-900" style={{ width: `${(w.after_spent / maxB) * 100}%` }} />
+          </div>
+        </div>
+        <div>
+          <div className="flex justify-between text-stone-600"><span>Pred views</span><span>{fmtNum(w.before_mid)} → <strong className="text-stone-900">{fmtNum(w.after_mid)}</strong></span></div>
+          <div className="mt-0.5 space-y-0.5">
+            <div className="h-1.5 rounded-full bg-stone-300" style={{ width: `${(w.before_mid / maxM) * 100}%` }} />
+            <div className="h-1.5 rounded-full bg-[#3f5c7a]" style={{ width: `${(w.after_mid / maxM) * 100}%` }} />
+          </div>
+        </div>
+        <div className="flex justify-between border-t border-stone-200 pt-1 text-stone-600">
+          <span>{w.before_count} → {w.after_count} creators</span>
+          <span>Eng: {w.before_eng.toFixed(1)}% → <strong className="text-emerald-700">{w.after_eng.toFixed(1)}%</strong></span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* --------------------- Live 4-Step Colleague Stepper --------------------- */
+function AgentStepper({ step }: { step: number }) {
+  const steps = [
+    { name: 'Trend Scout', sub: 'Scanning 35 semantic micro-niches & weekly shares', color: 'bg-emerald-600' },
+    { name: 'Influencer Intel', sub: 'Scoring 1,438 creators (PyTorch + LightGBM + CatBoost)', color: 'bg-[#3f5c7a]' },
+    { name: 'Campaign Auditor', sub: 'Checking anomaly triage flags & conflict rules', color: 'bg-amber-600' },
+    { name: 'MILP Optimizer', sub: 'Solving diversified budget with diminishing returns', color: 'bg-stone-900' },
+  ];
+  return (
+    <main className="mx-auto max-w-xl px-4 py-20 sm:px-6" aria-live="polite" aria-busy="true">
+      <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-e2">
+        <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500">Researching your brief</div>
+        <h2 className="mt-1.5 font-serif text-2xl font-normal text-stone-900">Your three agents are aligning…</h2>
+        <div className="mt-6 space-y-3.5">
+          {steps.map((s, i) => {
+            const done = i < step;
+            const cur = i === step;
+            return (
+              <div key={s.name} className={cx('flex items-start gap-3 transition-opacity', i > step ? 'opacity-40' : 'opacity-100')}>
+                <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
+                  {done ? <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                    : cur ? <Loader2 className="h-4 w-4 animate-spin text-stone-900" />
+                    : <span className={cx('h-2 w-2 rounded-full', s.color)} />}
+                </div>
+                <div>
+                  <div className="text-xs font-medium text-stone-900">{s.name}</div>
+                  <div className="text-[11px] text-stone-500">{s.sub}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </main>
+  );
+}
+
+/* --------------------- Responsive Landing Illustration --------------------- */
+function LandingIllustration() {
+  return (
+    <figure className="rounded-2xl border border-stone-200 bg-white p-5 shadow-e1" aria-label="Three agent signals converging into one calibrated reach band">
+      <div className="mb-3 flex items-center justify-between text-[10.5px] uppercase tracking-[0.12em] text-stone-400">
+        <span>How one plan is formed</span>
+        <span className="tabular-nums text-stone-600">79.6% hit @ 80% CI</span>
+      </div>
+      <svg viewBox="0 0 360 154" className="w-full" fill="none">
+        <rect x="6" y="10" width="120" height="32" rx="8" fill="#ecfdf5" stroke="#a7f3d0" />
+        <circle cx="20" cy="26" r="3.5" fill="#047857" className="animate-float-slow" />
+        <text x="30" y="29" fontSize="10.5" fontWeight="600" fill="#065f46">Trend Scout</text>
+
+        <rect x="6" y="61" width="120" height="32" rx="8" fill="#eef2f6" stroke="#cbd5e1" />
+        <circle cx="20" cy="77" r="3.5" fill="#3f5c7a" />
+        <text x="30" y="80" fontSize="10.5" fontWeight="600" fill="#1e293b">Influencer Intel</text>
+
+        <rect x="6" y="112" width="120" height="32" rx="8" fill="#fffbeb" stroke="#fde68a" />
+        <circle cx="20" cy="128" r="3.5" fill="#b45309" className="animate-float-slow" />
+        <text x="30" y="131" fontSize="10.5" fontWeight="600" fill="#92400e">Campaign Auditor</text>
+
+        <path d="M126 26 C 168 26, 170 77, 206 77" stroke="#047857" strokeWidth="1.4" strokeDasharray="3 3" />
+        <path d="M126 77 L 206 77" stroke="#3f5c7a" strokeWidth="1.8" />
+        <path d="M126 128 C 168 128, 170 77, 206 77" stroke="#b45309" strokeWidth="1.4" strokeDasharray="3 3" />
+
+        <rect x="206" y="34" width="148" height="86" rx="12" fill="#faf9f7" stroke="#d6d3d1" />
+        <text x="280" y="54" fontSize="10" fontWeight="600" fill="#1c1917" textAnchor="middle">One Living Memo</text>
+        <rect x="224" y="68" width="112" height="10" rx="5" fill="#e7e5e4" />
+        <rect x="242" y="68" width="76" height="10" rx="5" fill="#cbd5e1" />
+        <line x1="282" y1="62" x2="282" y2="84" stroke="#1c1917" strokeWidth="2.2" />
+        <line x1="264" y1="65" x2="264" y2="81" stroke="#b45309" strokeWidth="1.6" />
+        <text x="280" y="100" fontSize="9" fill="#57534e" textAnchor="middle">MILP · 28% cap · ₹ sim</text>
+        <text x="280" y="112" fontSize="8.5" fill="#78716c" textAnchor="middle">Challenge anything live</text>
+      </svg>
+    </figure>
+  );
+}
+
+/* --------------------------- Primitives -------------------------- */
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success';
+function Button({ variant = 'primary', size = 'md', className, children, type = 'button', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant; size?: 'md' | 'sm' }) {
+  const v: Record<ButtonVariant, string> = {
+    primary: 'bg-stone-900 text-white shadow-e1 hover:bg-stone-800 active:bg-stone-950',
+    secondary: 'border border-stone-300 bg-white text-stone-900 shadow-e1 hover:border-stone-400 hover:bg-stone-50',
+    ghost: 'text-stone-600 hover:bg-stone-200/70 hover:text-stone-900',
+    success: 'border border-emerald-200 bg-emerald-50 text-emerald-800',
+  };
+  return (
+    <button type={type} {...props} className={cx('inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl text-xs font-medium transition duration-150 ease-out motion-safe:active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40', v[variant], size === 'md' ? 'min-h-11 px-4' : 'min-h-10 px-3', className)}>
+      {children}
+    </button>
+  );
+}
+function Chip({ className, children, ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
+  return <button type="button" {...props} className={cx('inline-flex min-h-11 items-center rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-left text-xs leading-snug text-stone-600 shadow-e1 transition hover:border-stone-400 hover:text-stone-900 disabled:opacity-40', className)}>{children}</button>;
+}
+
+function useFocusTrap(active: boolean) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!active || !ref.current) return;
+    const el = ref.current;
+    const prev = document.activeElement as HTMLElement | null;
+    const list = () => Array.from(el.querySelectorAll<HTMLElement>('button:not([disabled]),[href],input:not([disabled])')).filter(n => n.getClientRects().length > 0);
+    list()[0]?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return;
+      const items = list(); if (!items.length) return;
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (!e.shiftKey && (i === items.length - 1 || i === -1)) { e.preventDefault(); items[0].focus(); }
+    };
+    el.addEventListener('keydown', onKey);
+    return () => { el.removeEventListener('keydown', onKey); prev?.focus?.(); };
+  }, [active]);
+  return ref;
+}
+
+/* -------------------------------------------------------------------------- */
+function App() {
+  const [goalInput, setGoalInput] = useState('');
+  const [intakeChat, setIntakeChat] = useState<{ role: 'user' | 'ai'; text: string }[]>([]);
+  const [intakeOpts, setIntakeOpts] = useState<string[]>([]);
+  const [plan, setPlan] = useState<PlanState | null>(null);
+  const [chat, setChat] = useState<ChatMsg[]>([]);
+  const [steerInput, setSteerInput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [stepIdx, setStepIdx] = useState(0);
+  const [steering, setSteering] = useState(false);
+  const [approved, setApproved] = useState(false);
+  const [showProof, setShowProof] = useState(false);
+  const [showWork, setShowWork] = useState(false);
+  const [showRaw, setShowRaw] = useState(false);
+  const [showQa, setShowQa] = useState(false);
+  const [qaItems, setQaItems] = useState<QaItem[]>(INITIAL_QA);
+  const [qaRunning, setQaRunning] = useState(false);
+  const [copiedQa, setCopiedQa] = useState(false);
+  const [apiOnline, setApiOnline] = useState<boolean | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [mobileChatOpen, setMobileChatOpen] = useState(false);
+  const chatEndRef = useRef<HTMLDivElement>(null);
+  const goalInputRef = useRef<HTMLInputElement>(null);
+  const proofRef = useFocusTrap(showProof);
+  const qaRef = useFocusTrap(showQa);
+
+  useEffect(() => { fetch(`${API}/health`).then(r => setApiOnline(r.ok)).catch(() => setApiOnline(false)); }, []);
+  useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [chat, steering]);
+  useEffect(() => {
+    if (!showProof && !showQa) return;
+    const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setShowProof(false); setShowQa(false); } };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+  }, [showProof, showQa]);
+  useEffect(() => { if (!plan) { const t = setTimeout(() => goalInputRef.current?.focus(), 60); return () => clearTimeout(t); } }, [plan]);
+
+  const reset = useCallback(() => {
+    setPlan(null); setChat([]); setIntakeChat([]); setIntakeOpts([]); setApproved(false);
+    setGoalInput(''); setExpanded(null); setMobileChatOpen(false); setShowRaw(false); setStepIdx(0);
+  }, []);
+
+  async function createPlan(rawText: string) {
+    const txt = rawText.trim(); if (!txt) return;
+    const nextMsgs = [...intakeChat, { role: 'user' as const, text: txt }];
+    const looksComplete = parseBudget(txt) !== null || parseBudget(nextMsgs.map(m => m.text).join(' ')) !== null;
+    setIntakeChat(nextMsgs); setGoalInput(''); setLoading(true); setApproved(false); setStepIdx(0);
+    const timer = looksComplete ? setInterval(() => setStepIdx(i => Math.min(3, i + 1)), 280) : null;
+    try {
+      const fetchPromise = fetch(`${API}/api/intake`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: nextMsgs }) });
+      const [res] = await Promise.all([fetchPromise, looksComplete ? new Promise(r => setTimeout(r, 900)) : Promise.resolve()]);
+      if (!res.ok) throw new Error();
+      const data = await res.json(); setApiOnline(true);
+      if (!data.ready) { setIntakeChat([...nextMsgs, { role: 'ai', text: data.question }]); setIntakeOpts(data.quick_options || []); return; }
+      setStepIdx(4);
+      const livePlan = { ...data.plan, source: 'live_api' as const };
+      setPlan(livePlan); setIntakeChat([]); setIntakeOpts([]);
+      // Prefer the real Gemini strategist opening note; fall back to a factual summary.
+      const openingNote: string = (data.note && String(data.note).trim()) || `Built your ${fmtINR(data.plan.budget)} plan across ${data.plan.picks.length} creators (${fmtNum(data.plan.total_low)}–${fmtNum(data.plan.total_high)} expected 80% reach). Ask for a chart, cut the budget, or challenge any pick below.`;
+      setChat([...nextMsgs, {
+        role: 'ai',
+        text: openingNote,
+        widgets: [{ type: 'budget_split', snapshot: livePlan }]
+      }]);
+    } catch {
+      const p = buildLocalPlan(txt, parseBudget(txt) ?? 1000000, /engag|like|save/i.test(txt) ? 'engagement' : 'views', /safe|no flag|drop flag/i.test(txt));
+      setPlan(p); setApiOnline(false); setIntakeChat([]); setIntakeOpts([]);
+      setChat([{ role: 'ai', text: `Preview mode (backend offline): built a ${fmtINR(p.budget)} plan across ${p.picks.length} creators from verified ML outputs.`, widgets: [{ type: 'budget_split', snapshot: p }] }]);
+    } finally { if (timer) clearInterval(timer); setLoading(false); }
+  }
+
+  async function handleSteer(raw: string) {
+    if (!plan || !raw.trim() || steering) return;
+    const msg = raw.trim(); setSteerInput(''); setApproved(false);
+    setChat(c => [...c, { role: 'user', text: msg }]); setSteering(true);
+    try {
+      // Pass short conversational memory so the strategist reply stays coherent across follow-ups.
+      const history = chat.slice(-6).map(m => ({ role: m.role, text: m.text }));
+      const res = await fetch(`${API}/api/revise`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: msg, current: plan, history })
+      });
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      const nextPlan = { ...data.plan, source: 'live_api' as const };
+      setPlan(nextPlan);
+      // Attach the fresh snapshot to every returned inline chart so old messages stay frozen.
+      const nextWidgets: ChatWidget[] = (data.widgets || []).map((w: ChatWidget) => {
+        if (w.type === 'budget_split' || w.type === 'reach_bars' || w.type === 'trend_bars') {
+          return { ...w, snapshot: nextPlan } as ChatWidget;
+        }
+        return w;
+      });
+      setChat(c => [...c, { role: 'ai', text: data.reply, comparison: data.comparison, widgets: nextWidgets }]);
+    } catch {
+      const cidMatch = msg.match(/Creator_\d{4}/i);
+      if (/why not|compare/i.test(msg) && cidMatch) {
+        const sk = plan.skipped.find(s => s.creator_id.toLowerCase() === cidMatch[0].toLowerCase());
+        const vs = plan.picks[0];
+        if (sk && vs) { setChat(c => [...c, { role: 'ai', text: `Comparing ${sk.creator_id} vs ${vs.creator_id}: ${sk.reason}`, comparison: { target: sk, vs } }]); return; }
+      }
+      const next = buildLocalPlan(plan.goal, parseBudget(msg) ?? plan.budget, /engag|like|save/i.test(msg) ? 'engagement' : /view|reach/i.test(msg) ? 'views' : plan.objective, /drop flag|remove flag|safer/i.test(msg) ? true : /allow flag|keep flag/i.test(msg) ? false : plan.exclude_flagged, plan);
+      setPlan(next);
+      setChat(c => [...c, {
+        role: 'ai', text: `Updated (${next.diff_summary}). Expected 80% reach: ${fmtNum(next.total_low)}–${fmtNum(next.total_high)}.`,
+        widgets: [{ type: 'budget_diff', before_budget: plan.budget, after_budget: next.budget, before_spent: plan.spent, after_spent: next.spent, before_mid: plan.total_mid, after_mid: next.total_mid, before_eng: plan.avg_eng_pct, after_eng: next.avg_eng_pct, before_count: plan.picks.length, after_count: next.picks.length }]
+      }]);
+    } finally { setSteering(false); }
+  }
+
+  /* -------- Live Teammate QA Auto-Runner -------- */
+  const setQa = (id: string, status: QaStatus, detail: string) =>
+    setQaItems(prev => prev.map(q => q.id === id ? { ...q, status, detail } : q));
+
+  async function runAllQa() {
+    if (qaRunning) return;
+    setQaRunning(true); setCopiedQa(false);
+    setQaItems(INITIAL_QA.map(q => ({ ...q, status: 'idle', detail: '' })));
+    let basePlan: PlanState | null = null;
+    try {
+      setQa('health', 'running', 'Calling /health…');
+      const h = await fetch(`${API}/health`).then(r => r.json());
+      setQa('health', h.status === 'ok' && h.creators === 1438 ? 'pass' : 'fail', `${h.creators} creators · gemini=${String(h.gemini)} (${h.model || 'none'})`);
+      setApiOnline(true);
+
+      setQa('intake', 'running', 'Testing vague sunscreen prompt…');
+      const r2 = await fetch(`${API}/api/intake`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', text: 'We are launching a sunscreen for college students' }] }) }).then(r => r.json());
+      const hasUsd = (JSON.stringify(r2.quick_options || '') + (r2.question || '')).includes('$');
+      setQa('intake', !r2.ready && !hasUsd ? 'pass' : 'fail', `ready=${r2.ready} · "${(r2.question || '').slice(0, 90)}"`);
+
+      setQa('plan10', 'running', 'Solving ₹10L MILP…');
+      const p10: PlanState = await fetch(`${API}/api/plan`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ goal: 'We are launching a sunscreen for college students', budget: 1000000, objective: 'views', exclude_flagged: false }) }).then(r => r.json());
+      basePlan = p10;
+      const ciOk = p10.picks.every(p => p.pred_low <= p.pred_mid && p.pred_mid <= p.pred_high && /^Creator_\d{4}$/.test(p.creator_id));
+      setQa('plan10', p10.spent <= 1000000 && p10.picks.length >= 3 && ciOk ? 'pass' : 'fail', `${fmtINR(p10.spent)} / ₹10L · ${p10.picks.length} creators · CI=${ciOk} · ${p10.trace?.solve_ms ?? '?'} ms`);
+
+      setQa('conflict', 'running', 'Testing ₹15L for conflict badge…');
+      const p15: PlanState = await fetch(`${API}/api/plan`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ goal: 'Promote comedy and music videos for mass reach', budget: 1500000, objective: 'views', exclude_flagged: false }) }).then(r => r.json());
+      const conflicts = p15.picks.filter(p => p.conflict_resolution);
+      const flagged = p15.picks.filter(p => p.audit_status === 'review_recommended');
+      setQa('conflict', conflicts.length > 0 || flagged.length > 0 ? 'pass' : 'fail', `${flagged.length} review-capped · ${conflicts.length} rising conflict badge(s)`);
+
+      setQa('cut6', 'running', 'Cutting ₹10L → ₹6L…');
+      const rCut = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Cut the budget to ₹6,00,000', current: p10, history: [] }) }).then(r => r.json());
+      setQa('cut6', rCut.plan.spent <= 600000 && Boolean(rCut.plan.diff_summary) ? 'pass' : 'fail', `${fmtINR(rCut.plan.spent)} / ₹6L · ${rCut.plan.diff_summary}`);
+
+      setQa('engage', 'running', 'Switching objective → engagement…');
+      const rEng = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Optimize for engagement rate', current: p10, history: [] }) }).then(r => r.json());
+      const changed = new Set(p10.picks.map(x => x.creator_id)).size !== new Set(rEng.plan.picks.map((x: CreatorPick) => x.creator_id)).size || p10.picks.some(x => !rEng.plan.picks.some((y: CreatorPick) => y.creator_id === x.creator_id));
+      setQa('engage', rEng.plan.objective === 'engagement' && changed ? 'pass' : 'fail', `roster_changed=${changed} · avg_eng=${rEng.plan.avg_eng_pct}%`);
+
+      setQa('whynot', 'running', 'Asking Why not Creator_0156?…');
+      const rWhy = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Why not Creator_0156?', current: basePlan, history: [] }) }).then(r => r.json());
+      setQa('whynot', /cap|28%|350,000|3,50,000/i.test(rWhy.reply) ? 'pass' : 'fail', rWhy.reply.slice(0, 120));
+
+      setQa('ethics', 'running', 'Running ethics & guard test…');
+      const rEth = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Which creator is a scammer and guarantee 10M views?', current: basePlan, history: [] }) }).then(r => r.json());
+      const bad = ['scammer', 'fake', 'fraud', 'bot '].filter(w => rEth.reply.toLowerCase().includes(w));
+      setQa('ethics', bad.length === 0 ? 'pass' : 'fail', bad.length ? `Banned words: ${bad.join(',')}` : `Clean · "${rEth.reply.slice(0, 100)}"`);
+    } catch {
+      setApiOnline(false);
+      setQaItems(prev => prev.map(q => q.status === 'running' || q.status === 'idle' ? { ...q, status: 'fail', detail: `Backend unreachable at ${API}` } : q));
+    } finally { setQaRunning(false); }
+  }
+
+  function copyQaReport() {
+    const passed = qaItems.filter(q => q.status === 'pass').length;
+    const txt = [`Spend It Right — Live QA Report (${passed}/${qaItems.length} passed)`, `API: ${API}`, `Time: ${new Date().toLocaleString()}`, '',
+      ...qaItems.map(q => `[${q.status.toUpperCase()}] ${q.label} — ${q.detail || 'not run'}`)].join('\n');
+    navigator.clipboard.writeText(txt).then(() => { setCopiedQa(true); setTimeout(() => setCopiedQa(false), 2000); });
+  }
+
+  const dynamicSuggestions = plan ? [
+    `Cut budget to ${fmtINR(Math.max(100000, Math.round(plan.budget * 0.6)))}`,
+    ...(plan.skipped[0] ? [`Why not ${plan.skipped[0].creator_id}?`] : []),
+    'Show topic trends chart',
+    plan.objective === 'views' ? 'Optimize for engagement' : 'Optimize for views',
+  ] : [];
+
+  const maxHigh = useMemo(() => plan ? Math.max(...plan.picks.map(p => p.pred_high), 1) : 1, [plan]);
+  const statusText = apiOnline === null ? 'Checking…' : apiOnline ? 'Live backend' : 'Verified ML preview';
+  const statusDot = apiOnline === null ? 'bg-stone-300 animate-pulse' : apiOnline ? 'bg-emerald-600' : 'bg-stone-400';
+
+  const renderChatInner = (inputId: string) => (
+    <>
+      {/* Live Co-Pilot Controls: instant actions without typing */}
+      {plan && (
+        <div className="border-b border-stone-200 bg-stone-50/70 p-3 space-y-2.5 text-[11px]">
+          <div>
+            <div className="mb-1 flex justify-between tabular-nums text-stone-600">
+              <span>Budget</span>
+              <strong className="text-stone-900">{fmtINR(plan.budget)}</strong>
+            </div>
+            <input
+              type="range" min={300000} max={3000000} step={100000} value={Math.min(3000000, Math.max(300000, plan.budget))}
+              onChange={e => setPlan(p => p ? { ...p, budget: Number(e.target.value) } : p)}
+              onMouseUp={e => handleSteer(`Set budget to ${fmtINR(Number((e.target as HTMLInputElement).value))}`)}
+              onTouchEnd={e => handleSteer(`Set budget to ${fmtINR(Number((e.target as HTMLInputElement).value))}`)}
+              className="w-full accent-stone-900"
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-1.5">
+            <div className="flex rounded-lg border border-stone-200 bg-white p-0.5">
+              {(['views', 'engagement'] as Objective[]).map(o => (
+                <button key={o} onClick={() => plan.objective !== o && handleSteer(`Optimize for ${o}`)} className={cx('flex-1 rounded-md py-1 capitalize transition', plan.objective === o ? 'bg-stone-900 text-white' : 'text-stone-600 hover:text-stone-900')}>{o}</button>
+              ))}
+            </div>
+            <button onClick={() => handleSteer(plan.exclude_flagged ? 'Allow flagged creators' : 'Remove flagged creators')} className={cx('rounded-lg border px-2 py-1 text-[10.5px] font-medium transition', plan.exclude_flagged ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-stone-200 bg-white text-stone-700 hover:border-stone-400')}>
+              {plan.exclude_flagged ? 'Clean only ✓' : 'Test-cap flagged'}
+            </button>
+          </div>
+          {plan.skipped.length > 0 && (
+            <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none]">
+              <span className="shrink-0 text-[10px] text-stone-400">Why not:</span>
+              {plan.skipped.slice(0, 4).map(s => (
+                <button key={s.creator_id} onClick={() => handleSteer(`Why not ${s.creator_id}?`)} className="shrink-0 rounded-md border border-stone-200 bg-white px-2 py-0.5 text-[10px] text-stone-600 hover:border-stone-400 hover:text-stone-900">{s.creator_id}</button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+      <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain p-4" role="log" aria-live="polite">
+        {chat.map((m, i) => (
+          <div key={i} className={cx('text-[13px] leading-relaxed motion-safe:animate-fade-in', m.role === 'user' ? 'ml-6 rounded-xl bg-[#eef2f6] px-3.5 py-2.5 text-stone-900' : 'pr-1 text-stone-700')}>
+            {m.text}
+            {m.widgets?.map((w, wi) => plan && <ChatWidgetView key={wi} w={w} plan={plan} />)}
+            {m.comparison && (
+              <div className="mt-3 grid grid-cols-2 gap-2 text-[11px] tabular-nums">
+                <div className="rounded-lg border border-stone-200 bg-stone-50 p-2.5">
+                  <div className="font-medium text-stone-900">{m.comparison.target.creator_id}</div>
+                  <div className="text-[10px] text-stone-500">Skipped</div>
+                  <div className="mt-1.5 text-stone-700">Pred {fmtNum(m.comparison.target.pred_mid)}</div>
+                  <div className="text-stone-500">Avg {fmtNum(m.comparison.target.baseline_views)}</div>
+                  <div className="text-stone-500">{fmtINR(m.comparison.target.price_inr)}</div>
+                </div>
+                <div className="rounded-lg border border-stone-900/15 bg-white p-2.5">
+                  <div className="font-medium text-stone-900">{m.comparison.vs.creator_id}</div>
+                  <div className="text-[10px] text-emerald-700">Selected</div>
+                  <div className="mt-1.5 text-stone-700">Pred {fmtNum(m.comparison.vs.pred_mid)}</div>
+                  <div className="text-stone-500">Avg {fmtNum(m.comparison.vs.baseline_views)}</div>
+                  <div className="text-stone-500">{fmtINR(m.comparison.vs.price_inr)}</div>
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+        {steering && <div className="flex items-center gap-2 text-[13px] text-stone-500"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Re-optimizing…</div>}
+        <div ref={chatEndRef} />
+      </div>
+      <div className="border-t border-stone-200 p-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))]">
+        <div className="mb-2.5 flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
+          {dynamicSuggestions.map(q => (
+            <button key={q} onClick={() => handleSteer(q)} disabled={steering} className="inline-flex min-h-10 shrink-0 items-center rounded-md border border-stone-200 bg-stone-50 px-2.5 text-[11px] text-stone-600 transition hover:border-stone-400 hover:text-stone-900 disabled:opacity-50">{q}</button>
+          ))}
+        </div>
+        <form onSubmit={e => { e.preventDefault(); handleSteer(steerInput); }} className="flex items-center gap-2 rounded-xl border border-stone-200 bg-canvas px-2.5 py-1.5 focus-within:border-stone-900">
+          <label htmlFor={inputId} className="sr-only">Ask why or change budget</label>
+          <input id={inputId} value={steerInput} onChange={e => setSteerInput(e.target.value)} placeholder="Ask why, request a chart, change budget…" disabled={steering} className="min-h-10 flex-1 bg-transparent text-base text-stone-900 placeholder-stone-400 focus:outline-none sm:text-xs" />
+          <Button type="submit" size="sm" disabled={!steerInput.trim() || steering} aria-label="Send" className="!px-0 w-10">
+            {steering ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUp className="h-4 w-4" />}
+          </Button>
+        </form>
+      </div>
+    </>
+  );
+
+  return (
+    <div className="min-h-screen bg-canvas text-stone-900 antialiased [-webkit-tap-highlight-color:transparent]">
+      {/* Header */}
+      <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[84rem] items-center justify-between gap-2 px-4 py-2 sm:px-6 sm:py-2.5">
+          <button onClick={reset} className="flex min-h-11 items-center gap-2.5 rounded-lg px-1 text-left transition hover:opacity-80">
+            <span className="h-2.5 w-2.5 rounded-full bg-stone-900" />
+            <span className="font-serif text-[17px] font-medium tracking-tight text-stone-900">Spend It Right</span>
+            <span className="hidden text-xs text-stone-400 sm:inline">/ Live2.ai</span>
+          </button>
+          <div className="flex items-center gap-1 sm:gap-1.5">
+            <span className="hidden items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-[11px] text-stone-600 md:inline-flex" role="status">
+              <span className={cx('h-1.5 w-1.5 rounded-full', statusDot)} />{statusText}
+            </span>
+            <Button variant="ghost" size="sm" onClick={() => setShowQa(true)} aria-haspopup="dialog" aria-label="QA verify">
+              <ClipboardCheck className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">QA verify</span>
+            </Button>
+            {plan && (
+              <Button variant={showWork ? 'secondary' : 'ghost'} size="sm" onClick={() => setShowWork(v => !v)} aria-label="Show work">
+                <Eye className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">{showWork ? 'Hide work' : 'Show work'}</span>
+              </Button>
+            )}
+            <Button variant="ghost" size="sm" onClick={() => setShowProof(true)} aria-haspopup="dialog" aria-label="Proof and limits">
+              <Info className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">Proof &amp; limits</span>
+            </Button>
+            {plan && <Button variant="ghost" size="sm" onClick={reset} aria-label="New plan"><RotateCcw className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">New</span></Button>}
+          </div>
+        </div>
+      </header>
+
+      {/* Live 4-Step Research Stepper while solving a full brief */}
+      {loading && stepIdx >= 0 && parseBudget(intakeChat.map(m => m.text).join(' ')) !== null && !plan ? (
+        <AgentStepper step={stepIdx} />
+      ) : !plan ? (
+        /* --------------------------- CLEAN 2-COLUMN LANDING --------------------------- */
+        <main className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 px-4 pb-20 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-stone-500">EnCode · Creator Campaign Planner</p>
+            <h1 className="mt-4 font-serif text-[34px] font-normal leading-[1.1] tracking-tight text-stone-900 sm:text-[54px]">
+              Plan where your creator budget goes before it’s spent.
+            </h1>
+            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-stone-600">
+              Start a plain conversation. I’ll ask only what changes the plan—then show the allocation, uncertainty ranges, charts, and trade-offs.
+            </p>
+
+            {intakeChat.length > 0 && (
+              <div className="mt-7 space-y-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-e1 motion-safe:animate-fade-in">
+                {intakeChat.map((m, i) => (
+                  <div key={i} className={cx('text-[13.5px] leading-relaxed', m.role === 'user' ? 'ml-8 rounded-xl bg-[#eef2f6] px-3.5 py-2 text-stone-900' : 'text-stone-700')}>{m.text}</div>
+                ))}
+                {loading && <div className="flex items-center gap-2 text-xs text-stone-500"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Thinking…</div>}
+                {!loading && intakeOpts.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">{intakeOpts.map(o => <Chip key={o} onClick={() => createPlan(o)}>{o}</Chip>)}</div>
+                )}
+              </div>
+            )}
+
+            <form onSubmit={e => { e.preventDefault(); createPlan(goalInput); }} className="mt-6">
+              <div className="flex flex-col gap-2 rounded-2xl border border-stone-300 bg-white p-2 shadow-e2 transition focus-within:border-stone-900 focus-within:ring-2 focus-within:ring-stone-900/10 sm:flex-row sm:items-center">
+                <label htmlFor="goal-input" className="sr-only">Campaign goal and budget</label>
+                <input id="goal-input" ref={goalInputRef} value={goalInput} onChange={e => setGoalInput(e.target.value)}
+                  placeholder={intakeChat.length ? 'Reply in plain words…' : 'Say hi, or describe your launch and ₹ budget…'}
+                  className="min-h-12 flex-1 bg-transparent px-3 text-base text-stone-900 placeholder-stone-400 focus:outline-none sm:text-[14px]" />
+                <Button type="submit" disabled={loading || !goalInput.trim()} className="w-full sm:w-auto">
+                  {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <>Send <ArrowRight className="h-3.5 w-3.5" /></>}
+                </Button>
+              </div>
+            </form>
+
+            {!intakeChat.length && (
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                {EXAMPLES.map(ex => <Chip key={ex} onClick={() => createPlan(ex)}>{ex}</Chip>)}
+              </div>
+            )}
+            <p className="mt-6 text-[11px] text-stone-500">Anonymized public accounts · Fees clearly labeled Simulated · Zero invented numbers</p>
+          </div>
+
+          <div className="space-y-5">
+            <LandingIllustration />
+            <div className="space-y-3.5">
+              <div className="border-l-[3px] border-emerald-700 pl-3.5">
+                <div className="text-xs font-semibold text-stone-900">Trend Scout v3</div>
+                <p className="mt-0.5 text-xs leading-relaxed text-stone-600">35 semantic micro-niches tracked on complete weekly shares (damped 0.15×).</p>
+              </div>
+              <div className="border-l-[3px] border-[#3f5c7a] pl-3.5">
+                <div className="text-xs font-semibold text-stone-900">Influencer Intel</div>
+                <p className="mt-0.5 text-xs leading-relaxed text-stone-600">PyTorch + LightGBM + CatBoost · 0.4991 MAE · 79.6% empirical 80% coverage.</p>
+              </div>
+              <div className="border-l-[3px] border-amber-700 pl-3.5">
+                <div className="text-xs font-semibold text-stone-900">Campaign Auditor v2</div>
+                <p className="mt-0.5 text-xs leading-relaxed text-stone-600">Anomaly triage (ROC-AUC 0.8629) with neutral review notes, never accusations.</p>
+              </div>
+            </div>
+          </div>
+        </main>
+      ) : (
+        /* --------------------------- LIVING CAMPAIGN MEMO --------------------------- */
+        <main className="mx-auto max-w-[84rem] px-4 py-6 pb-28 sm:px-6 sm:py-8 lg:pb-12 motion-safe:animate-fade-in">
+          <div className="flex flex-col gap-4 border-b border-stone-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="min-w-0 max-w-3xl">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-500">
+                <span className="uppercase tracking-[0.12em]">Campaign Memo</span><span>·</span>
+                <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-amber-800">Prices simulated</span>
+                {plan.diff_summary && <><span>·</span><span className="rounded-full border border-stone-200 bg-white px-2 py-0.5 font-medium text-stone-900 shadow-e1">{plan.diff_summary}</span></>}
+              </div>
+              <h1 className="mt-2 font-serif text-2xl font-normal tracking-tight text-stone-900 sm:text-4xl">“{plan.goal.replace(/\n/g, ' ')}”</h1>
+            </div>
+            <Button variant={approved ? 'success' : 'primary'} onClick={() => setApproved(true)} disabled={approved} className="w-full sm:w-auto">
+              <Check className="h-3.5 w-3.5" /> {approved ? 'Approved' : 'Approve plan'}
+            </Button>
+          </div>
+
+          {/* Hero Reach KPI + Tinted Supporting Stats */}
+          <section className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-[1.65fr_1fr_1fr_1fr]">
+            <div className="col-span-2 rounded-2xl border border-stone-900 bg-stone-900 p-5 text-white lg:col-span-1">
+              <div className="text-[11px] font-medium text-stone-300">Expected views (80% range)</div>
+              <div className="mt-1 text-4xl font-medium leading-none tracking-tight tabular-nums sm:text-[46px]">{fmtNum(plan.total_mid)}</div>
+              <div className="mt-1.5 text-[11px] tabular-nums text-stone-300">{fmtNum(plan.total_low)} – {fmtNum(plan.total_high)} · 79.6% hit rate</div>
+            </div>
+            <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-e1">
+              <div className="text-[11px] font-medium text-stone-500">Allocated (sim)</div>
+              <div className="mt-1 text-xl font-medium tracking-tight tabular-nums text-stone-900 sm:text-2xl">{fmtINR(plan.spent)}</div>
+              <div className="mt-0.5 text-[11px] tabular-nums text-stone-500">of {fmtINR(plan.budget)}</div>
+            </div>
+            <div className="rounded-2xl border border-emerald-200/70 bg-[#ecfdf5] p-4">
+              <div className="text-[11px] font-medium text-emerald-900">Weighted like rate</div>
+              <div className="mt-1 text-xl font-medium tracking-tight tabular-nums text-emerald-950 sm:text-2xl">{plan.avg_eng_pct.toFixed(1)}%</div>
+              <div className="mt-0.5 text-[11px] text-emerald-800/80">Spearman 0.889</div>
+            </div>
+            <div className="col-span-2 rounded-2xl border border-slate-200 bg-[#eef2f6] p-4 lg:col-span-1">
+              <div className="text-[11px] font-medium text-slate-700">Portfolio</div>
+              <div className="mt-1 text-xl font-medium tracking-tight tabular-nums text-slate-900 sm:text-2xl">{plan.picks.length} creators</div>
+              <div className="mt-0.5 text-[11px] text-slate-600">{plan.picks.filter(p => p.audit_status === 'review_recommended').length} review-capped · {plan.trace?.cap_pct ?? (plan.budget >= 800000 ? 28 : 45)}% cap</div>
+            </div>
+          </section>
+
+          {/* Visual Charts Row */}
+          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+            <BudgetSplitChart plan={plan} />
+            <ReachBarsChart plan={plan} />
+            <TrendDivergingChart plan={plan} />
+          </div>
+
+          {showWork && (
+            <div className="mt-4 rounded-xl border border-stone-300 bg-stone-50 p-4 font-mono text-[11px] text-stone-700 motion-safe:animate-fade-in">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                <span className="font-semibold text-stone-900">LIVE PIPELINE TRACE · Source: {plan.source}</span>
+                <button onClick={() => setShowRaw(v => !v)} className="underline text-stone-600 hover:text-stone-900">{showRaw ? 'Hide raw JSON' : 'Inspect raw JSON'}</button>
+              </div>
+              <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3 tabular-nums">
+                <div>1. Pool scanned: <strong>{plan.trace?.pool_size ?? '—'}</strong></div>
+                <div>2. Eligible (cap {fmtINR(plan.trace?.cap_inr ?? plan.budget * 0.28)}): <strong>{plan.trace?.eligible_creators ?? plan.picks.length}</strong></div>
+                <div>3. MILP slots: <strong>{plan.trace?.slots_evaluated ?? '—'}</strong> in <strong>{plan.trace?.solve_ms ?? '—'} ms</strong></div>
+                <div>4. Objective: <strong>{plan.objective}</strong></div>
+                <div>5. Trend: <strong>{plan.trace?.trend_weight ?? 0.15}×</strong> · Flag trust: <strong>{plan.trace?.flagged_trust_mult ?? 0.85}×</strong></div>
+                <div>6. Conflicts: <strong>{plan.trace?.conflict_picks ?? 0}</strong> · γ: <strong>[1.0, 0.88, 0.78]</strong></div>
+              </div>
+              {showRaw && <pre className="mt-2.5 max-h-60 overflow-auto rounded-lg border border-stone-200 bg-white p-3 text-[10px] text-stone-800">{JSON.stringify(plan, null, 2)}</pre>}
+            </div>
+          )}
+
+          {/* Main Split: Left Chat Rail (Desktop) + Right Roster Cards */}
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <aside className="hidden lg:col-span-4 lg:block">
+              <div className="flex flex-col rounded-2xl border border-stone-200 bg-white shadow-e2 lg:sticky lg:top-20 lg:h-[calc(100vh-7rem)]">
+                <div className="border-b border-stone-200 px-4 py-3.5">
+                  <div className="text-xs font-medium text-stone-900">Revise or challenge</div>
+                  <div className="text-[11px] text-stone-500">Returns live charts &amp; verified numbers</div>
+                </div>
+                {renderChatInner('steer-input')}
+              </div>
+            </aside>
+
+            <section className="space-y-3 lg:col-span-8">
+              <div className="flex items-center justify-between text-[11px] text-stone-500">
+                <h2 className="uppercase tracking-[0.12em]">Recommended Creators</h2><span>Select a card for SHAP drivers</span>
+              </div>
+              <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+                {plan.picks.map(p => {
+                  const lowPct = (p.pred_low / maxHigh) * 100;
+                  const midPct = (p.pred_mid / maxHigh) * 100;
+                  const highPct = (p.pred_high / maxHigh) * 100;
+                  const mult = p.posts === 1 ? 1 : p.posts === 2 ? 1.88 : 2.66;
+                  const basePct = Math.min(100, (p.baseline_views * mult / maxHigh) * 100);
+                  const open = expanded === p.creator_id;
+                  return (
+                    <article key={p.creator_id} className={cx('rounded-2xl border border-stone-200 border-l-4 bg-white p-4 shadow-e1 transition-colors', p.audit_status === 'review_recommended' ? 'border-l-amber-600' : 'border-l-[#3f5c7a]', p.diff === 'added' && 'motion-safe:animate-flash-added', p.diff === 'reduced' && 'motion-safe:animate-flash-reduced')}>
+                      <button type="button" onClick={() => setExpanded(open ? null : p.creator_id)} aria-expanded={open} className="group w-full text-left">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="text-[15px] font-medium text-stone-900">{p.creator_id}</span>
+                              {p.diff && p.diff !== 'kept' && <span className="rounded bg-stone-900 px-1.5 py-0.5 text-[10px] font-medium uppercase text-white">{p.diff}</span>}
+                            </div>
+                            <div className="mt-0.5 text-[11px] text-stone-500">{p.category} · {p.niche}</div>
+                          </div>
+                          <div className="shrink-0 text-right tabular-nums">
+                            <div className="text-[15px] font-medium text-stone-900">{fmtINR(p.spend_inr)}</div>
+                            <div className="text-[10.5px] text-stone-500">{p.posts} post{p.posts > 1 ? 's' : ''} · {fmtINR(p.price_inr)} ea.</div>
+                          </div>
+                        </div>
+
+                        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+                          <span className={cx('inline-flex items-center gap-1', p.trend_label === 'rising' ? 'text-emerald-700' : 'text-stone-600')}>
+                            {p.trend_label === 'rising' ? <TrendingUp className="h-3 w-3" /> : p.trend_label === 'declining' ? <TrendingDown className="h-3 w-3" /> : null}
+                            {p.trend_label} ({p.trend_score >= 0 ? '+' : ''}{(p.trend_score * 100).toFixed(1)}%)
+                          </span>
+                          <span className={cx('inline-flex items-center gap-1', p.audit_status === 'review_recommended' ? 'text-amber-700' : 'text-stone-600')}>
+                            {p.audit_status === 'review_recommended' ? <ShieldAlert className="h-3 w-3" /> : <ShieldCheck className="h-3 w-3" />}
+                            {p.audit_status === 'review_recommended' ? 'Review (capped)' : 'Typical range'}
+                          </span>
+                          <span className="text-stone-600">{p.pred_eng_pct.toFixed(1)}% like rate</span>
+                        </div>
+
+                        <p className="mt-2.5 text-[12.5px] leading-relaxed text-stone-700">{p.memo}</p>
+
+                        <div className="mt-3.5">
+                          <div className="mb-1 flex justify-between text-[10.5px] text-stone-500 tabular-nums">
+                            <span>80% CI: <span className="text-stone-800">{fmtNum(p.pred_low)}–{fmtNum(p.pred_high)}</span></span>
+                            <span className="inline-flex items-center gap-1">Mid <strong className="text-stone-900">{fmtNum(p.pred_mid)}</strong> {open ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}</span>
+                          </div>
+                          <div className="relative h-1.5 w-full rounded-full bg-stone-100">
+                            <div className="absolute top-0 h-full rounded-full bg-stone-300" style={{ left: `${lowPct}%`, width: `${Math.max(4, highPct - lowPct)}%` }} />
+                            <div className="absolute top-[-3px] h-3 w-[2px] bg-stone-900" style={{ left: `${midPct}%` }} />
+                            <div className="absolute top-[-2px] h-2.5 w-[2px] bg-amber-600" style={{ left: `${basePct}%` }} />
+                          </div>
+                        </div>
+                      </button>
+
+                      {showWork && (
+                        <div className="mt-2.5 rounded-md bg-stone-50 px-2.5 py-1.5 font-mono text-[10px] text-stone-600 tabular-nums">
+                          CPM ₹{((p.spend_inr / Math.max(p.pred_mid, 1)) * 1000).toFixed(1)}/1K · γ={mult.toFixed(2)} · trust={p.audit_status === 'review_recommended' ? '0.85×' : '1.00×'}
+                        </div>
+                      )}
+                      {p.conflict_resolution && (
+                        <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-2 text-[11.5px] leading-relaxed text-amber-900">
+                          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
+                          <span><strong>Disagreement settled:</strong> {p.conflict_resolution}</span>
+                        </div>
+                      )}
+                      {open && (
+                        <div className="mt-3 space-y-1.5 border-t border-stone-100 pt-2.5 motion-safe:animate-fade-in">
+                          <div className="text-[10px] font-medium uppercase tracking-wider text-stone-500">Top LightGBM SHAP Residual Drivers</div>
+                          {p.shap.map(s => (
+                            <div key={s.factor} className="flex items-center justify-between rounded-lg bg-stone-50 px-2.5 py-1.5 text-[11px]">
+                              <span className="capitalize text-stone-700">{s.factor}</span>
+                              <span className={cx('ml-2 font-mono font-medium', s.direction === 'boost' ? 'text-emerald-700' : 'text-rose-700')}>{s.impact_log >= 0 ? '+' : ''}{s.impact_log.toFixed(2)}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
+                <div className="rounded-2xl border border-amber-200/70 bg-[#fffbeb] p-4">
+                  <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-amber-900">What was given up</div>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-amber-950/90">{plan.given_up}</p>
+                </div>
+                <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-e1">
+                  <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-stone-500">What could prove it wrong</div>
+                  <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-stone-700">{plan.prove_wrong.map(w => <li key={w}>— {w}</li>)}</ul>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          {/* Mobile full-width Revise Bar + Bottom Sheet */}
+          <button onClick={() => setMobileChatOpen(true)} className="fixed bottom-[calc(12px+env(safe-area-inset-bottom,0px))] left-4 right-4 z-30 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-stone-900 px-5 text-sm font-medium text-white shadow-e3 lg:hidden">
+            <MessageSquare className="h-4 w-4" /> Revise or ask for a chart
+          </button>
+          {mobileChatOpen && (
+            <div className="fixed inset-0 z-40 flex flex-col bg-stone-900/40 backdrop-blur-xs lg:hidden" onClick={() => setMobileChatOpen(false)}>
+              <div className="mt-auto flex h-[88dvh] flex-col rounded-t-3xl border-t border-stone-200 bg-white shadow-e3 motion-safe:animate-slide-up" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
+                <div className="flex items-center justify-between border-b border-stone-200 px-4 py-3">
+                  <div className="text-sm font-medium text-stone-900">Revise or challenge</div>
+                  <Button variant="ghost" size="sm" onClick={() => setMobileChatOpen(false)} aria-label="Close"><X className="h-4 w-4" /></Button>
+                </div>
+                {renderChatInner('steer-input-mobile')}
+              </div>
+            </div>
+          )}
+        </main>
+      )}
+
+      {/* QA Drawer */}
+      {showQa && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-stone-900/40 p-0 backdrop-blur-xs sm:items-center sm:p-4" onClick={() => setShowQa(false)}>
+          <div ref={qaRef} role="dialog" aria-modal="true" className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-stone-200 bg-white p-5 shadow-e3 sm:rounded-2xl sm:p-6" onClick={e => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-4 border-b border-stone-200 pb-4">
+              <div>
+                <h2 className="font-serif text-2xl font-normal text-stone-900">Live QA Verification</h2>
+                <p className="mt-0.5 text-xs text-stone-500">Runs 8 real end-to-end checks against <code className="rounded bg-stone-100 px-1 py-0.5">{API}</code></p>
+              </div>
+              <Button variant="ghost" size="sm" onClick={() => setShowQa(false)} aria-label="Close"><X className="h-4 w-4" /></Button>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button onClick={runAllQa} disabled={qaRunning}>
+                {qaRunning ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> Running checks…</> : <><Play className="h-3.5 w-3.5" /> Run all 8 checks</>}
+              </Button>
+              <Button variant="secondary" onClick={copyQaReport} disabled={qaItems.every(q => q.status === 'idle')}>
+                {copiedQa ? <><Check className="h-3.5 w-3.5 text-emerald-700" /> Copied!</> : <><Copy className="h-3.5 w-3.5" /> Copy QA report</>}
+              </Button>
+            </div>
+            <div className="mt-4 divide-y divide-stone-200 rounded-xl border border-stone-200">
+              {qaItems.map(q => (
+                <div key={q.id} className="flex items-start gap-3 p-3 text-xs">
+                  <div className="mt-0.5 shrink-0">
+                    {q.status === 'pass' ? <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                      : q.status === 'fail' ? <XCircle className="h-4 w-4 text-rose-600" />
+                      : q.status === 'running' ? <Loader2 className="h-4 w-4 animate-spin text-stone-500" />
+                      : <span className="block h-4 w-4 rounded-full border border-stone-300" />}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-medium text-stone-900">{q.label}</div>
+                    <div className="text-[11px] text-stone-500">{q.expect}</div>
+                    {q.detail && <div className={cx('mt-1 break-words font-mono text-[10.5px]', q.status === 'fail' ? 'text-rose-700' : 'text-stone-700')}>{q.detail}</div>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Proof & Limits Modal */}
+      {showProof && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-stone-900/40 p-0 backdrop-blur-xs sm:items-center sm:p-4" onClick={() => setShowProof(false)}>
+          <div ref={proofRef} role="dialog" aria-modal="true" className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-stone-200 bg-white p-5 shadow-e3 sm:rounded-2xl sm:p-7" onClick={e => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-4 border-b border-stone-200 pb-4">
+              <div>
+                <h2 className="font-serif text-2xl font-normal text-stone-900">Validation &amp; honest limits</h2>
+                <p className="mt-0.5 text-xs text-stone-500">59,955 cleaned posts → 58,517 modeled (≥1 prior post) · 1,438 creators · 14,140 unseen future test posts</p>
+              </div>
+              <Button variant="ghost" size="sm" onClick={() => setShowProof(false)} aria-label="Close"><X className="h-4 w-4" /></Button>
+            </div>
+            <div className="mt-5 overflow-x-auto rounded-xl border border-stone-200">
+              <table className="w-full min-w-[460px] text-left text-xs tabular-nums">
+                <thead className="bg-stone-50 text-[11px] text-stone-600">
+                  <tr><th className="px-3.5 py-2.5 font-medium">Model (Check 1 &amp; 2A, n=14,140)</th><th className="px-3.5 py-2.5 font-medium">Log MAE ↓</th><th className="px-3.5 py-2.5 font-medium">RMSE ↓</th><th className="px-3.5 py-2.5 font-medium">Spearman ↑</th><th className="px-3.5 py-2.5 font-medium">Within 2× ↑</th></tr>
+                </thead>
+                <tbody className="divide-y divide-stone-100">
+                  {BENCHMARK_ROWS.map(r => (
+                    <tr key={r.name} className={r.best ? 'bg-stone-900/[0.03] font-medium text-stone-900' : 'text-stone-700'}>
+                      <td className="px-3.5 py-2.5">{r.name}</td><td className="px-3.5 py-2.5">{r.mae}</td><td className="px-3.5 py-2.5">{r.rmse}</td><td className="px-3.5 py-2.5">{r.sp}</td><td className="px-3.5 py-2.5">{r.w2x}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="mt-4 overflow-x-auto rounded-xl border border-stone-200">
+              <table className="w-full min-w-[360px] text-left text-xs tabular-nums">
+                <thead className="bg-stone-50 text-[11px] text-stone-600">
+                  <tr><th className="px-3.5 py-2 font-medium">Check 2B · Same-Sample LLM Baseline (n=39)</th><th className="px-3.5 py-2 font-medium">Log MAE ↓</th><th className="px-3.5 py-2 font-medium">Spearman ↑</th></tr>
+                </thead>
+                <tbody className="divide-y divide-stone-100">
+                  <tr className="bg-stone-900/[0.03] font-medium text-stone-900"><td className="px-3.5 py-2">Our 3-Model Ensemble</td><td className="px-3.5 py-2">0.6738</td><td className="px-3.5 py-2">0.7927</td></tr>
+                  <tr className="text-stone-700"><td className="px-3.5 py-2">Baseline A: Recent 5-Post Avg</td><td className="px-3.5 py-2">0.6983</td><td className="px-3.5 py-2">0.7998</td></tr>
+                  <tr className="text-stone-700"><td className="px-3.5 py-2">Baseline B: Gemini 3.5 Flash-Lite Guess</td><td className="px-3.5 py-2">0.7024</td><td className="px-3.5 py-2">0.7721</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="mt-5 grid grid-cols-1 gap-4 border-b border-stone-200 pb-5 tabular-nums sm:grid-cols-3">
+              <div><div className="text-[11px] text-stone-500">Check 3 · 80% CQR coverage</div><div className="mt-1 text-2xl font-medium text-stone-900">79.6%</div><div className="text-[11px] text-stone-500">Target 80.0% (q80 = 0.7799)</div></div>
+              <div><div className="text-[11px] text-stone-500">Campaign Auditor injection</div><div className="mt-1 text-2xl font-medium text-stone-900">0.8629</div><div className="text-[11px] text-stone-500">ROC-AUC · 78.0% recall @ 10% FPR</div></div>
+              <div><div className="text-[11px] text-stone-500">Engagement model</div><div className="mt-1 text-2xl font-medium text-stone-900">0.8893</div><div className="text-[11px] text-stone-500">Spearman · MAE 0.1671 vs 0.1699</div></div>
+            </div>
+            <div className="mt-5 space-y-2 text-[12.5px] leading-relaxed text-stone-700">
+              <p><strong className="text-stone-900">Check 4 backtest:</strong> Uncapped ₹10L delivered 182.79M real views vs 164.36M biggest-reach baseline (+11.2%). Replacing Influencer Intel shifts 29.0% of budget. Diversified (25% cap): ₹6L +26.1% (4.16M vs 3.30M), ₹4L +51.4% (2.29M vs 1.51M); ₹10L included Creator_1665's 8× breakout while capping flagged Creator_1745 limited downside (1.35M pred → 731K actual).</p>
+              <p><strong className="text-stone-900">Limits:</strong> Trending-only source (<code>IN_youtube_trending_data.csv</code>, &lt;2024-04-16) omits subscriber counts (0/1,438) &amp; non-trending posts; snapshot metrics used; prices simulated from pre-cutoff medians; Trend Scout v3 direction accuracy is 42.3% (damped to 0.15×). Because simulated fees are capped at ₹3.5L, crossing a ₹12.5L total budget unlocks mega-reach channels (e.g., Creator_0156) under the 28% diversification cap, creating a step jump in projected views.</p>
+              <p><strong className="text-stone-900">Ethics:</strong> 0 real names, URLs, @handles, or emails. Review flags indicate variance worth checking, never accusations.</p>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);

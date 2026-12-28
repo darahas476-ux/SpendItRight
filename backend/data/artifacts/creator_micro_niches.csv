@@ -1,0 +1,1431 @@
+creator_id,micro_cluster,niche_name,niche_momentum,niche_label
+Creator_0002,29,trailer / review / official trailer,-0.0741,declining
+Creator_0003,13,trailer / vlog / teaser,0.0253,steady
+Creator_0004,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0005,5,song / songs / haryanvi,-0.1125,declining
+Creator_0007,33,sir / current / gaurav,0.2654,rising
+Creator_0010,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0011,29,trailer / review / official trailer,-0.0741,declining
+Creator_0012,7,serial / episode / bhagya,-0.005,steady
+Creator_0013,29,trailer / review / official trailer,-0.0741,declining
+Creator_0015,21,food / challenge / recipe,-0.0221,steady
+Creator_0017,31,challenge / shorts / hours,-0.2216,declining
+Creator_0018,34,vlog / shorts,-0.0131,steady
+Creator_0019,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0020,13,trailer / vlog / teaser,0.0253,steady
+Creator_0021,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0022,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0023,30,free / garena / garena free,0.4582,rising
+Creator_0024,5,song / songs / haryanvi,-0.1125,declining
+Creator_0025,11,shorts / village / comedy,0.0241,steady
+Creator_0026,31,challenge / shorts / hours,-0.2216,declining
+Creator_0027,7,serial / episode / bhagya,-0.005,steady
+Creator_0028,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0030,29,trailer / review / official trailer,-0.0741,declining
+Creator_0032,17,hindi,-0.0472,steady
+Creator_0033,21,food / challenge / recipe,-0.0221,steady
+Creator_0034,30,free / garena / garena free,0.4582,rising
+Creator_0037,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0039,29,trailer / review / official trailer,-0.0741,declining
+Creator_0040,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0041,5,song / songs / haryanvi,-0.1125,declining
+Creator_0043,13,trailer / vlog / teaser,0.0253,steady
+Creator_0046,26,india / highlights / england,0.0088,steady
+Creator_0047,12,diwali / india / modi,0.1794,rising
+Creator_0048,34,vlog / shorts,-0.0131,steady
+Creator_0049,6,unboxing / iphone / pro,0.1128,rising
+Creator_0051,5,song / songs / haryanvi,-0.1125,declining
+Creator_0052,7,serial / episode / bhagya,-0.005,steady
+Creator_0053,17,hindi,-0.0472,steady
+Creator_0054,23,minecraft / himlands / smp,0.0051,steady
+Creator_0056,34,vlog / shorts,-0.0131,steady
+Creator_0057,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0058,34,vlog / shorts,-0.0131,steady
+Creator_0059,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0060,7,serial / episode / bhagya,-0.005,steady
+Creator_0061,9,highlights / match / roman,-0.3875,declining
+Creator_0063,11,shorts / village / comedy,0.0241,steady
+Creator_0066,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0067,29,trailer / review / official trailer,-0.0741,declining
+Creator_0068,5,song / songs / haryanvi,-0.1125,declining
+Creator_0069,29,trailer / review / official trailer,-0.0741,declining
+Creator_0070,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0071,17,hindi,-0.0472,steady
+Creator_0072,5,song / songs / haryanvi,-0.1125,declining
+Creator_0073,12,diwali / india / modi,0.1794,rising
+Creator_0074,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0075,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0076,29,trailer / review / official trailer,-0.0741,declining
+Creator_0077,12,diwali / india / modi,0.1794,rising
+Creator_0079,17,hindi,-0.0472,steady
+Creator_0080,7,serial / episode / bhagya,-0.005,steady
+Creator_0081,18,vlog / vlogs / day,0.6317,rising
+Creator_0082,5,song / songs / haryanvi,-0.1125,declining
+Creator_0085,29,trailer / review / official trailer,-0.0741,declining
+Creator_0086,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0087,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0091,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0095,7,serial / episode / bhagya,-0.005,steady
+Creator_0096,6,unboxing / iphone / pro,0.1128,rising
+Creator_0098,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0100,5,song / songs / haryanvi,-0.1125,declining
+Creator_0101,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_0103,11,shorts / village / comedy,0.0241,steady
+Creator_0105,13,trailer / vlog / teaser,0.0253,steady
+Creator_0106,7,serial / episode / bhagya,-0.005,steady
+Creator_0107,11,shorts / village / comedy,0.0241,steady
+Creator_0108,18,vlog / vlogs / day,0.6317,rising
+Creator_0110,17,hindi,-0.0472,steady
+Creator_0111,12,diwali / india / modi,0.1794,rising
+Creator_0112,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0113,13,trailer / vlog / teaser,0.0253,steady
+Creator_0115,21,food / challenge / recipe,-0.0221,steady
+Creator_0116,7,serial / episode / bhagya,-0.005,steady
+Creator_0117,6,unboxing / iphone / pro,0.1128,rising
+Creator_0118,12,diwali / india / modi,0.1794,rising
+Creator_0119,13,trailer / vlog / teaser,0.0253,steady
+Creator_0121,18,vlog / vlogs / day,0.6317,rising
+Creator_0122,6,unboxing / iphone / pro,0.1128,rising
+Creator_0123,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_0124,5,song / songs / haryanvi,-0.1125,declining
+Creator_0125,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0126,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0127,5,song / songs / haryanvi,-0.1125,declining
+Creator_0128,11,shorts / village / comedy,0.0241,steady
+Creator_0129,13,trailer / vlog / teaser,0.0253,steady
+Creator_0130,5,song / songs / haryanvi,-0.1125,declining
+Creator_0131,5,song / songs / haryanvi,-0.1125,declining
+Creator_0132,5,song / songs / haryanvi,-0.1125,declining
+Creator_0133,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0134,29,trailer / review / official trailer,-0.0741,declining
+Creator_0135,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0137,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0138,29,trailer / review / official trailer,-0.0741,declining
+Creator_0139,31,challenge / shorts / hours,-0.2216,declining
+Creator_0140,11,shorts / village / comedy,0.0241,steady
+Creator_0143,18,vlog / vlogs / day,0.6317,rising
+Creator_0145,19,boss / bigg / bigg boss,0.8,rising
+Creator_0146,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0147,7,serial / episode / bhagya,-0.005,steady
+Creator_0148,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0149,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0153,12,diwali / india / modi,0.1794,rising
+Creator_0155,9,highlights / match / roman,-0.3875,declining
+Creator_0156,6,unboxing / iphone / pro,0.1128,rising
+Creator_0158,13,trailer / vlog / teaser,0.0253,steady
+Creator_0161,5,song / songs / haryanvi,-0.1125,declining
+Creator_0162,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0163,17,hindi,-0.0472,steady
+Creator_0166,11,shorts / village / comedy,0.0241,steady
+Creator_0167,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0170,31,challenge / shorts / hours,-0.2216,declining
+Creator_0172,11,shorts / village / comedy,0.0241,steady
+Creator_0174,29,trailer / review / official trailer,-0.0741,declining
+Creator_0175,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0176,31,challenge / shorts / hours,-0.2216,declining
+Creator_0177,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_0178,29,trailer / review / official trailer,-0.0741,declining
+Creator_0179,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_0180,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0182,18,vlog / vlogs / day,0.6317,rising
+Creator_0183,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_0184,6,unboxing / iphone / pro,0.1128,rising
+Creator_0185,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0186,11,shorts / village / comedy,0.0241,steady
+Creator_0187,5,song / songs / haryanvi,-0.1125,declining
+Creator_0189,5,song / songs / haryanvi,-0.1125,declining
+Creator_0190,5,song / songs / haryanvi,-0.1125,declining
+Creator_0191,33,sir / current / gaurav,0.2654,rising
+Creator_0192,13,trailer / vlog / teaser,0.0253,steady
+Creator_0193,18,vlog / vlogs / day,0.6317,rising
+Creator_0194,29,trailer / review / official trailer,-0.0741,declining
+Creator_0195,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0197,12,diwali / india / modi,0.1794,rising
+Creator_0198,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0204,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0205,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_0206,29,trailer / review / official trailer,-0.0741,declining
+Creator_0207,5,song / songs / haryanvi,-0.1125,declining
+Creator_0208,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0209,29,trailer / review / official trailer,-0.0741,declining
+Creator_0210,29,trailer / review / official trailer,-0.0741,declining
+Creator_0211,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0213,6,unboxing / iphone / pro,0.1128,rising
+Creator_0214,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0216,13,trailer / vlog / teaser,0.0253,steady
+Creator_0217,11,shorts / village / comedy,0.0241,steady
+Creator_0221,34,vlog / shorts,-0.0131,steady
+Creator_0222,5,song / songs / haryanvi,-0.1125,declining
+Creator_0223,13,trailer / vlog / teaser,0.0253,steady
+Creator_0224,8,episode / presented / eng,0.1308,rising
+Creator_0225,21,food / challenge / recipe,-0.0221,steady
+Creator_0227,5,song / songs / haryanvi,-0.1125,declining
+Creator_0228,12,diwali / india / modi,0.1794,rising
+Creator_0231,6,unboxing / iphone / pro,0.1128,rising
+Creator_0234,11,shorts / village / comedy,0.0241,steady
+Creator_0235,7,serial / episode / bhagya,-0.005,steady
+Creator_0236,21,food / challenge / recipe,-0.0221,steady
+Creator_0237,17,hindi,-0.0472,steady
+Creator_0238,34,vlog / shorts,-0.0131,steady
+Creator_0239,29,trailer / review / official trailer,-0.0741,declining
+Creator_0241,11,shorts / village / comedy,0.0241,steady
+Creator_0242,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_0243,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0244,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0246,12,diwali / india / modi,0.1794,rising
+Creator_0247,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_0248,5,song / songs / haryanvi,-0.1125,declining
+Creator_0250,6,unboxing / iphone / pro,0.1128,rising
+Creator_0251,29,trailer / review / official trailer,-0.0741,declining
+Creator_0252,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0253,21,food / challenge / recipe,-0.0221,steady
+Creator_0254,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0255,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0257,11,shorts / village / comedy,0.0241,steady
+Creator_0258,26,india / highlights / england,0.0088,steady
+Creator_0259,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0262,29,trailer / review / official trailer,-0.0741,declining
+Creator_0265,29,trailer / review / official trailer,-0.0741,declining
+Creator_0266,5,song / songs / haryanvi,-0.1125,declining
+Creator_0267,31,challenge / shorts / hours,-0.2216,declining
+Creator_0268,12,diwali / india / modi,0.1794,rising
+Creator_0269,9,highlights / match / roman,-0.3875,declining
+Creator_0272,5,song / songs / haryanvi,-0.1125,declining
+Creator_0273,5,song / songs / haryanvi,-0.1125,declining
+Creator_0274,30,free / garena / garena free,0.4582,rising
+Creator_0275,17,hindi,-0.0472,steady
+Creator_0276,5,song / songs / haryanvi,-0.1125,declining
+Creator_0277,21,food / challenge / recipe,-0.0221,steady
+Creator_0280,23,minecraft / himlands / smp,0.0051,steady
+Creator_0282,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_0283,17,hindi,-0.0472,steady
+Creator_0285,29,trailer / review / official trailer,-0.0741,declining
+Creator_0286,29,trailer / review / official trailer,-0.0741,declining
+Creator_0287,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0288,11,shorts / village / comedy,0.0241,steady
+Creator_0293,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0294,34,vlog / shorts,-0.0131,steady
+Creator_0295,30,free / garena / garena free,0.4582,rising
+Creator_0296,18,vlog / vlogs / day,0.6317,rising
+Creator_0297,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0298,17,hindi,-0.0472,steady
+Creator_0299,34,vlog / shorts,-0.0131,steady
+Creator_0301,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0302,9,highlights / match / roman,-0.3875,declining
+Creator_0303,6,unboxing / iphone / pro,0.1128,rising
+Creator_0304,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0308,18,vlog / vlogs / day,0.6317,rising
+Creator_0310,17,hindi,-0.0472,steady
+Creator_0311,34,vlog / shorts,-0.0131,steady
+Creator_0313,6,unboxing / iphone / pro,0.1128,rising
+Creator_0314,13,trailer / vlog / teaser,0.0253,steady
+Creator_0316,11,shorts / village / comedy,0.0241,steady
+Creator_0317,23,minecraft / himlands / smp,0.0051,steady
+Creator_0318,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0319,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0320,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0321,31,challenge / shorts / hours,-0.2216,declining
+Creator_0322,33,sir / current / gaurav,0.2654,rising
+Creator_0323,5,song / songs / haryanvi,-0.1125,declining
+Creator_0324,5,song / songs / haryanvi,-0.1125,declining
+Creator_0325,6,unboxing / iphone / pro,0.1128,rising
+Creator_0326,6,unboxing / iphone / pro,0.1128,rising
+Creator_0327,5,song / songs / haryanvi,-0.1125,declining
+Creator_0329,8,episode / presented / eng,0.1308,rising
+Creator_0331,9,highlights / match / roman,-0.3875,declining
+Creator_0332,29,trailer / review / official trailer,-0.0741,declining
+Creator_0335,6,unboxing / iphone / pro,0.1128,rising
+Creator_0337,5,song / songs / haryanvi,-0.1125,declining
+Creator_0338,6,unboxing / iphone / pro,0.1128,rising
+Creator_0343,34,vlog / shorts,-0.0131,steady
+Creator_0344,5,song / songs / haryanvi,-0.1125,declining
+Creator_0345,6,unboxing / iphone / pro,0.1128,rising
+Creator_0348,11,shorts / village / comedy,0.0241,steady
+Creator_0350,13,trailer / vlog / teaser,0.0253,steady
+Creator_0351,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0353,23,minecraft / himlands / smp,0.0051,steady
+Creator_0355,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_0357,29,trailer / review / official trailer,-0.0741,declining
+Creator_0358,23,minecraft / himlands / smp,0.0051,steady
+Creator_0359,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0360,6,unboxing / iphone / pro,0.1128,rising
+Creator_0361,29,trailer / review / official trailer,-0.0741,declining
+Creator_0362,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0363,29,trailer / review / official trailer,-0.0741,declining
+Creator_0364,11,shorts / village / comedy,0.0241,steady
+Creator_0365,5,song / songs / haryanvi,-0.1125,declining
+Creator_0366,5,song / songs / haryanvi,-0.1125,declining
+Creator_0367,5,song / songs / haryanvi,-0.1125,declining
+Creator_0369,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0371,34,vlog / shorts,-0.0131,steady
+Creator_0372,11,shorts / village / comedy,0.0241,steady
+Creator_0374,26,india / highlights / england,0.0088,steady
+Creator_0375,7,serial / episode / bhagya,-0.005,steady
+Creator_0376,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0377,14,gta / franklin / 000,0.3534,rising
+Creator_0379,18,vlog / vlogs / day,0.6317,rising
+Creator_0384,6,unboxing / iphone / pro,0.1128,rising
+Creator_0386,13,trailer / vlog / teaser,0.0253,steady
+Creator_0388,5,song / songs / haryanvi,-0.1125,declining
+Creator_0390,29,trailer / review / official trailer,-0.0741,declining
+Creator_0391,11,shorts / village / comedy,0.0241,steady
+Creator_0392,31,challenge / shorts / hours,-0.2216,declining
+Creator_0395,6,unboxing / iphone / pro,0.1128,rising
+Creator_0396,17,hindi,-0.0472,steady
+Creator_0399,26,india / highlights / england,0.0088,steady
+Creator_0400,33,sir / current / gaurav,0.2654,rising
+Creator_0402,23,minecraft / himlands / smp,0.0051,steady
+Creator_0403,13,trailer / vlog / teaser,0.0253,steady
+Creator_0404,5,song / songs / haryanvi,-0.1125,declining
+Creator_0406,5,song / songs / haryanvi,-0.1125,declining
+Creator_0407,33,sir / current / gaurav,0.2654,rising
+Creator_0409,13,trailer / vlog / teaser,0.0253,steady
+Creator_0410,26,india / highlights / england,0.0088,steady
+Creator_0411,20,promo / dhee / etv,-0.4208,declining
+Creator_0413,13,trailer / vlog / teaser,0.0253,steady
+Creator_0414,29,trailer / review / official trailer,-0.0741,declining
+Creator_0415,29,trailer / review / official trailer,-0.0741,declining
+Creator_0416,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_0419,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0422,21,food / challenge / recipe,-0.0221,steady
+Creator_0424,6,unboxing / iphone / pro,0.1128,rising
+Creator_0425,29,trailer / review / official trailer,-0.0741,declining
+Creator_0426,31,challenge / shorts / hours,-0.2216,declining
+Creator_0427,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0430,23,minecraft / himlands / smp,0.0051,steady
+Creator_0431,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0432,21,food / challenge / recipe,-0.0221,steady
+Creator_0433,6,unboxing / iphone / pro,0.1128,rising
+Creator_0434,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0435,13,trailer / vlog / teaser,0.0253,steady
+Creator_0436,6,unboxing / iphone / pro,0.1128,rising
+Creator_0438,29,trailer / review / official trailer,-0.0741,declining
+Creator_0439,31,challenge / shorts / hours,-0.2216,declining
+Creator_0440,7,serial / episode / bhagya,-0.005,steady
+Creator_0442,13,trailer / vlog / teaser,0.0253,steady
+Creator_0443,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0444,7,serial / episode / bhagya,-0.005,steady
+Creator_0446,33,sir / current / gaurav,0.2654,rising
+Creator_0447,12,diwali / india / modi,0.1794,rising
+Creator_0449,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0451,30,free / garena / garena free,0.4582,rising
+Creator_0453,23,minecraft / himlands / smp,0.0051,steady
+Creator_0454,18,vlog / vlogs / day,0.6317,rising
+Creator_0456,5,song / songs / haryanvi,-0.1125,declining
+Creator_0457,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0458,13,trailer / vlog / teaser,0.0253,steady
+Creator_0461,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0462,29,trailer / review / official trailer,-0.0741,declining
+Creator_0463,5,song / songs / haryanvi,-0.1125,declining
+Creator_0464,12,diwali / india / modi,0.1794,rising
+Creator_0467,11,shorts / village / comedy,0.0241,steady
+Creator_0468,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0470,17,hindi,-0.0472,steady
+Creator_0471,26,india / highlights / england,0.0088,steady
+Creator_0472,5,song / songs / haryanvi,-0.1125,declining
+Creator_0474,11,shorts / village / comedy,0.0241,steady
+Creator_0476,9,highlights / match / roman,-0.3875,declining
+Creator_0477,17,hindi,-0.0472,steady
+Creator_0478,33,sir / current / gaurav,0.2654,rising
+Creator_0479,29,trailer / review / official trailer,-0.0741,declining
+Creator_0480,6,unboxing / iphone / pro,0.1128,rising
+Creator_0482,12,diwali / india / modi,0.1794,rising
+Creator_0483,33,sir / current / gaurav,0.2654,rising
+Creator_0485,12,diwali / india / modi,0.1794,rising
+Creator_0486,33,sir / current / gaurav,0.2654,rising
+Creator_0487,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0488,34,vlog / shorts,-0.0131,steady
+Creator_0489,18,vlog / vlogs / day,0.6317,rising
+Creator_0490,17,hindi,-0.0472,steady
+Creator_0492,17,hindi,-0.0472,steady
+Creator_0494,13,trailer / vlog / teaser,0.0253,steady
+Creator_0495,18,vlog / vlogs / day,0.6317,rising
+Creator_0497,29,trailer / review / official trailer,-0.0741,declining
+Creator_0500,21,food / challenge / recipe,-0.0221,steady
+Creator_0501,31,challenge / shorts / hours,-0.2216,declining
+Creator_0502,5,song / songs / haryanvi,-0.1125,declining
+Creator_0503,11,shorts / village / comedy,0.0241,steady
+Creator_0504,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0505,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0506,19,boss / bigg / bigg boss,0.8,rising
+Creator_0508,29,trailer / review / official trailer,-0.0741,declining
+Creator_0509,17,hindi,-0.0472,steady
+Creator_0510,11,shorts / village / comedy,0.0241,steady
+Creator_0514,5,song / songs / haryanvi,-0.1125,declining
+Creator_0515,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_0516,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_0519,29,trailer / review / official trailer,-0.0741,declining
+Creator_0520,5,song / songs / haryanvi,-0.1125,declining
+Creator_0521,23,minecraft / himlands / smp,0.0051,steady
+Creator_0522,9,highlights / match / roman,-0.3875,declining
+Creator_0523,34,vlog / shorts,-0.0131,steady
+Creator_0524,9,highlights / match / roman,-0.3875,declining
+Creator_0526,12,diwali / india / modi,0.1794,rising
+Creator_0528,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0530,11,shorts / village / comedy,0.0241,steady
+Creator_0531,18,vlog / vlogs / day,0.6317,rising
+Creator_0532,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0533,29,trailer / review / official trailer,-0.0741,declining
+Creator_0535,33,sir / current / gaurav,0.2654,rising
+Creator_0536,13,trailer / vlog / teaser,0.0253,steady
+Creator_0539,6,unboxing / iphone / pro,0.1128,rising
+Creator_0540,6,unboxing / iphone / pro,0.1128,rising
+Creator_0541,14,gta / franklin / 000,0.3534,rising
+Creator_0542,29,trailer / review / official trailer,-0.0741,declining
+Creator_0543,29,trailer / review / official trailer,-0.0741,declining
+Creator_0545,11,shorts / village / comedy,0.0241,steady
+Creator_0546,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0547,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_0549,14,gta / franklin / 000,0.3534,rising
+Creator_0550,17,hindi,-0.0472,steady
+Creator_0551,5,song / songs / haryanvi,-0.1125,declining
+Creator_0552,34,vlog / shorts,-0.0131,steady
+Creator_0554,21,food / challenge / recipe,-0.0221,steady
+Creator_0555,12,diwali / india / modi,0.1794,rising
+Creator_0557,17,hindi,-0.0472,steady
+Creator_0562,30,free / garena / garena free,0.4582,rising
+Creator_0565,5,song / songs / haryanvi,-0.1125,declining
+Creator_0566,7,serial / episode / bhagya,-0.005,steady
+Creator_0570,2,taarak / mehta ka / ka ooltah,-0.0517,declining
+Creator_0571,19,boss / bigg / bigg boss,0.8,rising
+Creator_0572,8,episode / presented / eng,0.1308,rising
+Creator_0573,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0574,23,minecraft / himlands / smp,0.0051,steady
+Creator_0575,33,sir / current / gaurav,0.2654,rising
+Creator_0578,19,boss / bigg / bigg boss,0.8,rising
+Creator_0579,21,food / challenge / recipe,-0.0221,steady
+Creator_0580,5,song / songs / haryanvi,-0.1125,declining
+Creator_0581,29,trailer / review / official trailer,-0.0741,declining
+Creator_0582,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0583,30,free / garena / garena free,0.4582,rising
+Creator_0584,12,diwali / india / modi,0.1794,rising
+Creator_0585,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0586,33,sir / current / gaurav,0.2654,rising
+Creator_0587,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0588,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0592,17,hindi,-0.0472,steady
+Creator_0593,21,food / challenge / recipe,-0.0221,steady
+Creator_0594,21,food / challenge / recipe,-0.0221,steady
+Creator_0595,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0598,19,boss / bigg / bigg boss,0.8,rising
+Creator_0600,26,india / highlights / england,0.0088,steady
+Creator_0601,11,shorts / village / comedy,0.0241,steady
+Creator_0604,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0605,30,free / garena / garena free,0.4582,rising
+Creator_0606,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0608,33,sir / current / gaurav,0.2654,rising
+Creator_0609,17,hindi,-0.0472,steady
+Creator_0611,12,diwali / india / modi,0.1794,rising
+Creator_0612,29,trailer / review / official trailer,-0.0741,declining
+Creator_0614,23,minecraft / himlands / smp,0.0051,steady
+Creator_0615,5,song / songs / haryanvi,-0.1125,declining
+Creator_0616,13,trailer / vlog / teaser,0.0253,steady
+Creator_0617,33,sir / current / gaurav,0.2654,rising
+Creator_0618,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_0619,11,shorts / village / comedy,0.0241,steady
+Creator_0621,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0622,26,india / highlights / england,0.0088,steady
+Creator_0623,29,trailer / review / official trailer,-0.0741,declining
+Creator_0624,11,shorts / village / comedy,0.0241,steady
+Creator_0625,26,india / highlights / england,0.0088,steady
+Creator_0627,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0628,14,gta / franklin / 000,0.3534,rising
+Creator_0629,7,serial / episode / bhagya,-0.005,steady
+Creator_0630,29,trailer / review / official trailer,-0.0741,declining
+Creator_0631,29,trailer / review / official trailer,-0.0741,declining
+Creator_0633,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0635,26,india / highlights / england,0.0088,steady
+Creator_0636,5,song / songs / haryanvi,-0.1125,declining
+Creator_0637,12,diwali / india / modi,0.1794,rising
+Creator_0638,26,india / highlights / england,0.0088,steady
+Creator_0639,6,unboxing / iphone / pro,0.1128,rising
+Creator_0640,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0643,19,boss / bigg / bigg boss,0.8,rising
+Creator_0644,13,trailer / vlog / teaser,0.0253,steady
+Creator_0645,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_0646,18,vlog / vlogs / day,0.6317,rising
+Creator_0647,29,trailer / review / official trailer,-0.0741,declining
+Creator_0649,26,india / highlights / england,0.0088,steady
+Creator_0654,29,trailer / review / official trailer,-0.0741,declining
+Creator_0655,34,vlog / shorts,-0.0131,steady
+Creator_0656,5,song / songs / haryanvi,-0.1125,declining
+Creator_0657,30,free / garena / garena free,0.4582,rising
+Creator_0660,11,shorts / village / comedy,0.0241,steady
+Creator_0661,30,free / garena / garena free,0.4582,rising
+Creator_0663,5,song / songs / haryanvi,-0.1125,declining
+Creator_0665,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0667,33,sir / current / gaurav,0.2654,rising
+Creator_0669,13,trailer / vlog / teaser,0.0253,steady
+Creator_0673,11,shorts / village / comedy,0.0241,steady
+Creator_0674,5,song / songs / haryanvi,-0.1125,declining
+Creator_0676,9,highlights / match / roman,-0.3875,declining
+Creator_0677,11,shorts / village / comedy,0.0241,steady
+Creator_0678,5,song / songs / haryanvi,-0.1125,declining
+Creator_0679,29,trailer / review / official trailer,-0.0741,declining
+Creator_0683,29,trailer / review / official trailer,-0.0741,declining
+Creator_0684,11,shorts / village / comedy,0.0241,steady
+Creator_0685,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0687,21,food / challenge / recipe,-0.0221,steady
+Creator_0688,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0689,5,song / songs / haryanvi,-0.1125,declining
+Creator_0690,7,serial / episode / bhagya,-0.005,steady
+Creator_0691,12,diwali / india / modi,0.1794,rising
+Creator_0692,26,india / highlights / england,0.0088,steady
+Creator_0693,11,shorts / village / comedy,0.0241,steady
+Creator_0694,5,song / songs / haryanvi,-0.1125,declining
+Creator_0696,9,highlights / match / roman,-0.3875,declining
+Creator_0698,11,shorts / village / comedy,0.0241,steady
+Creator_0700,5,song / songs / haryanvi,-0.1125,declining
+Creator_0701,29,trailer / review / official trailer,-0.0741,declining
+Creator_0702,5,song / songs / haryanvi,-0.1125,declining
+Creator_0703,5,song / songs / haryanvi,-0.1125,declining
+Creator_0707,31,challenge / shorts / hours,-0.2216,declining
+Creator_0708,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0710,33,sir / current / gaurav,0.2654,rising
+Creator_0711,11,shorts / village / comedy,0.0241,steady
+Creator_0712,14,gta / franklin / 000,0.3534,rising
+Creator_0713,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0717,5,song / songs / haryanvi,-0.1125,declining
+Creator_0718,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0719,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0721,33,sir / current / gaurav,0.2654,rising
+Creator_0722,18,vlog / vlogs / day,0.6317,rising
+Creator_0723,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0724,26,india / highlights / england,0.0088,steady
+Creator_0726,31,challenge / shorts / hours,-0.2216,declining
+Creator_0727,31,challenge / shorts / hours,-0.2216,declining
+Creator_0728,23,minecraft / himlands / smp,0.0051,steady
+Creator_0730,21,food / challenge / recipe,-0.0221,steady
+Creator_0731,21,food / challenge / recipe,-0.0221,steady
+Creator_0732,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0733,5,song / songs / haryanvi,-0.1125,declining
+Creator_0734,34,vlog / shorts,-0.0131,steady
+Creator_0736,4,piyush / mein / diya,-0.2619,declining
+Creator_0737,11,shorts / village / comedy,0.0241,steady
+Creator_0739,5,song / songs / haryanvi,-0.1125,declining
+Creator_0741,30,free / garena / garena free,0.4582,rising
+Creator_0742,26,india / highlights / england,0.0088,steady
+Creator_0743,33,sir / current / gaurav,0.2654,rising
+Creator_0744,31,challenge / shorts / hours,-0.2216,declining
+Creator_0745,33,sir / current / gaurav,0.2654,rising
+Creator_0746,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0747,5,song / songs / haryanvi,-0.1125,declining
+Creator_0748,33,sir / current / gaurav,0.2654,rising
+Creator_0749,5,song / songs / haryanvi,-0.1125,declining
+Creator_0752,11,shorts / village / comedy,0.0241,steady
+Creator_0753,29,trailer / review / official trailer,-0.0741,declining
+Creator_0754,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0755,31,challenge / shorts / hours,-0.2216,declining
+Creator_0756,7,serial / episode / bhagya,-0.005,steady
+Creator_0757,29,trailer / review / official trailer,-0.0741,declining
+Creator_0758,5,song / songs / haryanvi,-0.1125,declining
+Creator_0759,5,song / songs / haryanvi,-0.1125,declining
+Creator_0760,13,trailer / vlog / teaser,0.0253,steady
+Creator_0761,29,trailer / review / official trailer,-0.0741,declining
+Creator_0763,26,india / highlights / england,0.0088,steady
+Creator_0764,6,unboxing / iphone / pro,0.1128,rising
+Creator_0766,18,vlog / vlogs / day,0.6317,rising
+Creator_0767,13,trailer / vlog / teaser,0.0253,steady
+Creator_0768,13,trailer / vlog / teaser,0.0253,steady
+Creator_0770,7,serial / episode / bhagya,-0.005,steady
+Creator_0771,12,diwali / india / modi,0.1794,rising
+Creator_0772,29,trailer / review / official trailer,-0.0741,declining
+Creator_0773,23,minecraft / himlands / smp,0.0051,steady
+Creator_0774,29,trailer / review / official trailer,-0.0741,declining
+Creator_0775,12,diwali / india / modi,0.1794,rising
+Creator_0776,12,diwali / india / modi,0.1794,rising
+Creator_0777,17,hindi,-0.0472,steady
+Creator_0780,5,song / songs / haryanvi,-0.1125,declining
+Creator_0786,17,hindi,-0.0472,steady
+Creator_0787,5,song / songs / haryanvi,-0.1125,declining
+Creator_0788,13,trailer / vlog / teaser,0.0253,steady
+Creator_0790,6,unboxing / iphone / pro,0.1128,rising
+Creator_0791,5,song / songs / haryanvi,-0.1125,declining
+Creator_0792,29,trailer / review / official trailer,-0.0741,declining
+Creator_0793,17,hindi,-0.0472,steady
+Creator_0796,21,food / challenge / recipe,-0.0221,steady
+Creator_0797,5,song / songs / haryanvi,-0.1125,declining
+Creator_0798,7,serial / episode / bhagya,-0.005,steady
+Creator_0800,13,trailer / vlog / teaser,0.0253,steady
+Creator_0802,20,promo / dhee / etv,-0.4208,declining
+Creator_0803,13,trailer / vlog / teaser,0.0253,steady
+Creator_0804,5,song / songs / haryanvi,-0.1125,declining
+Creator_0805,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0806,11,shorts / village / comedy,0.0241,steady
+Creator_0807,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0810,21,food / challenge / recipe,-0.0221,steady
+Creator_0811,18,vlog / vlogs / day,0.6317,rising
+Creator_0812,6,unboxing / iphone / pro,0.1128,rising
+Creator_0813,5,song / songs / haryanvi,-0.1125,declining
+Creator_0814,33,sir / current / gaurav,0.2654,rising
+Creator_0815,19,boss / bigg / bigg boss,0.8,rising
+Creator_0818,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0819,11,shorts / village / comedy,0.0241,steady
+Creator_0820,31,challenge / shorts / hours,-0.2216,declining
+Creator_0821,12,diwali / india / modi,0.1794,rising
+Creator_0823,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0824,17,hindi,-0.0472,steady
+Creator_0825,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0826,31,challenge / shorts / hours,-0.2216,declining
+Creator_0827,17,hindi,-0.0472,steady
+Creator_0828,11,shorts / village / comedy,0.0241,steady
+Creator_0830,30,free / garena / garena free,0.4582,rising
+Creator_0832,9,highlights / match / roman,-0.3875,declining
+Creator_0833,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0837,29,trailer / review / official trailer,-0.0741,declining
+Creator_0838,5,song / songs / haryanvi,-0.1125,declining
+Creator_0839,7,serial / episode / bhagya,-0.005,steady
+Creator_0841,29,trailer / review / official trailer,-0.0741,declining
+Creator_0843,11,shorts / village / comedy,0.0241,steady
+Creator_0844,9,highlights / match / roman,-0.3875,declining
+Creator_0845,11,shorts / village / comedy,0.0241,steady
+Creator_0846,6,unboxing / iphone / pro,0.1128,rising
+Creator_0848,5,song / songs / haryanvi,-0.1125,declining
+Creator_0849,29,trailer / review / official trailer,-0.0741,declining
+Creator_0850,19,boss / bigg / bigg boss,0.8,rising
+Creator_0851,13,trailer / vlog / teaser,0.0253,steady
+Creator_0852,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0853,12,diwali / india / modi,0.1794,rising
+Creator_0854,17,hindi,-0.0472,steady
+Creator_0855,26,india / highlights / england,0.0088,steady
+Creator_0857,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0858,33,sir / current / gaurav,0.2654,rising
+Creator_0859,31,challenge / shorts / hours,-0.2216,declining
+Creator_0860,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0861,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0862,29,trailer / review / official trailer,-0.0741,declining
+Creator_0863,31,challenge / shorts / hours,-0.2216,declining
+Creator_0864,16,serial / tamil serial / ethirneechal,-0.1338,declining
+Creator_0865,7,serial / episode / bhagya,-0.005,steady
+Creator_0866,17,hindi,-0.0472,steady
+Creator_0867,13,trailer / vlog / teaser,0.0253,steady
+Creator_0868,5,song / songs / haryanvi,-0.1125,declining
+Creator_0869,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0870,11,shorts / village / comedy,0.0241,steady
+Creator_0871,33,sir / current / gaurav,0.2654,rising
+Creator_0874,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0875,30,free / garena / garena free,0.4582,rising
+Creator_0876,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0877,11,shorts / village / comedy,0.0241,steady
+Creator_0880,11,shorts / village / comedy,0.0241,steady
+Creator_0881,11,shorts / village / comedy,0.0241,steady
+Creator_0882,5,song / songs / haryanvi,-0.1125,declining
+Creator_0883,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0884,7,serial / episode / bhagya,-0.005,steady
+Creator_0887,7,serial / episode / bhagya,-0.005,steady
+Creator_0888,5,song / songs / haryanvi,-0.1125,declining
+Creator_0889,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0890,23,minecraft / himlands / smp,0.0051,steady
+Creator_0892,5,song / songs / haryanvi,-0.1125,declining
+Creator_0893,6,unboxing / iphone / pro,0.1128,rising
+Creator_0894,14,gta / franklin / 000,0.3534,rising
+Creator_0895,11,shorts / village / comedy,0.0241,steady
+Creator_0896,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0899,4,piyush / mein / diya,-0.2619,declining
+Creator_0900,29,trailer / review / official trailer,-0.0741,declining
+Creator_0901,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0902,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0903,4,piyush / mein / diya,-0.2619,declining
+Creator_0906,12,diwali / india / modi,0.1794,rising
+Creator_0907,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0908,11,shorts / village / comedy,0.0241,steady
+Creator_0909,12,diwali / india / modi,0.1794,rising
+Creator_0910,11,shorts / village / comedy,0.0241,steady
+Creator_0911,29,trailer / review / official trailer,-0.0741,declining
+Creator_0912,33,sir / current / gaurav,0.2654,rising
+Creator_0914,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0916,13,trailer / vlog / teaser,0.0253,steady
+Creator_0918,11,shorts / village / comedy,0.0241,steady
+Creator_0921,20,promo / dhee / etv,-0.4208,declining
+Creator_0922,5,song / songs / haryanvi,-0.1125,declining
+Creator_0923,23,minecraft / himlands / smp,0.0051,steady
+Creator_0924,5,song / songs / haryanvi,-0.1125,declining
+Creator_0925,17,hindi,-0.0472,steady
+Creator_0926,11,shorts / village / comedy,0.0241,steady
+Creator_0928,31,challenge / shorts / hours,-0.2216,declining
+Creator_0929,31,challenge / shorts / hours,-0.2216,declining
+Creator_0930,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0931,5,song / songs / haryanvi,-0.1125,declining
+Creator_0932,7,serial / episode / bhagya,-0.005,steady
+Creator_0933,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0934,8,episode / presented / eng,0.1308,rising
+Creator_0935,25,shorts / mashura / suhana,-0.1963,declining
+Creator_0937,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_0939,8,episode / presented / eng,0.1308,rising
+Creator_0940,17,hindi,-0.0472,steady
+Creator_0941,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_0943,13,trailer / vlog / teaser,0.0253,steady
+Creator_0944,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_0945,17,hindi,-0.0472,steady
+Creator_0946,5,song / songs / haryanvi,-0.1125,declining
+Creator_0948,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0949,5,song / songs / haryanvi,-0.1125,declining
+Creator_0952,17,hindi,-0.0472,steady
+Creator_0954,23,minecraft / himlands / smp,0.0051,steady
+Creator_0955,5,song / songs / haryanvi,-0.1125,declining
+Creator_0957,19,boss / bigg / bigg boss,0.8,rising
+Creator_0958,11,shorts / village / comedy,0.0241,steady
+Creator_0959,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0960,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0961,11,shorts / village / comedy,0.0241,steady
+Creator_0962,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0963,13,trailer / vlog / teaser,0.0253,steady
+Creator_0964,31,challenge / shorts / hours,-0.2216,declining
+Creator_0965,20,promo / dhee / etv,-0.4208,declining
+Creator_0966,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0968,11,shorts / village / comedy,0.0241,steady
+Creator_0970,34,vlog / shorts,-0.0131,steady
+Creator_0972,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0973,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0975,5,song / songs / haryanvi,-0.1125,declining
+Creator_0976,34,vlog / shorts,-0.0131,steady
+Creator_0978,31,challenge / shorts / hours,-0.2216,declining
+Creator_0979,22,wedding / birthday / marriage,-0.2485,declining
+Creator_0980,26,india / highlights / england,0.0088,steady
+Creator_0981,11,shorts / village / comedy,0.0241,steady
+Creator_0982,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0983,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_0985,31,challenge / shorts / hours,-0.2216,declining
+Creator_0986,34,vlog / shorts,-0.0131,steady
+Creator_0988,29,trailer / review / official trailer,-0.0741,declining
+Creator_0989,12,diwali / india / modi,0.1794,rising
+Creator_0991,9,highlights / match / roman,-0.3875,declining
+Creator_0994,29,trailer / review / official trailer,-0.0741,declining
+Creator_0995,7,serial / episode / bhagya,-0.005,steady
+Creator_0997,1,comedy / stand / stand comedy,0.0505,rising
+Creator_0999,14,gta / franklin / 000,0.3534,rising
+Creator_1000,2,taarak / mehta ka / ka ooltah,-0.0517,declining
+Creator_1001,11,shorts / village / comedy,0.0241,steady
+Creator_1003,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1004,29,trailer / review / official trailer,-0.0741,declining
+Creator_1006,11,shorts / village / comedy,0.0241,steady
+Creator_1010,33,sir / current / gaurav,0.2654,rising
+Creator_1012,34,vlog / shorts,-0.0131,steady
+Creator_1013,31,challenge / shorts / hours,-0.2216,declining
+Creator_1015,29,trailer / review / official trailer,-0.0741,declining
+Creator_1019,17,hindi,-0.0472,steady
+Creator_1020,11,shorts / village / comedy,0.0241,steady
+Creator_1021,7,serial / episode / bhagya,-0.005,steady
+Creator_1022,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1023,13,trailer / vlog / teaser,0.0253,steady
+Creator_1024,18,vlog / vlogs / day,0.6317,rising
+Creator_1027,5,song / songs / haryanvi,-0.1125,declining
+Creator_1028,5,song / songs / haryanvi,-0.1125,declining
+Creator_1029,29,trailer / review / official trailer,-0.0741,declining
+Creator_1030,31,challenge / shorts / hours,-0.2216,declining
+Creator_1033,29,trailer / review / official trailer,-0.0741,declining
+Creator_1034,6,unboxing / iphone / pro,0.1128,rising
+Creator_1035,7,serial / episode / bhagya,-0.005,steady
+Creator_1036,5,song / songs / haryanvi,-0.1125,declining
+Creator_1038,5,song / songs / haryanvi,-0.1125,declining
+Creator_1039,11,shorts / village / comedy,0.0241,steady
+Creator_1040,6,unboxing / iphone / pro,0.1128,rising
+Creator_1041,11,shorts / village / comedy,0.0241,steady
+Creator_1042,13,trailer / vlog / teaser,0.0253,steady
+Creator_1043,11,shorts / village / comedy,0.0241,steady
+Creator_1045,12,diwali / india / modi,0.1794,rising
+Creator_1046,21,food / challenge / recipe,-0.0221,steady
+Creator_1047,33,sir / current / gaurav,0.2654,rising
+Creator_1050,30,free / garena / garena free,0.4582,rising
+Creator_1052,5,song / songs / haryanvi,-0.1125,declining
+Creator_1053,29,trailer / review / official trailer,-0.0741,declining
+Creator_1054,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1056,6,unboxing / iphone / pro,0.1128,rising
+Creator_1058,34,vlog / shorts,-0.0131,steady
+Creator_1060,11,shorts / village / comedy,0.0241,steady
+Creator_1061,33,sir / current / gaurav,0.2654,rising
+Creator_1062,7,serial / episode / bhagya,-0.005,steady
+Creator_1064,17,hindi,-0.0472,steady
+Creator_1065,5,song / songs / haryanvi,-0.1125,declining
+Creator_1067,7,serial / episode / bhagya,-0.005,steady
+Creator_1068,5,song / songs / haryanvi,-0.1125,declining
+Creator_1069,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1070,17,hindi,-0.0472,steady
+Creator_1071,17,hindi,-0.0472,steady
+Creator_1072,7,serial / episode / bhagya,-0.005,steady
+Creator_1073,18,vlog / vlogs / day,0.6317,rising
+Creator_1074,12,diwali / india / modi,0.1794,rising
+Creator_1075,33,sir / current / gaurav,0.2654,rising
+Creator_1076,29,trailer / review / official trailer,-0.0741,declining
+Creator_1077,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1078,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1079,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1080,29,trailer / review / official trailer,-0.0741,declining
+Creator_1081,29,trailer / review / official trailer,-0.0741,declining
+Creator_1084,31,challenge / shorts / hours,-0.2216,declining
+Creator_1086,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1087,11,shorts / village / comedy,0.0241,steady
+Creator_1089,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1090,13,trailer / vlog / teaser,0.0253,steady
+Creator_1092,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1093,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1094,20,promo / dhee / etv,-0.4208,declining
+Creator_1095,34,vlog / shorts,-0.0131,steady
+Creator_1096,7,serial / episode / bhagya,-0.005,steady
+Creator_1097,21,food / challenge / recipe,-0.0221,steady
+Creator_1098,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1099,31,challenge / shorts / hours,-0.2216,declining
+Creator_1100,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1101,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1104,11,shorts / village / comedy,0.0241,steady
+Creator_1106,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1109,11,shorts / village / comedy,0.0241,steady
+Creator_1110,5,song / songs / haryanvi,-0.1125,declining
+Creator_1111,5,song / songs / haryanvi,-0.1125,declining
+Creator_1112,7,serial / episode / bhagya,-0.005,steady
+Creator_1113,18,vlog / vlogs / day,0.6317,rising
+Creator_1114,33,sir / current / gaurav,0.2654,rising
+Creator_1118,18,vlog / vlogs / day,0.6317,rising
+Creator_1119,7,serial / episode / bhagya,-0.005,steady
+Creator_1120,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1121,30,free / garena / garena free,0.4582,rising
+Creator_1123,12,diwali / india / modi,0.1794,rising
+Creator_1125,5,song / songs / haryanvi,-0.1125,declining
+Creator_1127,23,minecraft / himlands / smp,0.0051,steady
+Creator_1129,29,trailer / review / official trailer,-0.0741,declining
+Creator_1131,33,sir / current / gaurav,0.2654,rising
+Creator_1133,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_1135,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1136,20,promo / dhee / etv,-0.4208,declining
+Creator_1137,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1139,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1140,5,song / songs / haryanvi,-0.1125,declining
+Creator_1141,13,trailer / vlog / teaser,0.0253,steady
+Creator_1142,6,unboxing / iphone / pro,0.1128,rising
+Creator_1143,31,challenge / shorts / hours,-0.2216,declining
+Creator_1144,9,highlights / match / roman,-0.3875,declining
+Creator_1150,7,serial / episode / bhagya,-0.005,steady
+Creator_1151,21,food / challenge / recipe,-0.0221,steady
+Creator_1152,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1154,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1155,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1159,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1160,29,trailer / review / official trailer,-0.0741,declining
+Creator_1161,5,song / songs / haryanvi,-0.1125,declining
+Creator_1165,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1166,32,recap / episode / coming,0.8,rising
+Creator_1168,17,hindi,-0.0472,steady
+Creator_1170,13,trailer / vlog / teaser,0.0253,steady
+Creator_1171,34,vlog / shorts,-0.0131,steady
+Creator_1172,17,hindi,-0.0472,steady
+Creator_1173,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1174,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1175,26,india / highlights / england,0.0088,steady
+Creator_1177,29,trailer / review / official trailer,-0.0741,declining
+Creator_1178,20,promo / dhee / etv,-0.4208,declining
+Creator_1179,27,radhakrishn / raasleela / radhakrishn raasleela,-0.0131,steady
+Creator_1180,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1181,29,trailer / review / official trailer,-0.0741,declining
+Creator_1186,17,hindi,-0.0472,steady
+Creator_1188,11,shorts / village / comedy,0.0241,steady
+Creator_1189,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1190,11,shorts / village / comedy,0.0241,steady
+Creator_1191,9,highlights / match / roman,-0.3875,declining
+Creator_1192,5,song / songs / haryanvi,-0.1125,declining
+Creator_1194,26,india / highlights / england,0.0088,steady
+Creator_1195,7,serial / episode / bhagya,-0.005,steady
+Creator_1196,21,food / challenge / recipe,-0.0221,steady
+Creator_1197,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1198,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1199,5,song / songs / haryanvi,-0.1125,declining
+Creator_1200,5,song / songs / haryanvi,-0.1125,declining
+Creator_1201,34,vlog / shorts,-0.0131,steady
+Creator_1202,29,trailer / review / official trailer,-0.0741,declining
+Creator_1203,18,vlog / vlogs / day,0.6317,rising
+Creator_1205,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1206,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1208,30,free / garena / garena free,0.4582,rising
+Creator_1211,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1212,11,shorts / village / comedy,0.0241,steady
+Creator_1213,11,shorts / village / comedy,0.0241,steady
+Creator_1215,19,boss / bigg / bigg boss,0.8,rising
+Creator_1217,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1218,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1219,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1220,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1224,5,song / songs / haryanvi,-0.1125,declining
+Creator_1226,29,trailer / review / official trailer,-0.0741,declining
+Creator_1227,14,gta / franklin / 000,0.3534,rising
+Creator_1230,31,challenge / shorts / hours,-0.2216,declining
+Creator_1234,33,sir / current / gaurav,0.2654,rising
+Creator_1235,5,song / songs / haryanvi,-0.1125,declining
+Creator_1236,7,serial / episode / bhagya,-0.005,steady
+Creator_1237,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1238,17,hindi,-0.0472,steady
+Creator_1242,29,trailer / review / official trailer,-0.0741,declining
+Creator_1243,11,shorts / village / comedy,0.0241,steady
+Creator_1244,5,song / songs / haryanvi,-0.1125,declining
+Creator_1245,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1246,6,unboxing / iphone / pro,0.1128,rising
+Creator_1248,29,trailer / review / official trailer,-0.0741,declining
+Creator_1251,34,vlog / shorts,-0.0131,steady
+Creator_1252,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1254,29,trailer / review / official trailer,-0.0741,declining
+Creator_1255,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1256,29,trailer / review / official trailer,-0.0741,declining
+Creator_1259,34,vlog / shorts,-0.0131,steady
+Creator_1260,11,shorts / village / comedy,0.0241,steady
+Creator_1261,13,trailer / vlog / teaser,0.0253,steady
+Creator_1262,11,shorts / village / comedy,0.0241,steady
+Creator_1265,5,song / songs / haryanvi,-0.1125,declining
+Creator_1267,29,trailer / review / official trailer,-0.0741,declining
+Creator_1269,31,challenge / shorts / hours,-0.2216,declining
+Creator_1271,17,hindi,-0.0472,steady
+Creator_1272,33,sir / current / gaurav,0.2654,rising
+Creator_1273,12,diwali / india / modi,0.1794,rising
+Creator_1274,29,trailer / review / official trailer,-0.0741,declining
+Creator_1275,13,trailer / vlog / teaser,0.0253,steady
+Creator_1277,14,gta / franklin / 000,0.3534,rising
+Creator_1278,13,trailer / vlog / teaser,0.0253,steady
+Creator_1279,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1280,13,trailer / vlog / teaser,0.0253,steady
+Creator_1281,13,trailer / vlog / teaser,0.0253,steady
+Creator_1283,12,diwali / india / modi,0.1794,rising
+Creator_1285,17,hindi,-0.0472,steady
+Creator_1286,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1288,11,shorts / village / comedy,0.0241,steady
+Creator_1289,29,trailer / review / official trailer,-0.0741,declining
+Creator_1290,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1291,14,gta / franklin / 000,0.3534,rising
+Creator_1293,5,song / songs / haryanvi,-0.1125,declining
+Creator_1295,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1296,5,song / songs / haryanvi,-0.1125,declining
+Creator_1298,11,shorts / village / comedy,0.0241,steady
+Creator_1300,23,minecraft / himlands / smp,0.0051,steady
+Creator_1301,31,challenge / shorts / hours,-0.2216,declining
+Creator_1302,17,hindi,-0.0472,steady
+Creator_1303,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1304,9,highlights / match / roman,-0.3875,declining
+Creator_1306,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1307,6,unboxing / iphone / pro,0.1128,rising
+Creator_1308,5,song / songs / haryanvi,-0.1125,declining
+Creator_1309,17,hindi,-0.0472,steady
+Creator_1311,11,shorts / village / comedy,0.0241,steady
+Creator_1312,11,shorts / village / comedy,0.0241,steady
+Creator_1314,5,song / songs / haryanvi,-0.1125,declining
+Creator_1316,33,sir / current / gaurav,0.2654,rising
+Creator_1318,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1319,11,shorts / village / comedy,0.0241,steady
+Creator_1322,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_1323,17,hindi,-0.0472,steady
+Creator_1325,23,minecraft / himlands / smp,0.0051,steady
+Creator_1326,7,serial / episode / bhagya,-0.005,steady
+Creator_1327,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1328,13,trailer / vlog / teaser,0.0253,steady
+Creator_1329,20,promo / dhee / etv,-0.4208,declining
+Creator_1330,5,song / songs / haryanvi,-0.1125,declining
+Creator_1331,5,song / songs / haryanvi,-0.1125,declining
+Creator_1333,5,song / songs / haryanvi,-0.1125,declining
+Creator_1334,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1335,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_1336,6,unboxing / iphone / pro,0.1128,rising
+Creator_1337,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1339,5,song / songs / haryanvi,-0.1125,declining
+Creator_1340,13,trailer / vlog / teaser,0.0253,steady
+Creator_1341,29,trailer / review / official trailer,-0.0741,declining
+Creator_1342,12,diwali / india / modi,0.1794,rising
+Creator_1343,6,unboxing / iphone / pro,0.1128,rising
+Creator_1345,29,trailer / review / official trailer,-0.0741,declining
+Creator_1346,9,highlights / match / roman,-0.3875,declining
+Creator_1347,29,trailer / review / official trailer,-0.0741,declining
+Creator_1348,17,hindi,-0.0472,steady
+Creator_1349,6,unboxing / iphone / pro,0.1128,rising
+Creator_1351,17,hindi,-0.0472,steady
+Creator_1352,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1353,9,highlights / match / roman,-0.3875,declining
+Creator_1354,13,trailer / vlog / teaser,0.0253,steady
+Creator_1355,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1357,30,free / garena / garena free,0.4582,rising
+Creator_1358,18,vlog / vlogs / day,0.6317,rising
+Creator_1360,33,sir / current / gaurav,0.2654,rising
+Creator_1361,13,trailer / vlog / teaser,0.0253,steady
+Creator_1362,29,trailer / review / official trailer,-0.0741,declining
+Creator_1363,34,vlog / shorts,-0.0131,steady
+Creator_1365,5,song / songs / haryanvi,-0.1125,declining
+Creator_1367,18,vlog / vlogs / day,0.6317,rising
+Creator_1368,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1369,18,vlog / vlogs / day,0.6317,rising
+Creator_1370,30,free / garena / garena free,0.4582,rising
+Creator_1372,34,vlog / shorts,-0.0131,steady
+Creator_1373,7,serial / episode / bhagya,-0.005,steady
+Creator_1374,26,india / highlights / england,0.0088,steady
+Creator_1375,7,serial / episode / bhagya,-0.005,steady
+Creator_1376,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1378,29,trailer / review / official trailer,-0.0741,declining
+Creator_1379,29,trailer / review / official trailer,-0.0741,declining
+Creator_1381,5,song / songs / haryanvi,-0.1125,declining
+Creator_1384,29,trailer / review / official trailer,-0.0741,declining
+Creator_1385,5,song / songs / haryanvi,-0.1125,declining
+Creator_1387,26,india / highlights / england,0.0088,steady
+Creator_1388,17,hindi,-0.0472,steady
+Creator_1390,11,shorts / village / comedy,0.0241,steady
+Creator_1391,13,trailer / vlog / teaser,0.0253,steady
+Creator_1392,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1393,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1394,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1395,30,free / garena / garena free,0.4582,rising
+Creator_1397,29,trailer / review / official trailer,-0.0741,declining
+Creator_1398,30,free / garena / garena free,0.4582,rising
+Creator_1399,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1401,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1402,13,trailer / vlog / teaser,0.0253,steady
+Creator_1404,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1406,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1407,33,sir / current / gaurav,0.2654,rising
+Creator_1408,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1409,29,trailer / review / official trailer,-0.0741,declining
+Creator_1411,5,song / songs / haryanvi,-0.1125,declining
+Creator_1412,33,sir / current / gaurav,0.2654,rising
+Creator_1413,5,song / songs / haryanvi,-0.1125,declining
+Creator_1414,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1416,5,song / songs / haryanvi,-0.1125,declining
+Creator_1417,33,sir / current / gaurav,0.2654,rising
+Creator_1418,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1419,29,trailer / review / official trailer,-0.0741,declining
+Creator_1420,29,trailer / review / official trailer,-0.0741,declining
+Creator_1424,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1425,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1426,17,hindi,-0.0472,steady
+Creator_1427,7,serial / episode / bhagya,-0.005,steady
+Creator_1428,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1429,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1432,33,sir / current / gaurav,0.2654,rising
+Creator_1433,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1434,13,trailer / vlog / teaser,0.0253,steady
+Creator_1435,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1436,30,free / garena / garena free,0.4582,rising
+Creator_1437,33,sir / current / gaurav,0.2654,rising
+Creator_1440,21,food / challenge / recipe,-0.0221,steady
+Creator_1441,11,shorts / village / comedy,0.0241,steady
+Creator_1442,13,trailer / vlog / teaser,0.0253,steady
+Creator_1443,17,hindi,-0.0472,steady
+Creator_1444,11,shorts / village / comedy,0.0241,steady
+Creator_1445,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1446,30,free / garena / garena free,0.4582,rising
+Creator_1447,29,trailer / review / official trailer,-0.0741,declining
+Creator_1448,14,gta / franklin / 000,0.3534,rising
+Creator_1449,7,serial / episode / bhagya,-0.005,steady
+Creator_1450,18,vlog / vlogs / day,0.6317,rising
+Creator_1451,17,hindi,-0.0472,steady
+Creator_1454,12,diwali / india / modi,0.1794,rising
+Creator_1455,5,song / songs / haryanvi,-0.1125,declining
+Creator_1456,30,free / garena / garena free,0.4582,rising
+Creator_1457,21,food / challenge / recipe,-0.0221,steady
+Creator_1461,17,hindi,-0.0472,steady
+Creator_1462,21,food / challenge / recipe,-0.0221,steady
+Creator_1463,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1464,11,shorts / village / comedy,0.0241,steady
+Creator_1465,18,vlog / vlogs / day,0.6317,rising
+Creator_1467,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1468,31,challenge / shorts / hours,-0.2216,declining
+Creator_1469,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1470,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1471,17,hindi,-0.0472,steady
+Creator_1472,11,shorts / village / comedy,0.0241,steady
+Creator_1473,33,sir / current / gaurav,0.2654,rising
+Creator_1474,29,trailer / review / official trailer,-0.0741,declining
+Creator_1475,7,serial / episode / bhagya,-0.005,steady
+Creator_1476,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1477,31,challenge / shorts / hours,-0.2216,declining
+Creator_1478,19,boss / bigg / bigg boss,0.8,rising
+Creator_1479,14,gta / franklin / 000,0.3534,rising
+Creator_1481,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1482,23,minecraft / himlands / smp,0.0051,steady
+Creator_1483,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1484,11,shorts / village / comedy,0.0241,steady
+Creator_1485,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1486,11,shorts / village / comedy,0.0241,steady
+Creator_1488,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1489,29,trailer / review / official trailer,-0.0741,declining
+Creator_1490,26,india / highlights / england,0.0088,steady
+Creator_1492,29,trailer / review / official trailer,-0.0741,declining
+Creator_1493,17,hindi,-0.0472,steady
+Creator_1495,17,hindi,-0.0472,steady
+Creator_1496,17,hindi,-0.0472,steady
+Creator_1497,6,unboxing / iphone / pro,0.1128,rising
+Creator_1499,7,serial / episode / bhagya,-0.005,steady
+Creator_1500,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1501,20,promo / dhee / etv,-0.4208,declining
+Creator_1502,29,trailer / review / official trailer,-0.0741,declining
+Creator_1503,5,song / songs / haryanvi,-0.1125,declining
+Creator_1505,29,trailer / review / official trailer,-0.0741,declining
+Creator_1506,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1507,17,hindi,-0.0472,steady
+Creator_1508,5,song / songs / haryanvi,-0.1125,declining
+Creator_1509,7,serial / episode / bhagya,-0.005,steady
+Creator_1510,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1511,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1512,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1513,9,highlights / match / roman,-0.3875,declining
+Creator_1514,30,free / garena / garena free,0.4582,rising
+Creator_1515,5,song / songs / haryanvi,-0.1125,declining
+Creator_1517,7,serial / episode / bhagya,-0.005,steady
+Creator_1518,31,challenge / shorts / hours,-0.2216,declining
+Creator_1519,23,minecraft / himlands / smp,0.0051,steady
+Creator_1520,17,hindi,-0.0472,steady
+Creator_1521,18,vlog / vlogs / day,0.6317,rising
+Creator_1522,3,promo / 2021 promo / 2023 promo,0.3767,rising
+Creator_1523,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1524,7,serial / episode / bhagya,-0.005,steady
+Creator_1525,11,shorts / village / comedy,0.0241,steady
+Creator_1526,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1527,17,hindi,-0.0472,steady
+Creator_1529,17,hindi,-0.0472,steady
+Creator_1530,9,highlights / match / roman,-0.3875,declining
+Creator_1531,17,hindi,-0.0472,steady
+Creator_1533,13,trailer / vlog / teaser,0.0253,steady
+Creator_1535,6,unboxing / iphone / pro,0.1128,rising
+Creator_1537,18,vlog / vlogs / day,0.6317,rising
+Creator_1538,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1540,13,trailer / vlog / teaser,0.0253,steady
+Creator_1541,13,trailer / vlog / teaser,0.0253,steady
+Creator_1542,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_1543,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1544,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1546,5,song / songs / haryanvi,-0.1125,declining
+Creator_1548,7,serial / episode / bhagya,-0.005,steady
+Creator_1549,13,trailer / vlog / teaser,0.0253,steady
+Creator_1550,13,trailer / vlog / teaser,0.0253,steady
+Creator_1551,5,song / songs / haryanvi,-0.1125,declining
+Creator_1554,2,taarak / mehta ka / ka ooltah,-0.0517,declining
+Creator_1555,6,unboxing / iphone / pro,0.1128,rising
+Creator_1556,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1559,13,trailer / vlog / teaser,0.0253,steady
+Creator_1560,30,free / garena / garena free,0.4582,rising
+Creator_1561,12,diwali / india / modi,0.1794,rising
+Creator_1562,11,shorts / village / comedy,0.0241,steady
+Creator_1563,23,minecraft / himlands / smp,0.0051,steady
+Creator_1565,29,trailer / review / official trailer,-0.0741,declining
+Creator_1566,18,vlog / vlogs / day,0.6317,rising
+Creator_1567,33,sir / current / gaurav,0.2654,rising
+Creator_1569,34,vlog / shorts,-0.0131,steady
+Creator_1570,29,trailer / review / official trailer,-0.0741,declining
+Creator_1571,26,india / highlights / england,0.0088,steady
+Creator_1572,7,serial / episode / bhagya,-0.005,steady
+Creator_1573,33,sir / current / gaurav,0.2654,rising
+Creator_1574,12,diwali / india / modi,0.1794,rising
+Creator_1575,33,sir / current / gaurav,0.2654,rising
+Creator_1576,31,challenge / shorts / hours,-0.2216,declining
+Creator_1577,5,song / songs / haryanvi,-0.1125,declining
+Creator_1578,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1579,2,taarak / mehta ka / ka ooltah,-0.0517,declining
+Creator_1580,26,india / highlights / england,0.0088,steady
+Creator_1582,17,hindi,-0.0472,steady
+Creator_1583,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1585,18,vlog / vlogs / day,0.6317,rising
+Creator_1586,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1587,29,trailer / review / official trailer,-0.0741,declining
+Creator_1588,30,free / garena / garena free,0.4582,rising
+Creator_1589,7,serial / episode / bhagya,-0.005,steady
+Creator_1590,26,india / highlights / england,0.0088,steady
+Creator_1592,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1593,13,trailer / vlog / teaser,0.0253,steady
+Creator_1594,5,song / songs / haryanvi,-0.1125,declining
+Creator_1595,31,challenge / shorts / hours,-0.2216,declining
+Creator_1596,5,song / songs / haryanvi,-0.1125,declining
+Creator_1598,26,india / highlights / england,0.0088,steady
+Creator_1599,29,trailer / review / official trailer,-0.0741,declining
+Creator_1600,7,serial / episode / bhagya,-0.005,steady
+Creator_1602,30,free / garena / garena free,0.4582,rising
+Creator_1603,5,song / songs / haryanvi,-0.1125,declining
+Creator_1605,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1606,21,food / challenge / recipe,-0.0221,steady
+Creator_1607,34,vlog / shorts,-0.0131,steady
+Creator_1608,13,trailer / vlog / teaser,0.0253,steady
+Creator_1609,17,hindi,-0.0472,steady
+Creator_1610,5,song / songs / haryanvi,-0.1125,declining
+Creator_1612,32,recap / episode / coming,0.8,rising
+Creator_1613,17,hindi,-0.0472,steady
+Creator_1617,11,shorts / village / comedy,0.0241,steady
+Creator_1625,9,highlights / match / roman,-0.3875,declining
+Creator_1627,33,sir / current / gaurav,0.2654,rising
+Creator_1628,29,trailer / review / official trailer,-0.0741,declining
+Creator_1630,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1631,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1633,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1634,33,sir / current / gaurav,0.2654,rising
+Creator_1635,11,shorts / village / comedy,0.0241,steady
+Creator_1636,5,song / songs / haryanvi,-0.1125,declining
+Creator_1640,33,sir / current / gaurav,0.2654,rising
+Creator_1643,20,promo / dhee / etv,-0.4208,declining
+Creator_1644,0,jabardasth / extra jabardasth / extra,-0.6,declining
+Creator_1645,13,trailer / vlog / teaser,0.0253,steady
+Creator_1648,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1649,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1650,29,trailer / review / official trailer,-0.0741,declining
+Creator_1651,5,song / songs / haryanvi,-0.1125,declining
+Creator_1653,11,shorts / village / comedy,0.0241,steady
+Creator_1655,5,song / songs / haryanvi,-0.1125,declining
+Creator_1656,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1658,12,diwali / india / modi,0.1794,rising
+Creator_1659,11,shorts / village / comedy,0.0241,steady
+Creator_1660,17,hindi,-0.0472,steady
+Creator_1662,29,trailer / review / official trailer,-0.0741,declining
+Creator_1664,17,hindi,-0.0472,steady
+Creator_1665,29,trailer / review / official trailer,-0.0741,declining
+Creator_1666,29,trailer / review / official trailer,-0.0741,declining
+Creator_1669,13,trailer / vlog / teaser,0.0253,steady
+Creator_1670,23,minecraft / himlands / smp,0.0051,steady
+Creator_1671,2,taarak / mehta ka / ka ooltah,-0.0517,declining
+Creator_1672,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1676,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1678,5,song / songs / haryanvi,-0.1125,declining
+Creator_1679,30,free / garena / garena free,0.4582,rising
+Creator_1680,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_1681,19,boss / bigg / bigg boss,0.8,rising
+Creator_1682,17,hindi,-0.0472,steady
+Creator_1685,29,trailer / review / official trailer,-0.0741,declining
+Creator_1686,30,free / garena / garena free,0.4582,rising
+Creator_1687,31,challenge / shorts / hours,-0.2216,declining
+Creator_1690,11,shorts / village / comedy,0.0241,steady
+Creator_1691,5,song / songs / haryanvi,-0.1125,declining
+Creator_1694,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1696,18,vlog / vlogs / day,0.6317,rising
+Creator_1700,23,minecraft / himlands / smp,0.0051,steady
+Creator_1701,6,unboxing / iphone / pro,0.1128,rising
+Creator_1702,17,hindi,-0.0472,steady
+Creator_1705,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1706,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1707,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_1708,11,shorts / village / comedy,0.0241,steady
+Creator_1710,17,hindi,-0.0472,steady
+Creator_1712,30,free / garena / garena free,0.4582,rising
+Creator_1713,21,food / challenge / recipe,-0.0221,steady
+Creator_1717,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1718,3,promo / 2021 promo / 2023 promo,0.3767,rising
+Creator_1720,21,food / challenge / recipe,-0.0221,steady
+Creator_1722,20,promo / dhee / etv,-0.4208,declining
+Creator_1723,17,hindi,-0.0472,steady
+Creator_1724,18,vlog / vlogs / day,0.6317,rising
+Creator_1726,30,free / garena / garena free,0.4582,rising
+Creator_1727,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1728,5,song / songs / haryanvi,-0.1125,declining
+Creator_1729,7,serial / episode / bhagya,-0.005,steady
+Creator_1730,6,unboxing / iphone / pro,0.1128,rising
+Creator_1731,6,unboxing / iphone / pro,0.1128,rising
+Creator_1732,5,song / songs / haryanvi,-0.1125,declining
+Creator_1736,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1737,17,hindi,-0.0472,steady
+Creator_1738,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1741,31,challenge / shorts / hours,-0.2216,declining
+Creator_1745,29,trailer / review / official trailer,-0.0741,declining
+Creator_1746,21,food / challenge / recipe,-0.0221,steady
+Creator_1747,13,trailer / vlog / teaser,0.0253,steady
+Creator_1748,7,serial / episode / bhagya,-0.005,steady
+Creator_1750,5,song / songs / haryanvi,-0.1125,declining
+Creator_1752,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1753,17,hindi,-0.0472,steady
+Creator_1755,6,unboxing / iphone / pro,0.1128,rising
+Creator_1756,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1757,17,hindi,-0.0472,steady
+Creator_1759,20,promo / dhee / etv,-0.4208,declining
+Creator_1760,17,hindi,-0.0472,steady
+Creator_1761,12,diwali / india / modi,0.1794,rising
+Creator_1762,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1763,11,shorts / village / comedy,0.0241,steady
+Creator_1764,18,vlog / vlogs / day,0.6317,rising
+Creator_1765,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1766,17,hindi,-0.0472,steady
+Creator_1767,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1768,29,trailer / review / official trailer,-0.0741,declining
+Creator_1769,21,food / challenge / recipe,-0.0221,steady
+Creator_1770,29,trailer / review / official trailer,-0.0741,declining
+Creator_1772,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1773,33,sir / current / gaurav,0.2654,rising
+Creator_1775,5,song / songs / haryanvi,-0.1125,declining
+Creator_1776,7,serial / episode / bhagya,-0.005,steady
+Creator_1779,21,food / challenge / recipe,-0.0221,steady
+Creator_1781,18,vlog / vlogs / day,0.6317,rising
+Creator_1782,5,song / songs / haryanvi,-0.1125,declining
+Creator_1784,26,india / highlights / england,0.0088,steady
+Creator_1785,26,india / highlights / england,0.0088,steady
+Creator_1786,30,free / garena / garena free,0.4582,rising
+Creator_1787,19,boss / bigg / bigg boss,0.8,rising
+Creator_1788,29,trailer / review / official trailer,-0.0741,declining
+Creator_1789,31,challenge / shorts / hours,-0.2216,declining
+Creator_1790,6,unboxing / iphone / pro,0.1128,rising
+Creator_1791,11,shorts / village / comedy,0.0241,steady
+Creator_1792,29,trailer / review / official trailer,-0.0741,declining
+Creator_1793,7,serial / episode / bhagya,-0.005,steady
+Creator_1795,29,trailer / review / official trailer,-0.0741,declining
+Creator_1797,31,challenge / shorts / hours,-0.2216,declining
+Creator_1798,26,india / highlights / england,0.0088,steady
+Creator_1800,21,food / challenge / recipe,-0.0221,steady
+Creator_1801,5,song / songs / haryanvi,-0.1125,declining
+Creator_1802,21,food / challenge / recipe,-0.0221,steady
+Creator_1804,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_1805,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1807,18,vlog / vlogs / day,0.6317,rising
+Creator_1808,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1809,5,song / songs / haryanvi,-0.1125,declining
+Creator_1810,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1811,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1812,5,song / songs / haryanvi,-0.1125,declining
+Creator_1814,17,hindi,-0.0472,steady
+Creator_1816,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1819,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1821,6,unboxing / iphone / pro,0.1128,rising
+Creator_1822,6,unboxing / iphone / pro,0.1128,rising
+Creator_1823,29,trailer / review / official trailer,-0.0741,declining
+Creator_1824,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1825,6,unboxing / iphone / pro,0.1128,rising
+Creator_1826,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1827,17,hindi,-0.0472,steady
+Creator_1828,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1829,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1830,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1832,34,vlog / shorts,-0.0131,steady
+Creator_1833,12,diwali / india / modi,0.1794,rising
+Creator_1836,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1838,5,song / songs / haryanvi,-0.1125,declining
+Creator_1839,21,food / challenge / recipe,-0.0221,steady
+Creator_1840,5,song / songs / haryanvi,-0.1125,declining
+Creator_1841,23,minecraft / himlands / smp,0.0051,steady
+Creator_1842,18,vlog / vlogs / day,0.6317,rising
+Creator_1843,23,minecraft / himlands / smp,0.0051,steady
+Creator_1844,0,jabardasth / extra jabardasth / extra,-0.6,declining
+Creator_1845,29,trailer / review / official trailer,-0.0741,declining
+Creator_1846,29,trailer / review / official trailer,-0.0741,declining
+Creator_1848,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_1849,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1850,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1852,7,serial / episode / bhagya,-0.005,steady
+Creator_1853,30,free / garena / garena free,0.4582,rising
+Creator_1854,7,serial / episode / bhagya,-0.005,steady
+Creator_1855,9,highlights / match / roman,-0.3875,declining
+Creator_1856,9,highlights / match / roman,-0.3875,declining
+Creator_1858,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_1861,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1863,5,song / songs / haryanvi,-0.1125,declining
+Creator_1865,29,trailer / review / official trailer,-0.0741,declining
+Creator_1866,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1868,13,trailer / vlog / teaser,0.0253,steady
+Creator_1869,29,trailer / review / official trailer,-0.0741,declining
+Creator_1874,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_1875,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1876,4,piyush / mein / diya,-0.2619,declining
+Creator_1877,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1879,18,vlog / vlogs / day,0.6317,rising
+Creator_1882,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1883,13,trailer / vlog / teaser,0.0253,steady
+Creator_1884,12,diwali / india / modi,0.1794,rising
+Creator_1885,21,food / challenge / recipe,-0.0221,steady
+Creator_1886,30,free / garena / garena free,0.4582,rising
+Creator_1887,12,diwali / india / modi,0.1794,rising
+Creator_1890,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1891,5,song / songs / haryanvi,-0.1125,declining
+Creator_1892,34,vlog / shorts,-0.0131,steady
+Creator_1893,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1894,26,india / highlights / england,0.0088,steady
+Creator_1897,7,serial / episode / bhagya,-0.005,steady
+Creator_1900,21,food / challenge / recipe,-0.0221,steady
+Creator_1903,21,food / challenge / recipe,-0.0221,steady
+Creator_1904,21,food / challenge / recipe,-0.0221,steady
+Creator_1906,11,shorts / village / comedy,0.0241,steady
+Creator_1907,33,sir / current / gaurav,0.2654,rising
+Creator_1908,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1909,30,free / garena / garena free,0.4582,rising
+Creator_1910,6,unboxing / iphone / pro,0.1128,rising
+Creator_1911,5,song / songs / haryanvi,-0.1125,declining
+Creator_1912,5,song / songs / haryanvi,-0.1125,declining
+Creator_1913,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1914,26,india / highlights / england,0.0088,steady
+Creator_1915,13,trailer / vlog / teaser,0.0253,steady
+Creator_1917,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1918,5,song / songs / haryanvi,-0.1125,declining
+Creator_1919,7,serial / episode / bhagya,-0.005,steady
+Creator_1921,30,free / garena / garena free,0.4582,rising
+Creator_1922,20,promo / dhee / etv,-0.4208,declining
+Creator_1923,21,food / challenge / recipe,-0.0221,steady
+Creator_1924,29,trailer / review / official trailer,-0.0741,declining
+Creator_1925,29,trailer / review / official trailer,-0.0741,declining
+Creator_1933,4,piyush / mein / diya,-0.2619,declining
+Creator_1934,34,vlog / shorts,-0.0131,steady
+Creator_1935,19,boss / bigg / bigg boss,0.8,rising
+Creator_1938,33,sir / current / gaurav,0.2654,rising
+Creator_1940,10,saath / nibhaana saathiya / nibhaana,-0.127,declining
+Creator_1941,13,trailer / vlog / teaser,0.0253,steady
+Creator_1942,12,diwali / india / modi,0.1794,rising
+Creator_1943,30,free / garena / garena free,0.4582,rising
+Creator_1946,11,shorts / village / comedy,0.0241,steady
+Creator_1947,0,jabardasth / extra jabardasth / extra,-0.6,declining
+Creator_1950,11,shorts / village / comedy,0.0241,steady
+Creator_1953,25,shorts / mashura / suhana,-0.1963,declining
+Creator_1957,26,india / highlights / england,0.0088,steady
+Creator_1958,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_1959,11,shorts / village / comedy,0.0241,steady
+Creator_1961,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1962,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1964,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1966,33,sir / current / gaurav,0.2654,rising
+Creator_1969,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1971,7,serial / episode / bhagya,-0.005,steady
+Creator_1973,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1976,5,song / songs / haryanvi,-0.1125,declining
+Creator_1978,17,hindi,-0.0472,steady
+Creator_1980,31,challenge / shorts / hours,-0.2216,declining
+Creator_1981,1,comedy / stand / stand comedy,0.0505,rising
+Creator_1982,17,hindi,-0.0472,steady
+Creator_1983,6,unboxing / iphone / pro,0.1128,rising
+Creator_1984,12,diwali / india / modi,0.1794,rising
+Creator_1985,29,trailer / review / official trailer,-0.0741,declining
+Creator_1986,11,shorts / village / comedy,0.0241,steady
+Creator_1989,33,sir / current / gaurav,0.2654,rising
+Creator_1990,17,hindi,-0.0472,steady
+Creator_1994,11,shorts / village / comedy,0.0241,steady
+Creator_1995,29,trailer / review / official trailer,-0.0741,declining
+Creator_1996,29,trailer / review / official trailer,-0.0741,declining
+Creator_1997,19,boss / bigg / bigg boss,0.8,rising
+Creator_1998,22,wedding / birthday / marriage,-0.2485,declining
+Creator_1999,28,punjabi / punjabi songs / songs,0.0884,rising
+Creator_2001,11,shorts / village / comedy,0.0241,steady
+Creator_2002,1,comedy / stand / stand comedy,0.0505,rising
+Creator_2005,9,highlights / match / roman,-0.3875,declining
+Creator_2006,29,trailer / review / official trailer,-0.0741,declining
+Creator_2007,21,food / challenge / recipe,-0.0221,steady
+Creator_2008,11,shorts / village / comedy,0.0241,steady
+Creator_2009,5,song / songs / haryanvi,-0.1125,declining
+Creator_2010,13,trailer / vlog / teaser,0.0253,steady
+Creator_2011,25,shorts / mashura / suhana,-0.1963,declining
+Creator_2012,11,shorts / village / comedy,0.0241,steady
+Creator_2014,17,hindi,-0.0472,steady
+Creator_2015,29,trailer / review / official trailer,-0.0741,declining
+Creator_2016,29,trailer / review / official trailer,-0.0741,declining
+Creator_2019,29,trailer / review / official trailer,-0.0741,declining
+Creator_2022,7,serial / episode / bhagya,-0.005,steady
+Creator_2024,33,sir / current / gaurav,0.2654,rising
+Creator_2025,23,minecraft / himlands / smp,0.0051,steady
+Creator_2028,13,trailer / vlog / teaser,0.0253,steady
+Creator_2030,1,comedy / stand / stand comedy,0.0505,rising
+Creator_2031,14,gta / franklin / 000,0.3534,rising
+Creator_2032,11,shorts / village / comedy,0.0241,steady
+Creator_2033,13,trailer / vlog / teaser,0.0253,steady
+Creator_2034,21,food / challenge / recipe,-0.0221,steady
+Creator_2035,26,india / highlights / england,0.0088,steady
+Creator_2037,30,free / garena / garena free,0.4582,rising
+Creator_2039,13,trailer / vlog / teaser,0.0253,steady
+Creator_2040,31,challenge / shorts / hours,-0.2216,declining
+Creator_2041,13,trailer / vlog / teaser,0.0253,steady
+Creator_2042,5,song / songs / haryanvi,-0.1125,declining
+Creator_2043,33,sir / current / gaurav,0.2654,rising
+Creator_2045,26,india / highlights / england,0.0088,steady
+Creator_2046,12,diwali / india / modi,0.1794,rising
+Creator_2047,5,song / songs / haryanvi,-0.1125,declining
+Creator_2048,25,shorts / mashura / suhana,-0.1963,declining
+Creator_2049,1,comedy / stand / stand comedy,0.0505,rising
+Creator_2050,33,sir / current / gaurav,0.2654,rising
+Creator_2052,25,shorts / mashura / suhana,-0.1963,declining
+Creator_2053,30,free / garena / garena free,0.4582,rising
+Creator_2054,11,shorts / village / comedy,0.0241,steady
+Creator_2057,9,highlights / match / roman,-0.3875,declining
+Creator_2058,15,flowers / flowers ep / uppum mulakum,-0.0611,declining
+Creator_2059,29,trailer / review / official trailer,-0.0741,declining
+Creator_2060,26,india / highlights / england,0.0088,steady
+Creator_2061,33,sir / current / gaurav,0.2654,rising
+Creator_2062,30,free / garena / garena free,0.4582,rising
+Creator_2064,7,serial / episode / bhagya,-0.005,steady
+Creator_2065,7,serial / episode / bhagya,-0.005,steady
+Creator_2066,5,song / songs / haryanvi,-0.1125,declining
+Creator_2067,21,food / challenge / recipe,-0.0221,steady
+Creator_2069,5,song / songs / haryanvi,-0.1125,declining
+Creator_2070,23,minecraft / himlands / smp,0.0051,steady
