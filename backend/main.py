@@ -27,7 +27,14 @@ class ReviseReq(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "creators": int(len(engine.pool)), "gemini": copilot.enabled, "model": copilot.active_model}
+    return {
+        "status": "ok",
+        "creators": int(len(engine.pool)),
+        "gemini": copilot.enabled,
+        "keys_loaded": len(copilot.clients),
+        "active_key": copilot.active_idx + 1 if copilot.enabled else 0,
+        "model": copilot.active_model,
+    }
 
 @app.get("/api/metrics")
 def metrics():

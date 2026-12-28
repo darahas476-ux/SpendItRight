@@ -2,9 +2,23 @@ import os, re, json
 from dotenv import load_dotenv
 
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
-GEMINI_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
 BANNED_WORDS = ("scammer", "scam", "fraud", "fake", "bot ")
+
+def _load_keys() -> list[str]:
+    # Supports GEMINI_API_KEYS="key1,key2,..." OR single GEMINI_API_KEY="key1"
+    raw = os.getenv("GEMINI_API_KEYS", "")
+    single = os.getenv("GEMINI_API_KEY", "")
+    candidates = [k.strip() for k in (raw + "," + single).split(",") if k.strip()]
+    seen, out = set(), []
+    for k in candidates:
+        if k == "your_google_ai_studio_key_here" or k in seen:
+            continue
+        seen.add(k); out.append(k)
+    return out
+
+def _mask(k: str) -> str:
+    return f"{k[:6]}...{k[-4:]}" if len(k) > 10 else "***"
 
 def fmt_inr(n) -> str:
     s = str(int(round(abs(float(n)))))
@@ -22,40 +36,49 @@ def fmt_views(n) -> str:
 
 class GeminiCopilot:
     def __init__(self):
-        self.client = None
+        self.clients: list[tuple[str, object]] = []
+        self.active_idx = 0
         self.active_model = None
+        keys = _load_keys()
         print("\n" + "=" * 56)
-        if not GEMINI_KEY or GEMINI_KEY == "your_google_ai_studio_key_here":
-            print("[CHECK] GEMINI_API_KEY : MISSING (set in backend/.env)")
+        if not keys:
+            print("[CHECK] GEMINI_API_KEYS : MISSING (set in .env / Render env)")
             print("=" * 56 + "\n")
             return
-        masked = f"{GEMINI_KEY[:6]}...{GEMINI_KEY[-4:]}" if len(GEMINI_KEY) > 10 else "***"
-        print(f"[CHECK] GEMINI_API_KEY : FOUND ({masked})")
         try:
             from google import genai
             from google.genai import types
-            self.client = genai.Client(api_key=GEMINI_KEY, http_options=types.HttpOptions(timeout=12_000))
+            http_opts = types.HttpOptions(timeout=12_000)
+            for k in keys:
+                self.clients.append((_mask(k), genai.Client(api_key=k, http_options=http_opts)))
+            print(f"[CHECK] Keys loaded     : {len(self.clients)} ({', '.join(m for m, _ in self.clients)})")
             resp = self._call("Reply with the single word OK.")
-            print(f"[CHECK] Model          : {self.active_model}")
-            print(f"[CHECK] Live Ping      : OK ({resp[:20]})")
+            print(f"[CHECK] Active          : key #{self.active_idx + 1} ({self.clients[self.active_idx][0]}) | {self.active_model}")
+            print(f"[CHECK] Live Ping       : OK ({resp[:20]})")
         except Exception as e:
-            print(f"[CHECK] Live Ping      : FAILED ({e})")
-            self.client = None
+            print(f"[CHECK] Live Ping       : FAILED ({e})")
         print("=" * 56 + "\n")
 
     @property
-    def enabled(self): return self.client is not None
+    def enabled(self): return len(self.clients) > 0
 
     def _call(self, prompt: str) -> str:
+        if not self.clients:
+            raise RuntimeError("No Gemini API keys configured.")
+        n = len(self.clients)
         last_err = None
-        for m in MODELS:
-            try:
-                r = self.client.models.generate_content(model=m, contents=prompt)
-                self.active_model = m
-                return (r.text or "").strip()
-            except Exception as e:
-                last_err = e
-                print(f"[GeminiCopilot] {m} error: {e}")
+        for offset in range(n):
+            idx = (self.active_idx + offset) % n
+            label, client = self.clients[idx]
+            for m in MODELS:
+                try:
+                    r = client.models.generate_content(model=m, contents=prompt)
+                    self.active_idx = idx
+                    self.active_model = m
+                    return (r.text or "").strip()
+                except Exception as e:
+                    last_err = e
+                    print(f"[GeminiCopilot] key #{idx + 1} ({label}) / {m} failed: {e}")
         raise last_err
 
     def _parse_json(self, raw: str) -> dict:
@@ -87,7 +110,6 @@ class GeminiCopilot:
         return None
 
     def _detect_objective(self, user_turns: list) -> str:
-        # FIXED: inspect ONLY user turns (never AI's own clarifying question!), newest first!
         for turn in reversed(user_turns):
             has_views = bool(re.search(r"\b(views?|reach|awareness|eyeballs?|impressions?)\b", turn, re.I))
             has_eng   = bool(re.search(r"\b(engag\w*|likes?|saves?|comments?)\b", turn, re.I))
@@ -107,10 +129,9 @@ class GeminiCopilot:
         last_user = user_turns[-1] if user_turns else ""
         convo = "\n".join(f"{m['role'].upper()}: {m['text']}" for m in messages)
 
-        # Pure greeting -> natural human reply asking WHAT they're launching
         if len(user_turns) <= 2 and re.fullmatch(r"(hi+|hey+|hello+|yo+|sup|good\s*(morning|afternoon|evening)|namaste|how are you\??|what can you do\??|help)[!.? ]*", last_user.lower()):
             reply = "Hey! What are you launching, and roughly what budget (in ₹) are you working with?"
-            if self.client:
+            if self.enabled:
                 try:
                     reply = self._call(
                         f"You are Spend It Right, a sharp creator-marketing colleague. "
@@ -121,7 +142,6 @@ class GeminiCopilot:
             return {"ready": False, "question": reply, "quick_options": [],
                     "goal": last_user, "budget": 1_000_000, "objective": "views", "exclude_flagged": False}
 
-        # FIXED: extract budget/objective/flags ONLY from user_turns!
         budget_guess = self._extract_budget(user_text)
         obj_guess = self._detect_objective(user_turns)
         excl_guess = bool(re.search(r"no flag|drop flag|safer|clean only|without flag|avoid flag|skip flag", user_text, re.I))
@@ -134,7 +154,7 @@ class GeminiCopilot:
                     "objective": obj_guess, "exclude_flagged": excl_guess}
 
         question = "Nice—what budget (in ₹) are you working with, and should I prioritize broad reach or stronger engagement?"
-        if self.client:
+        if self.enabled:
             try:
                 question = self._call(
                     f"You are Spend It Right, a calm colleague. Conversation:\n{convo}\n\n"
@@ -155,7 +175,7 @@ class GeminiCopilot:
             f"{fmt_views(top['pred_mid'])} predicted views; 80% reach spans "
             f"{fmt_views(plan['total_low'])}–{fmt_views(plan['total_high'])}. Drag the slider or ask why anyone was skipped."
         )
-        if not self.client: return fallback
+        if not self.enabled: return fallback
         try:
             facts = {
                 "goal": goal, "budget": fmt_inr(plan["budget"]), "spent": fmt_inr(plan["spent"]),
@@ -188,7 +208,7 @@ class GeminiCopilot:
 
     def parse_revision(self, text: str, cur_budget: int, cur_obj: str, cur_excl: bool):
         base = self._rule_parse(text, cur_budget, cur_obj, cur_excl)
-        if not self.client: return base
+        if not self.enabled: return base
         try:
             prompt = (
                 f"Classify message and extract edits as strict JSON ONLY. "
@@ -212,7 +232,7 @@ class GeminiCopilot:
         fallback = (f"Currently allocating {fmt_inr(plan['spent'])} of {fmt_inr(plan['budget'])} across {len(plan['picks'])} creators "
                     f"({fmt_views(plan['total_low'])}–{fmt_views(plan['total_high'])} expected 80% reach, {plan['avg_eng_pct']:.1f}% avg like rate). "
                     "Review flags indicate statistical variance worth checking—no outcome is promised.")
-        if not self.client: return fallback
+        if not self.enabled: return fallback
         try:
             facts = {
                 "budget": fmt_inr(plan["budget"]), "spent": fmt_inr(plan["spent"]), "objective": plan["objective"],
@@ -239,7 +259,7 @@ class GeminiCopilot:
             + (f"Added {', '.join(added[:3])}. " if added else "")
             + f"Expected 80% reach: {fmt_views(plan['total_low'])}–{fmt_views(plan['total_high'])} ({plan['avg_eng_pct']:.1f}% avg like rate)."
         )
-        if not self.client: return fallback
+        if not self.enabled: return fallback
         try:
             facts = {
                 "prev_budget": fmt_inr(prev["budget"]) if prev else None, "new_budget": fmt_inr(plan["budget"]),
