@@ -307,7 +307,7 @@ function App() {
   const simRef = useFocusTrap(Boolean(simCreator));
   const qaAllowed = import.meta.env.DEV || (typeof window !== 'undefined' && window.location.search.includes('qa=1'));
 
-  useEffect(() => { fetch(`${API}/health`, { signal: AbortSignal.timeout(15000) }).then(r => setApiOnline(r.ok)).catch(() => setApiOnline(false)); }, []);
+  useEffect(() => { fetch(`${API}/health`, { signal: AbortSignal.timeout(55000) }).then(r => setApiOnline(r.ok)).catch(() => setApiOnline(false)); }, []);
   useEffect(() => { if (plan) setSliderBudget(plan.budget); }, [plan?.budget]);
   useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [chat, steering]);
   useEffect(() => {
@@ -336,7 +336,7 @@ function App() {
     setIntakeChat(nextMsgs); setGoalInput(''); setLoading(true); setApproved(false); setStepIdx(0);
     const timer = hasBudget ? setInterval(() => setStepIdx(i => Math.min(3, i + 1)), 450) : null;
     try {
-      const res = await fetch(`${API}/api/intake`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: nextMsgs }), signal: AbortSignal.timeout(35000) });
+      const res = await fetch(`${API}/api/intake`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: nextMsgs }), signal: AbortSignal.timeout(55000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json(); setApiOnline(true);
       if (!data.ready) { setIntakeChat([...nextMsgs, { role: 'ai', text: data.question }]); setIntakeOpts(data.quick_options || []); return; }
@@ -369,7 +369,7 @@ function App() {
       setSteering(false); setMobileChatOpen(false); return;
     }
     try {
-      const res = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: msg, current: plan, history: chat.slice(-6).map(m => ({ role: m.role, text: m.text })) }), signal: AbortSignal.timeout(35000) });
+      const res = await fetch(`${API}/api/revise`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: msg, current: plan, history: chat.slice(-6).map(m => ({ role: m.role, text: m.text })) }), signal: AbortSignal.timeout(55000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       setPlan({ ...data.plan, source: 'live_api' });
@@ -387,7 +387,7 @@ function App() {
     if (!simCreator || !simTitle.trim() || simLoading) return;
     setSimLoading(true); setSimErr(null);
     try {
-      const r = await fetch(`${API}/api/simulate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ creator_id: simCreator.creator_id, title: simTitle.trim(), duration_seconds: simDur }), signal: AbortSignal.timeout(15000) });
+      const r = await fetch(`${API}/api/simulate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ creator_id: simCreator.creator_id, title: simTitle.trim(), duration_seconds: simDur }), signal: AbortSignal.timeout(55000) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       setSimRes(await r.json());
     } catch (err) { setSimErr(`Simulator unavailable (${err instanceof Error ? err.message : 'error'}).`); }
@@ -400,7 +400,7 @@ function App() {
     setQaRunning(true); setCopiedQa(false); setQaItems(INITIAL_QA.map(q => ({ ...q, status: 'idle', detail: '' })));
     try {
       setQa('health', 'running', 'Calling /health…');
-      const h = await fetch(`${API}/health`, { signal: AbortSignal.timeout(15000) }).then(r => r.json());
+      const h = await fetch(`${API}/health`, { signal: AbortSignal.timeout(55000) }).then(r => r.json());
       setQa('health', h.status === 'ok' && h.creators >= 1000 ? 'pass' : 'fail', `${h.creators} creators · gemini=${String(h.gemini)}`);
       setApiOnline(true);
 
@@ -426,7 +426,7 @@ function App() {
       setQa('pin', pinKept && dropGone && rCut.plan.spent <= 600000 ? 'pass' : 'fail', `dropped ${dropId}=${dropGone} · pinned Creator_0866=${pinKept}`);
 
       setQa('sim', 'running', 'Testing live LightGBM /api/simulate…');
-      const simShort: SimResult = await fetch(`${API}/api/simulate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ creator_id: p10.picks[0].creator_id, title: 'Best Matte Sunscreen Under ₹500?!', duration_seconds: 45 }), signal: AbortSignal.timeout(15000) }).then(r => r.json());
+      const simShort: SimResult = await fetch(`${API}/api/simulate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ creator_id: p10.picks[0].creator_id, title: 'Best Matte Sunscreen Under ₹500?!', duration_seconds: 45 }), signal: AbortSignal.timeout(55000) }).then(r => r.json());
       setQa('sim', simShort.pred_low <= simShort.pred_mid && simShort.pred_mid <= simShort.pred_high ? 'pass' : 'fail', `${simShort.creator_id}: ${fmtNum(simShort.pred_mid)} (${simShort.delta_vs_baseline_pct >= 0 ? '+' : ''}${simShort.delta_vs_baseline_pct}%) · ${simShort.pred_eng_pct}% eng`);
 
       setQa('whynot', 'running', 'Asking Why not Creator_0156?…');
@@ -448,7 +448,7 @@ function App() {
 
   const dynamicSuggestions = plan ? [`Cut budget to ${fmtINR(Math.max(100000, Math.round(plan.budget * 0.6)))}`, ...(plan.skipped[0] ? [`Why not ${plan.skipped[0].creator_id}?`] : []), 'Show topic trends chart', plan.objective === 'views' ? 'Optimize for engagement' : 'Optimize for views'] : [];
   const maxHigh = useMemo(() => plan ? Math.max(...plan.picks.map(p => p.pred_high), 1) : 1, [plan]);
-  const statusText = apiOnline === null ? 'Checking…' : apiOnline ? 'Live backend' : 'Server offline';
+  const statusText = apiOnline === null ? 'Waking server…' : apiOnline ? 'Live backend' : 'Server offline';
   const statusDot = apiOnline === null ? 'bg-stone-300 animate-pulse' : apiOnline ? 'bg-emerald-600' : 'bg-rose-500';
   const commitSlider = (val: number) => { if (plan && val !== plan.budget && !steering) handleSteer(`Set budget to ${fmtINR(val)}`); };
 
