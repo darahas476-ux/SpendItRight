@@ -23,6 +23,10 @@
 
 VIDEO_DROP_HERE
 
+https://github.com/user-attachments/assets/768a73bb-3432-4100-a4ff-6bf9ed18382f
+
+
+
 <p align="center"><b>🔊 Sound ON for the full 2-minute experience!</b> · <a href="./demo.mp4">Download demo.mp4</a></p>
 
 ---
