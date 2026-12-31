@@ -95,7 +95,7 @@
       <text x="209" y="119" font-size="6.9" text-anchor="middle" fill="#57534e">• A2UI declarative widgets</text>
 
       <rect x="302" y="8" width="144" height="42" rx="7" fill="#f0fdf4" stroke="#86efac"/>
-      <text x="374" y="25" font-size="8.3" font-weight="600" text-anchor="middle" fill="#166534">1. Trend Scout v3</text>
+      <text x="374" y="25" font-size="8.3" font-weight="600" text-anchor="middle" fill="#166534">1. Trend Scout</text>
       <text x="374" y="38" font-size="6.8" text-anchor="middle" fill="#3f6212">35 micro-niches + weekly share</text>
 
       <rect x="302" y="60" width="144" height="44" rx="7" fill="#f5f5f4" stroke="#1c1917" stroke-width="1.2"/>
@@ -104,7 +104,7 @@
       <text x="374" y="98" font-size="6.4" text-anchor="middle" fill="#78716c">Split-conformal 80% range</text>
 
       <rect x="302" y="114" width="144" height="42" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
-      <text x="374" y="131" font-size="8.3" font-weight="600" text-anchor="middle" fill="#92400e">3. Campaign Auditor v2</text>
+      <text x="374" y="131" font-size="8.3" font-weight="600" text-anchor="middle" fill="#92400e">3. Campaign Auditor</text>
       <text x="374" y="144" font-size="6.8" text-anchor="middle" fill="#78350f">IsolationForest + topic fit</text>
 
       <rect x="478" y="36" width="106" height="88" rx="8" fill="#fff" stroke="#1c1917" stroke-width="1.2"/>
@@ -197,7 +197,7 @@
     </thead>
     <tbody>
       <tr>
-        <td><strong>Trend Scout v3</strong><br/><span class="tiny">Topic momentum</span></td>
+        <td><strong>Trend Scout</strong><br/><span class="tiny">Topic momentum</span></td>
         <td>Complete-week category share Ridge forecaster (lags 1–4) + <strong>MiniBatchKMeans (35 semantic niches)</strong> on MiniLM embeddings + 14 niche keywords</td>
         <td>Timestamps &amp; title/tag embeddings on 155 <em>complete</em> train weeks (dropped 1 partial cutoff week after audit caught a 26.7% artifact).</td>
         <td>Blended category + micro-niche growth score (rising / steady / declining). <strong>Damped 0.15×</strong> due to noisy macro shifts.</td>
@@ -209,7 +209,7 @@
         <td>Predicted views vs baseline, <strong>split-conformal 80% range</strong> (<code>q80=0.7799</code>), predicted like rate %, and LightGBM SHAP residual drivers.</td>
       </tr>
       <tr>
-        <td><strong>Campaign Auditor v2</strong><br/><span class="tiny">Risk &amp; brand fit</span></td>
+        <td><strong>Campaign Auditor</strong><br/><span class="tiny">Risk &amp; brand fit</span></td>
         <td><strong>IsolationForest</strong> (<code>n=200</code>, <code>contamination=0.10</code>, train-only) + 8-vertical brand-fit gating using <code>creator_topics.json</code> (top 15 train terms/creator)</td>
         <td>8 behavioral stats: median/max-Z like &amp; comment rates, view volatility, &gt;4× spike rate, missing/disabled engagement rates + real post topics.</td>
         <td>Neutral status (<code>1,252 normal</code> | <code>178 review_recommended</code>), 0–1 risk score, plain review notes, and off-topic exclusion.</td>
@@ -385,7 +385,7 @@
       <p class="small muted" style="margin:0">With no ground-truth fraud labels, we injected 4 synthetic anomaly modes into 150 normal creators. <code>IsolationForest</code> achieved <strong>78.0% recall @ 10% FPR</strong>.</p>
     </div>
     <div class="card">
-      <div class="eyebrow">Trend Scout v3 Honesty</div>
+      <div class="eyebrow">Trend Scout Honesty</div>
       <div style="font-size:15pt;font-weight:600;margin:2pt 0;font-variant-numeric:tabular-nums">42.3% <span class="tiny">dir acc</span></div>
       <p class="small muted" style="margin:0">Complete-week fix lifted category v2 direction acc from 26.7% → <strong>46.2%</strong>; 35 micro-niches hit 42.3%. Because macro timing is noisy, trend weight is damped to <strong>0.15×</strong>.</p>
     </div>

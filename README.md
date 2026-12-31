@@ -5,6 +5,7 @@
 - **Live Website:** https://spend-it-right-two.vercel.app/
 - **Live Backend Health:** https://spenditright.onrender.com/health
 - **Technical Report (5-Page PDF):** [`SpendItRight_Report.pdf`](./SpendItRight_Report.pdf)
+- **2-Minute Demo Video:** [Watch 2-Min Demo (1080p60)](https://github.com/darahas476-ux/SpendItRight/releases/tag/v1.0)
 - **License:** [MIT](./LICENSE)
 
 **Spend It Right** replaces filter-heavy creator search tools and static spreadsheets with one interactive campaign memo. A brand manager states a launch goal and budget in plain language; three trained ML agents, a mathematical integer optimizer, and a guarded Gemini orchestration layer allocate rupees with calibrated 80% uncertainty ranges, settle agent disagreements transparently, and re-optimize live on pushback.
@@ -15,9 +16,9 @@
 
 | Component | Role | Implementation |
 | :--- | :--- | :--- |
-| **1. Trend Scout v3** | Forecasts topic/category momentum | Complete-week category share Ridge forecaster (`46.2%` macro dir acc, up from `26.7%`) + **35 semantic micro-niches** (`MiniBatchKMeans` on `all-MiniLM-L6-v2`, `42.3%` active dir acc). Conservatively damped (`0.15x`). |
+| **1. Trend Scout** | Forecasts topic/category momentum | Complete-week category share Ridge forecaster (`46.2%` macro dir acc, up from `26.7%`) + **35 semantic micro-niches** (`MiniBatchKMeans` on `all-MiniLM-L6-v2`, `42.3%` active dir acc). Conservatively damped (`0.15x`). |
 | **2. Influencer Intel** | Predicts creator views, 80% range, engagement & drivers | **3-family residual ensemble** (`45%` PyTorch GPU Multi-Quantile NN + `30%` LightGBM + `25%` CatBoost) with split-conformal 80% intervals (`q80 = 0.7799`) + LightGBM `like_rate` model + LightGBM SHAP drivers. |
-| **3. Campaign Auditor v2** | Flags unusual engagement & scores brand fit | Train-only `IsolationForest` (`1,252` normal · `178` `review_recommended`; synthetic injection **`0.8629` ROC-AUC**, `78.0%` recall @ `10%` FPR) using neutral *"worth checking"* phrasing + Gemini & 8-vertical matching against `creator_topics.json`. |
+| **3. Campaign Auditor** | Flags unusual engagement & scores brand fit | Train-only `IsolationForest` (`1,252` normal · `178` `review_recommended`; synthetic injection **`0.8629` ROC-AUC**, `78.0%` recall @ `10%` FPR) using neutral *"worth checking"* phrasing + Gemini & 8-vertical matching against `creator_topics.json`. |
 | **Conflict Policy & MILP Optimizer** | Allocates budget & settles agent disagreements | `SciPy HiGHS` binary-slot MILP with diminishing returns (`gamma = [1.00, 0.88, 0.78]`), `28%` (`>=8L`) / `45%` (`<8L`) cap, smooth power-law simulated CPM pricing, greedy fallback, sticky `Pin`/`Drop`, and **`0.85x` trust + 1-post cap** on `80` rising+flagged conflict creators. |
 | **Live Post Simulator** | Real-time title/format testing | `POST /api/simulate` runs live LightGBM views + engagement inference on custom sponsored titles (`Short` vs `Video`). |
 | **Gemini Guardrails** | Conversational intake & safe summaries | `gemini-3.5-flash-lite` -> `gemini-3.8-flash` multi-key failover, user-turn intake, strict INR digit verifier, banned-word guard, locked CORS, and 45 req/min rate limiting. |
