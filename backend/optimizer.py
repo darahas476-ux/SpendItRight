@@ -1,4 +1,4 @@
-﻿import os, re, json, time
+import os, re, json, time
 import numpy as np
 import pandas as pd
 from scipy.optimize import milp, LinearConstraint, Bounds
@@ -347,7 +347,7 @@ class CampaignEngine:
             "total_low": total_low, "total_mid": total_mid, "total_high": total_high,
             "avg_eng_pct": round(avg_eng, 2), "given_up": given_up,
             "prove_wrong": [
-                "Trend Scout v3 active-trend direction accuracy is 42.3%; trend weight is damped to 0.15×.",
+                "Trend Scout active-trend direction accuracy is 42.3%; trend weight is damped to 0.15×.",
                 "80% CQR interval achieves 79.6% coverage — ~1 in 5 posts lands outside due to viral tails.",
                 "Creator fees use a smooth power-law CPM model from pre-cutoff medians; real negotiated rates vary.",
             ],

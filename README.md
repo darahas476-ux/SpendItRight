@@ -4,8 +4,8 @@
 
 - **Live Website:** https://spend-it-right-two.vercel.app/
 - **Live Backend Health:** https://spenditright.onrender.com/health
+- **2-Minute Demo Video:** [`demo.mp4`](./demo.mp4)
 - **Technical Report (5-Page PDF):** [`SpendItRight_Report.pdf`](./SpendItRight_Report.pdf)
-- **2-Minute Demo Video:** [Watch 2-Min Demo (1080p60)](https://github.com/darahas476-ux/SpendItRight/releases/tag/v1.0)
 - **License:** [MIT](./LICENSE)
 
 **Spend It Right** replaces filter-heavy creator search tools and static spreadsheets with one interactive campaign memo. A brand manager states a launch goal and budget in plain language; three trained ML agents, a mathematical integer optimizer, and a guarded Gemini orchestration layer allocate rupees with calibrated 80% uncertainty ranges, settle agent disagreements transparently, and re-optimize live on pushback.
@@ -70,6 +70,7 @@ SpendItRight/
 │   └── data/                 # Anonymized creator table & trained model artifacts
 ├── SpendItRight-frontend/    # React 19 + TypeScript + Tailwind v4 SPA (src/main.tsx, vercel.json)
 ├── training/                 # ML training pipeline notes & ml_upgrade_pack.py
+├── demo.mp4                  # 2-minute 1080p60 demo video
 ├── report.html               # 5-page printable technical report source
 ├── SpendItRight_Report.pdf   # Exported 5-page report
 └── LICENSE                   # MIT License
