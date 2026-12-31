@@ -1,16 +1,33 @@
-# Spend It Right — AI-Native Creator Campaign Co-Pilot
+<p align="center">
+  <img src="https://img.shields.io/badge/UDGAM_'27-EnCode_×_Live2.ai-1c1917" />
+  <img src="https://img.shields.io/badge/Team-Auth2AI-7c3aed" />
+  <img src="https://img.shields.io/badge/Live_Demo-Vercel-047857" />
+  <img src="https://img.shields.io/badge/Ensemble_Log_MAE-0.4991-3f5c7a" />
+  <img src="https://img.shields.io/badge/80%25_CQR_Coverage-79.6%25-0e9f8a" />
+  <img src="https://img.shields.io/badge/License-MIT-b45309" />
+</p>
 
-**UDGAM '27 · E-Cell IIT Guwahati · EnCode × Live2.ai**
+# Spend It Right — Know Before You Spend
+
+**UDGAM '27 · E-Cell IIT Guwahati · EnCode × Live2.ai · Built by Auth2AI**
 
 - **Live Website:** https://spend-it-right-two.vercel.app/
 - **Live Backend Health:** https://spenditright.onrender.com/health
-- **2-Minute Demo Video:** [`demo.mp4`](./demo.mp4)
 - **Technical Report (5-Page PDF):** [`SpendItRight_Report.pdf`](./SpendItRight_Report.pdf)
+- **Demo Video File:** [`demo.mp4`](./demo.mp4) (`1280×720`, `60 fps`, `8.26 MB`)
 - **License:** [MIT](./LICENSE)
 
-**Spend It Right** replaces filter-heavy creator search tools and static spreadsheets with one interactive campaign memo. A brand manager states a launch goal and budget in plain language; three trained ML agents, a mathematical integer optimizer, and a guarded Gemini orchestration layer allocate rupees with calibrated 80% uncertainty ranges, settle agent disagreements transparently, and re-optimize live on pushback.
+---
+
+## 2-Minute Demo Video
+
+VIDEO_DROP_HERE
+
+<p align="center"><b>🔊 Sound ON for the full 2-minute experience!</b> · <a href="./demo.mp4">Download demo.mp4</a></p>
 
 ---
+
+**Spend It Right** replaces filter-heavy creator search tools and static spreadsheets with one interactive campaign memo. A brand manager states a launch goal and budget in plain language; three trained ML agents, a mathematical integer optimizer, and a guarded Gemini orchestration layer allocate rupees with calibrated 80% uncertainty ranges, settle agent disagreements transparently, and re-optimize live on pushback.
 
 ## System Architecture
 
@@ -45,7 +62,7 @@
 
 | Check | Result |
 | :--- | :--- |
-| **Check 2B (`n = 120` unseen posts)** | 3-Family Ensemble **`0.5359` Log MAE / `0.8557` Spearman** vs Recent 5-Post Avg (`0.5781` / `0.8224`) vs Gemini 3.5 Flash-Lite (`0.5781` / `0.8224`) |
+| **Check 2B (`n = 120` saved run)** | 3-Family Ensemble **`0.5359` Log MAE / `0.8557` Spearman** vs Recent 5-Post Avg (`0.5781` / `0.8224`) vs Gemini 3.5 Flash-Lite (`0.5781` / `0.8224`, echoed moving average) |
 | **Check 3 (80% CQR Calibration)** | **`79.6%`** per-post empirical coverage (`82.7%` at creator-mean level; PyTorch standalone `77.0%`) |
 | **Engagement Rate Model** | Log MAE **`0.1671`** vs `0.1699` (`+1.6%`), Spearman **`0.8893`** vs `0.8875` |
 | **Campaign Auditor Injection Test** | **`0.8629` ROC-AUC**, `78.0%` recall @ `10%` FPR (`150` normal vs `150` synthetic anomaly injections) |
@@ -70,7 +87,7 @@ SpendItRight/
 │   └── data/                 # Anonymized creator table & trained model artifacts
 ├── SpendItRight-frontend/    # React 19 + TypeScript + Tailwind v4 SPA (src/main.tsx, vercel.json)
 ├── training/                 # ML training pipeline notes & ml_upgrade_pack.py
-├── demo.mp4                  # 2-minute 1080p60 demo video
+├── demo.mp4                  # 2-minute 720p60 demo video (8.26 MB)
 ├── report.html               # 5-page printable technical report source
 ├── SpendItRight_Report.pdf   # Exported 5-page report
 └── LICENSE                   # MIT License
