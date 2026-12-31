@@ -61,3 +61,32 @@
     }
   }
 }
+/* Campaign planner visual system */
+@layer base {
+  body { margin: 0; color: #292724; background: #f8f7f4; font-family: "Segoe UI", system-ui, sans-serif; }
+  ::selection { color: #fff; background: #3f5c7a; }
+  input { caret-color: #3f5c7a; }
+}
+.landing-grid { padding-top: clamp(1.75rem, 4vw, 3.25rem); }
+.landing-grid h1 { max-width: 11ch; font-family: Georgia, serif; letter-spacing: -0.035em; line-height: 1.04; }
+.landing-label { color: #436b5b; font-size: .8rem; font-weight: 650; }
+.landing-aside { padding: 1.5rem; border: 1px solid #deddd6; border-radius: 1.25rem; background: #f0f1ed; }
+.landing-aside-intro { padding: .25rem .25rem 1.25rem; }
+.landing-aside-intro span { color: #63776b; font-size: .68rem; font-weight: 700; letter-spacing: .08em; }
+.landing-aside-intro h2 { margin: .6rem 0 .4rem; font-family: Georgia, serif; font-size: 1.7rem; letter-spacing: -.025em; }
+.landing-aside-intro p { max-width: 33ch; color: #575b54; font-size: .875rem; line-height: 1.6; }
+.model-details { margin-top: 1rem; color: #57534e; font-size: .8rem; }
+.model-details summary { min-height: 2.75rem; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.model-details summary::after { content: '+'; margin-left: auto; font-size: 1.2rem; }
+.model-details[open] summary::after { content: '−'; }
+.model-details > div { padding: .5rem 0 .25rem; }
+.planner-shell button { transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease; }
+.planner-shell button:focus-visible, .model-details summary:focus-visible { outline: 2px solid #3f5c7a; outline-offset: 3px; }
+@media (max-width: 639px) {
+  .landing-grid { padding-top: 2.5rem; }
+  .landing-grid h1 { max-width: 12ch; font-size: 2.5rem; }
+  .landing-aside { padding: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .planner-shell button { transition: none; }
+}

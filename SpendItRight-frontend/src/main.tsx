@@ -138,7 +138,7 @@ function ReachBarsChart({ plan, compact }: { plan: PlanState; compact?: boolean 
   const maxVal = Math.max(...plan.picks.map(p => p.pred_high), 1);
   return (
     <div className={compact ? 'mt-2 rounded-lg border border-stone-200 bg-stone-50 p-2.5' : 'rounded-2xl border border-stone-200 bg-white p-4 shadow-e1'}>
-      <div className="mb-2.5 flex items-center justify-between text-[11px]"><span className="font-medium uppercase tracking-[0.08em] text-stone-500">Reach · 80% range</span><span className="text-[10px] text-stone-400">bar = 80% CI · tick = base</span></div>
+      <div className="mb-2.5 flex items-center justify-between text-[11px]"><span className="font-medium uppercase tracking-[0.08em] text-stone-500">Reach · 80% range</span><span className="text-[10px] text-stone-400">range · forecast · recent baseline</span></div>
       <div className="space-y-2.5">{plan.picks.map(p => {
         const mult = p.posts === 1 ? 1 : p.posts === 2 ? 1.88 : 2.66;
         return (
@@ -305,19 +305,20 @@ function App() {
   const proofRef = useFocusTrap(showProof);
   const qaRef = useFocusTrap(showQa);
   const simRef = useFocusTrap(Boolean(simCreator));
+  const mobileChatRef = useFocusTrap(mobileChatOpen);
   const qaAllowed = import.meta.env.DEV || (typeof window !== 'undefined' && window.location.search.includes('qa=1'));
 
   useEffect(() => { fetch(`${API}/health`, { signal: AbortSignal.timeout(55000) }).then(r => setApiOnline(r.ok)).catch(() => setApiOnline(false)); }, []);
   useEffect(() => { if (plan) setSliderBudget(plan.budget); }, [plan?.budget]);
   useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [chat, steering]);
   useEffect(() => {
-    if (!showProof && !showQa && !simCreator) return;
+    if (!showProof && !showQa && !simCreator && !mobileChatOpen) return;
     const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setShowProof(false); setShowQa(false); setSimCreator(null); } };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setShowProof(false); setShowQa(false); setSimCreator(null); setMobileChatOpen(false); } };
     window.addEventListener('keydown', onKey);
     return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
-  }, [showProof, showQa, simCreator]);
-  useEffect(() => { if (!plan) { const t = setTimeout(() => goalInputRef.current?.focus(), 60); return () => clearTimeout(t); } }, [plan]);
+  }, [showProof, showQa, simCreator, mobileChatOpen]);
+  useEffect(() => { if (!plan) { const t = setTimeout(() => goalInputRef.current?.focus({ preventScroll: true }), 60); return () => clearTimeout(t); } }, [plan]);
 
   const reset = useCallback(() => {
     setPlan(null); setChat([]); setIntakeChat([]); setIntakeOpts([]); setApproved(false);
@@ -506,26 +507,26 @@ function App() {
   );
 
   return (
-    <div className="min-h-screen bg-canvas text-stone-900 antialiased [-webkit-tap-highlight-color:transparent]">
+    <div className="planner-shell min-h-screen bg-canvas text-stone-900 antialiased [-webkit-tap-highlight-color:transparent]">
       <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[84rem] items-center justify-between gap-2 px-4 py-2 sm:px-6 sm:py-2.5">
           <button onClick={reset} className="flex min-h-11 items-center gap-2.5 rounded-lg px-1 text-left transition hover:opacity-80"><span className="h-2.5 w-2.5 rounded-full bg-stone-900" /><span className="font-serif text-[17px] font-medium tracking-tight text-stone-900">Spend It Right</span><span className="hidden text-xs text-stone-400 sm:inline">/ Live2.ai</span></button>
           <div className="flex items-center gap-1 sm:gap-1.5">
             <span className="hidden items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-[11px] text-stone-600 md:inline-flex" role="status"><span className={cx('h-1.5 w-1.5 rounded-full', statusDot)} />{statusText}</span>
-            {qaAllowed && <Button variant="ghost" size="sm" onClick={() => setShowQa(true)} aria-haspopup="dialog"><ClipboardCheck className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">QA verify</span></Button>}
-            {plan && <Button variant={showWork ? 'secondary' : 'ghost'} size="sm" onClick={() => setShowWork(v => !v)}><Eye className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">{showWork ? 'Hide work' : 'Show work'}</span></Button>}
-            <Button variant="ghost" size="sm" onClick={() => setShowProof(true)} aria-haspopup="dialog"><Info className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">Proof &amp; limits</span></Button>
-            {plan && <Button variant="ghost" size="sm" onClick={reset}><RotateCcw className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">New</span></Button>}
+            {qaAllowed && <Button variant="ghost" size="sm" onClick={() => setShowQa(true)} aria-label="QA verification" aria-haspopup="dialog"><ClipboardCheck className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">QA verify</span></Button>}
+            {plan && <Button variant={showWork ? 'secondary' : 'ghost'} size="sm" onClick={() => setShowWork(v => !v)} aria-label={showWork ? "Hide work" : "Show work"}><Eye className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">{showWork ? 'Hide work' : 'Show work'}</span></Button>}
+            <Button variant="ghost" size="sm" onClick={() => setShowProof(true)} aria-label="Proof and limits" aria-haspopup="dialog"><Info className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">Proof &amp; limits</span></Button>
+            {plan && <Button variant="ghost" size="sm" onClick={reset} aria-label="Start a new plan"><RotateCcw className="h-4 w-4 sm:h-3.5 sm:w-3.5" /><span className="hidden sm:inline">New</span></Button>}
           </div>
         </div>
       </header>
 
       {loading && validateBudgetInput(intakeChat.map(m => m.text).join(' ')).budget !== null && !plan ? <AgentStepper step={stepIdx} /> : !plan ? (
-        <main className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 px-4 pb-20 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <main className="landing-grid mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 px-4 pb-20 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-stone-500">EnCode · Creator Campaign Planner</p>
-            <h1 className="mt-4 font-serif text-[34px] font-normal leading-[1.1] tracking-tight text-stone-900 sm:text-[54px]">Plan where your creator budget goes before it’s spent.</h1>
-            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-stone-600">Start a plain conversation. I’ll ask only what changes the plan—then show the allocation, uncertainty ranges, charts, and trade-offs.</p>
+            <p className="landing-label">A clearer way to plan creator campaigns</p>
+            <h1 className="mt-4 font-serif text-[34px] font-normal leading-[1.1] tracking-tight text-stone-900 sm:text-[54px]">Make your next creator campaign count.</h1>
+            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-stone-600">Tell us what you’re launching and how much you want to spend. Get a plan you can understand, challenge, and refine.</p>
             {intakeChat.length > 0 && (
               <div className="mt-7 space-y-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-e1 motion-safe:animate-fade-in">
                 {intakeChat.map((m, i) => <div key={i} className={cx('text-[13.5px] leading-relaxed', m.role === 'user' ? 'ml-8 rounded-xl bg-[#eef2f6] px-3.5 py-2 text-stone-900' : 'text-stone-700')}>{m.text}</div>)}
@@ -542,20 +543,20 @@ function App() {
             <form onSubmit={e => { e.preventDefault(); createPlan(goalInput); }} className="mt-6">
               <div className="flex flex-col gap-2 rounded-2xl border border-stone-300 bg-white p-2 shadow-e2 focus-within:border-stone-900 sm:flex-row sm:items-center">
                 <label htmlFor="goal-input" className="sr-only">Campaign goal and budget</label>
-                <input id="goal-input" ref={goalInputRef} maxLength={500} disabled={loading} value={goalInput} onChange={e => { setGoalInput(e.target.value); if (inputErr) setInputErr(null); }} placeholder={intakeChat.length ? 'Reply in plain words…' : 'Say hi, or describe your launch and ₹ budget…'} className="min-h-12 flex-1 bg-transparent px-3 text-base text-stone-900 placeholder-stone-400 focus:outline-none disabled:opacity-50 sm:text-[14px]" />
-                <Button type="submit" disabled={loading || !goalInput.trim()} className="w-full sm:w-auto">{loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <>Send <ArrowRight className="h-3.5 w-3.5" /></>}</Button>
+                <input id="goal-input" ref={goalInputRef} maxLength={500} disabled={loading} value={goalInput} onChange={e => { setGoalInput(e.target.value); if (inputErr) setInputErr(null); }} placeholder={intakeChat.length ? 'Reply in plain words…' : 'Describe your campaign and budget…'} className="min-h-12 flex-1 bg-transparent px-3 text-base text-stone-900 placeholder-stone-400 focus:outline-none disabled:opacity-50 sm:text-[14px]" />
+                <Button type="submit" disabled={loading || !goalInput.trim()} className="w-full sm:w-auto">{loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <>Build my plan <ArrowRight className="h-3.5 w-3.5" /></>}</Button>
               </div>
               {inputErr && <p className="mt-2 text-xs text-rose-700" role="alert">{inputErr}</p>}
             </form>
             {!intakeChat.length && <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">{EXAMPLES.map(ex => <Chip key={ex} disabled={loading} onClick={() => createPlan(ex)}>{ex}</Chip>)}</div>}
-            <p className="mt-6 text-[11px] text-stone-500">Anonymized public accounts · Fees clearly labeled Simulated · Zero invented numbers</p>
+            <p className="mt-6 text-[11px] text-stone-500">Anonymized creators · Simulated fees · Forecasts with uncertainty</p>
           </div>
-          <div className="space-y-5"><LandingIllustration />
-            <div className="space-y-3.5">
+          <div className="landing-aside"><div className="landing-aside-intro"><span>YOUR CAMPAIGN, CONSIDERED</span><h2>From a brief to a decision.</h2><p>See where your budget could go, what it might achieve, and the reasoning behind each recommendation.</p></div><LandingIllustration />
+            <details className="model-details"><summary>How the analysis works</summary><div className="space-y-3.5">
               <div className="border-l-[3px] border-emerald-700 pl-3.5"><div className="text-xs font-semibold text-stone-900">Trend Scout v3</div><p className="mt-0.5 text-xs text-stone-600">35 semantic micro-niches tracked on complete weekly shares (damped 0.15×).</p></div>
               <div className="border-l-[3px] border-[#3f5c7a] pl-3.5"><div className="text-xs font-semibold text-stone-900">Influencer Intel</div><p className="mt-0.5 text-xs text-stone-600">PyTorch + LightGBM + CatBoost · 0.4991 MAE · 79.6% empirical 80% coverage.</p></div>
               <div className="border-l-[3px] border-amber-700 pl-3.5"><div className="text-xs font-semibold text-stone-900">Campaign Auditor v2</div><p className="mt-0.5 text-xs text-stone-600">Anomaly triage (ROC-AUC 0.8629) + Gemini universal topic alignment.</p></div>
-            </div>
+            </div></details>
           </div>
         </main>
       ) : (
@@ -566,13 +567,13 @@ function App() {
               <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-500"><span className="uppercase tracking-[0.12em]">Campaign Memo</span><span>·</span><span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-amber-800">Prices simulated</span>{plan.diff_summary && <><span>·</span><span className="rounded-full border border-stone-200 bg-white px-2 py-0.5 font-medium text-stone-900 shadow-e1">{plan.diff_summary}</span></>}</div>
               <h1 className="mt-2 font-serif text-2xl font-normal tracking-tight text-stone-900 sm:text-4xl">“{plan.goal.replace(/\n/g, ' ')}”</h1>
             </div>
-            <Button variant={approved ? 'success' : 'primary'} onClick={() => setApproved(true)} disabled={approved} className="w-full sm:w-auto"><Check className="h-3.5 w-3.5" /> {approved ? 'Approved' : 'Approve plan'}</Button>
+            <Button variant={approved ? 'success' : 'primary'} onClick={() => setApproved(true)} disabled={approved} className="w-full sm:w-auto"><Check className="h-3.5 w-3.5" /> {approved ? 'Marked approved for this session' : 'Mark approved for this session'}</Button>
           </div>
 
           <section className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-[1.65fr_1fr_1fr_1fr]">
-            <div className="col-span-2 rounded-2xl border border-stone-900 bg-stone-900 p-5 text-white lg:col-span-1"><div className="text-[11px] font-medium text-stone-300">Expected views (80% range)</div><div className="mt-1 text-4xl font-medium leading-none tracking-tight tabular-nums sm:text-[46px]">{fmtNum(plan.total_mid)}</div><div className="mt-1.5 text-[11px] tabular-nums text-stone-300">{fmtNum(plan.total_low)} – {fmtNum(plan.total_high)} · 79.6% hit rate</div></div>
+            <div className="col-span-2 rounded-2xl border border-stone-900 bg-stone-900 p-5 text-white lg:col-span-1"><div className="text-[11px] font-medium text-stone-300">Expected views (80% range)</div><div className="mt-1 text-4xl font-medium leading-none tracking-tight tabular-nums sm:text-[46px]">{fmtNum(plan.total_mid)}</div><div className="mt-1.5 text-[11px] tabular-nums text-stone-300">{fmtNum(plan.total_low)} – {fmtNum(plan.total_high)} · 80% prediction range</div></div>
             <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-e1"><div className="text-[11px] font-medium text-stone-500">Allocated (sim)</div><div className="mt-1 text-xl font-medium tracking-tight tabular-nums text-stone-900 sm:text-2xl">{fmtINR(plan.spent)}</div><div className="mt-0.5 text-[11px] tabular-nums text-stone-500">of {fmtINR(plan.budget)}</div></div>
-            <div className="rounded-2xl border border-emerald-200/70 bg-[#ecfdf5] p-4"><div className="text-[11px] font-medium text-emerald-900">View-weighted like rate</div><div className="mt-1 text-xl font-medium tracking-tight tabular-nums text-emerald-950 sm:text-2xl">{plan.avg_eng_pct.toFixed(1)}%</div><div className="mt-0.5 text-[11px] text-emerald-800/80">Spearman 0.889</div></div>
+            <div className="rounded-2xl border border-emerald-200/70 bg-[#ecfdf5] p-4"><div className="text-[11px] font-medium text-emerald-900">View-weighted like rate</div><div className="mt-1 text-xl font-medium tracking-tight tabular-nums text-emerald-950 sm:text-2xl">{plan.avg_eng_pct.toFixed(1)}%</div><div className="mt-0.5 text-[11px] text-emerald-800/80">Predicted engagement</div></div>
             <div className="col-span-2 rounded-2xl border border-slate-200 bg-[#eef2f6] p-4 lg:col-span-1"><div className="text-[11px] font-medium text-slate-700">Portfolio</div><div className="mt-1 text-xl font-medium tracking-tight tabular-nums text-slate-900 sm:text-2xl">{plan.picks.length} creators</div><div className="mt-0.5 text-[11px] text-slate-600">{plan.picks.filter(p => p.audit_status === 'review_recommended').length} review-capped · {plan.trace?.cap_pct ?? (plan.budget >= 800000 ? 28 : 45)}% cap</div></div>
           </section>
 
@@ -599,7 +600,7 @@ function App() {
           )}
 
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <aside className="hidden lg:col-span-4 lg:block"><div className="flex flex-col rounded-2xl border border-stone-200 bg-white shadow-e2 lg:sticky lg:top-20 lg:h-[calc(100vh-7rem)]"><div className="border-b border-stone-200 px-4 py-3.5"><div className="text-xs font-medium text-stone-900">Revise or challenge</div><div className="text-[11px] text-stone-500">Sticky pin/drop · live charts · verified numbers</div></div>{renderChatInner('steer-input')}</div></aside>
+            <aside className="hidden lg:col-span-4 lg:block"><div className="flex flex-col rounded-2xl border border-stone-200 bg-white shadow-e2 lg:sticky lg:top-20 lg:h-[calc(100vh-7rem)]"><div className="border-b border-stone-200 px-4 py-3.5"><div className="text-xs font-medium text-stone-900">Revise or challenge</div><div className="text-[11px] text-stone-500">Ask questions or adjust the plan</div></div>{renderChatInner('steer-input')}</div></aside>
 
             <section className="space-y-3 lg:col-span-8">
               <div className="flex items-center justify-between text-[11px] text-stone-500"><h2 className="uppercase tracking-[0.12em]">Recommended Creators</h2><span>Pin, drop, or simulate custom titles</span></div>
@@ -608,7 +609,7 @@ function App() {
                   const lowPct = (p.pred_low / maxHigh) * 100, midPct = (p.pred_mid / maxHigh) * 100, highPct = (p.pred_high / maxHigh) * 100;
                   const mult = p.posts === 1 ? 1 : p.posts === 2 ? 1.88 : 2.66, basePct = Math.min(100, (p.baseline_views * mult / maxHigh) * 100), open = expanded === p.creator_id;
                   return (
-                    <article key={p.creator_id} className={cx('rounded-2xl border border-stone-200 border-l-4 bg-white p-4 shadow-e1 transition-colors', p.audit_status === 'review_recommended' ? 'border-l-amber-600' : 'border-l-[#3f5c7a]', p.diff === 'added' && 'motion-safe:animate-flash-added', p.diff === 'reduced' && 'motion-safe:animate-flash-reduced')}>
+                    <article key={p.creator_id} className={cx('rounded-2xl border border-stone-200 bg-white p-5 shadow-e1 transition-colors hover:border-stone-400', p.audit_status === 'review_recommended' ? 'border-amber-300' : 'border-stone-200', p.diff === 'added' && 'motion-safe:animate-flash-added', p.diff === 'reduced' && 'motion-safe:animate-flash-reduced')}>
                       <button type="button" onClick={() => setExpanded(open ? null : p.creator_id)} aria-expanded={open} className="group w-full text-left">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
@@ -624,7 +625,7 @@ function App() {
                         </div>
                         <p className="mt-2.5 text-[12.5px] leading-relaxed text-stone-700">{p.memo}</p>
                         <div className="mt-3.5">
-                          <div className="mb-1 flex justify-between text-[10.5px] text-stone-500 tabular-nums"><span>80% CI: <span className="text-stone-800">{fmtNum(p.pred_low)}–{fmtNum(p.pred_high)}</span></span><span className="inline-flex items-center gap-1">Mid <strong className="text-stone-900">{fmtNum(p.pred_mid)}</strong> {open ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}</span></div>
+                          <div className="mb-1 flex justify-between text-[10.5px] text-stone-500 tabular-nums"><span>80% range: <span className="text-stone-800">{fmtNum(p.pred_low)}–{fmtNum(p.pred_high)}</span></span><span className="inline-flex items-center gap-1">Mid <strong className="text-stone-900">{fmtNum(p.pred_mid)}</strong> {open ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}</span></div>
                           <div className="relative h-1.5 w-full rounded-full bg-stone-100"><div className="absolute top-0 h-full rounded-full bg-stone-300" style={{ left: `${lowPct}%`, width: `${Math.max(4, highPct - lowPct)}%` }} /><div className="absolute top-[-3px] h-3 w-[2px] bg-stone-900" style={{ left: `${midPct}%` }} /><div className="absolute top-[-2px] h-2.5 w-[2px] bg-amber-600" style={{ left: `${basePct}%` }} /></div>
                         </div>
                       </button>
@@ -640,7 +641,7 @@ function App() {
 
                       {showWork && <div className="mt-2 rounded-md bg-stone-50 px-2.5 py-1.5 font-mono text-[10px] text-stone-600 tabular-nums">CPM ₹{((p.spend_inr / Math.max(p.pred_mid, 1)) * 1000).toFixed(1)}/1K · γ={mult.toFixed(2)} · trust={p.audit_status === 'review_recommended' ? '0.85×' : '1.00×'}</div>}
                       {p.conflict_resolution && <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-2 text-[11.5px] leading-relaxed text-amber-900"><AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" /><span><strong>Disagreement settled:</strong> {p.conflict_resolution}</span></div>}
-                      {open && <div className="mt-3 space-y-1.5 border-t border-stone-100 pt-2.5"><div className="text-[10px] font-medium uppercase tracking-wider text-stone-500">Top LightGBM SHAP Residual Drivers</div>{p.shap.map((s, si) => <div key={`${s.factor}-${si}`} className="flex items-center justify-between rounded-lg bg-stone-50 px-2.5 py-1.5 text-[11px]"><span className="capitalize text-stone-700">{s.factor}</span><span className={cx('ml-2 font-mono font-medium', s.direction === 'boost' ? 'text-emerald-700' : 'text-rose-700')}>{s.impact_log >= 0 ? '+' : ''}{s.impact_log.toFixed(2)}</span></div>)}</div>}
+                      {open && <div className="mt-3 space-y-1.5 border-t border-stone-100 pt-2.5"><div className="text-[10px] font-medium uppercase tracking-wider text-stone-500">Factors behind this forecast</div>{p.shap.map((s, si) => <div key={`${s.factor}-${si}`} className="flex items-center justify-between rounded-lg bg-stone-50 px-2.5 py-1.5 text-[11px]"><span className="capitalize text-stone-700">{s.factor}</span><span className={cx('ml-2 font-mono font-medium', s.direction === 'boost' ? 'text-emerald-700' : 'text-rose-700')}>{s.impact_log >= 0 ? '+' : ''}{s.impact_log.toFixed(2)}</span></div>)}</div>}
                     </article>
                   );
                 })}
@@ -656,7 +657,7 @@ function App() {
           <button onClick={() => setMobileChatOpen(true)} className="fixed bottom-[calc(12px+env(safe-area-inset-bottom,0px))] left-4 right-4 z-30 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-stone-900 px-5 text-sm font-medium text-white shadow-e3 lg:hidden"><MessageSquare className="h-4 w-4" /> Revise or ask for a chart</button>
           {mobileChatOpen && (
             <div className="fixed inset-0 z-40 flex flex-col bg-stone-900/40 backdrop-blur-xs lg:hidden" onClick={() => setMobileChatOpen(false)}>
-              <div className="mt-auto flex h-[88dvh] flex-col rounded-t-3xl border-t border-stone-200 bg-white shadow-e3" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true"><div className="flex items-center justify-between border-b border-stone-200 px-4 py-3"><div className="text-sm font-medium text-stone-900">Revise or challenge</div><Button variant="ghost" size="sm" onClick={() => setMobileChatOpen(false)} aria-label="Close"><X className="h-4 w-4" /></Button></div>{renderChatInner('steer-input-mobile')}</div>
+              <div ref={mobileChatRef} aria-label="Revise or challenge your plan" className="mt-auto flex h-[88dvh] flex-col rounded-t-3xl border-t border-stone-200 bg-white shadow-e3" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true"><div className="flex items-center justify-between border-b border-stone-200 px-4 py-3"><div className="text-sm font-medium text-stone-900">Revise or challenge</div><Button variant="ghost" size="sm" onClick={() => setMobileChatOpen(false)} aria-label="Close"><X className="h-4 w-4" /></Button></div>{renderChatInner('steer-input-mobile')}</div>
             </div>
           )}
         </main>
