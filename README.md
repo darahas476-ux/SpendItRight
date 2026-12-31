@@ -4,7 +4,7 @@
   <img src="https://img.shields.io/badge/Live_Demo-Vercel-047857" />
   <img src="https://img.shields.io/badge/Ensemble_Log_MAE-0.4991-3f5c7a" />
   <img src="https://img.shields.io/badge/80%25_CQR_Coverage-79.6%25-0e9f8a" />
-  <img src="https://img.shields.io/badge/License-MIT-b45309" />
+  <img src="https://img.shields.io/badge/License-Apache_2.0-b45309" />
 </p>
 
 # Spend It Right — Know Before You Spend
@@ -15,7 +15,7 @@
 - **Live Backend Health:** https://spenditright.onrender.com/health
 - **Technical Report (5-Page PDF):** [`SpendItRight_Report.pdf`](./SpendItRight_Report.pdf)
 - **Demo Video File:** [`demo.mp4`](./demo.mp4) (`1280×720`, `60 fps`, `8.26 MB`)
-- **License:** [MIT](./LICENSE)
+- **License:** [Apache-2.0](./LICENSE)
 
 ---
 
@@ -126,3 +126,21 @@ npm run dev
 - **Snapshot metrics & missing followers:** Cumulative views at trending capture date (not fixed T+7d) and `0/1,438` subscriber counts (baseline proxies via pre-cutoff historical views).
 - **Simulated pricing & unlabeled anomalies:** Power-law CPM fees approximate market pricing; Campaign Auditor flags prompt human review and are never accusations of bots or fraud.
 - **Precomputed ensemble serving:** The 512MB production backend serves precomputed 3-family ensemble outputs for the roster while `/api/simulate` runs live LightGBM inference.
+
+---
+
+## Team & Contributions — Auth2AI
+
+| Member | Role | Contributions |
+| :--- | :--- | :--- |
+| **[Darahas Thandra](https://www.linkedin.com/in/darahas-thandra-7a7029442)** · [GitHub](https://github.com/darahas476-ux) | **Project Creator & Lead Engineer** | Designed and built the end-to-end system: Kaggle data pipeline & anonymization (`59,955` posts, `1,438` creators), all three ML agents (**Trend Scout**, **Influencer Intel** 3-family PyTorch + LightGBM + CatBoost ensemble & split-conformal 80% calibration, **Campaign Auditor** IsolationForest & topic matching), SHAP drivers, `SciPy HiGHS` MILP optimizer & conflict policy, FastAPI backend with Gemini multi-key failover & guardrails, live LightGBM `/api/simulate` endpoint, React/TypeScript/Tailwind frontend, automated `pytest` & QA suite, cloud deployment (Render + Vercel), 5-page technical report, and 2-minute demo video. |
+| **[Hasita Devaraju](https://www.linkedin.com/in/hasita-devaraju-82503542a/)** · [GitHub](https://github.com/hasitadevaraju27-eng) | **QA Testing & Product Review** | Conducted live end-to-end testing on the deployed web app, identified edge-case defects (plural budget parsing, cold-start fallback & timeout behavior, and cross-vertical brand relevance feedback on sample briefs), reviewed the 5-page report, and provided UX feedback for the final demo flow. |
+
+---
+
+## Attribution & Citation
+
+Original project created, engineered, and maintained by **Darahas Thandra** (`github.com/darahas476-ux`).  
+If you fork, adapt, or repost this repository, please keep this attribution, the `LICENSE`, the `NOTICE` file, and the original repository link intact:
+
+> *Spend It Right — AI-Native Creator Campaign Co-Pilot*, by Darahas Thandra (Team Auth2AI), UDGAM '27 EnCode × Live2.ai, https://github.com/darahas476-ux/SpendItRight
