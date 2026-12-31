@@ -1,3 +1,7 @@
+
+
+Uploading Spend-It-Right-9MB.mp4…
+
 # Spend It Right — AI-Native Creator Campaign Co-Pilot
 
 **UDGAM '27 · E-Cell IIT Guwahati · EnCode × Live2.ai**
