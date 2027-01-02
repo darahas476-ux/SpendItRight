@@ -6,37 +6,38 @@
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #e7e5e4; color: #1c1917; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; font-size: 8.8pt; line-height: 1.38; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { width: 210mm; height: 297mm; margin: 8mm auto; background: #faf9f7; padding: 12mm 14mm 12mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+  body { margin: 0; background: #e7e5e4; color: #1c1917; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; font-size: 8.3pt; line-height: 1.33; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; margin: 8mm auto; background: #faf9f7; padding: 10mm 13mm 14mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; box-shadow: 0 8px 28px rgba(0,0,0,.12); }
   .page:last-child { page-break-after: auto; break-after: auto; }
   @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; } }
 
   h1, h2, h3 { margin: 0; font-weight: 500; color: #141413; }
   .serif { font-family: Georgia, "Times New Roman", serif; }
-  .eyebrow { font-size: 7.2pt; letter-spacing: .13em; text-transform: uppercase; color: #78716c; font-weight: 600; }
-  .rule { border: 0; border-top: 1px solid #d6d3d1; margin: 7pt 0 9pt; }
-  .card { background: #fff; border: 1px solid #e7e5e4; border-radius: 7pt; padding: 8pt 10pt; }
+  .eyebrow { font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; color: #78716c; font-weight: 600; }
+  .rule { border: 0; border-top: 1px solid #d6d3d1; margin: 6pt 0 8pt; }
+  .card { background: #fff; border: 1px solid #e7e5e4; border-radius: 7pt; padding: 6.5pt 9pt; }
   .muted { color: #57534e; }
-  .small { font-size: 7.8pt; }
-  .tiny { font-size: 6.9pt; color: #78716c; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
-  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7pt; }
-  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7pt; }
-  .kpi { background: #fff; border: 1px solid #e7e5e4; border-radius: 7pt; padding: 6.5pt 8.5pt; }
-  .kpi .v { font-size: 14pt; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-top: 1.5pt; }
-  .kpi .l { font-size: 6.8pt; color: #78716c; text-transform: uppercase; letter-spacing: .06em; }
-  table { width: 100%; border-collapse: collapse; font-size: 7.7pt; font-variant-numeric: tabular-nums; background: #fff; border: 1px solid #e7e5e4; border-radius: 6pt; overflow: hidden; }
-  th { background: #f5f5f4; color: #44403c; font-weight: 600; text-align: left; padding: 4pt 6pt; border-bottom: 1px solid #e7e5e4; font-size: 7.1pt; }
-  td { padding: 3.7pt 6pt; border-bottom: 1px solid #f0efed; vertical-align: top; }
+  .small { font-size: 7.4pt; line-height: 1.32; }
+  .tiny { font-size: 6.7pt; color: #78716c; line-height: 1.28; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7pt; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6.5pt; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6.5pt; }
+  .kpi { background: #fff; border: 1px solid #e7e5e4; border-radius: 7pt; padding: 6pt 8pt; }
+  .kpi .v { font-size: 13.5pt; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-top: 1pt; }
+  .kpi .l { font-size: 6.6pt; color: #78716c; text-transform: uppercase; letter-spacing: .06em; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.3pt; font-variant-numeric: tabular-nums; background: #fff; border: 1px solid #e7e5e4; border-radius: 6pt; overflow: hidden; }
+  th { background: #f5f5f4; color: #44403c; font-weight: 600; text-align: left; padding: 3.5pt 5.5pt; border-bottom: 1px solid #e7e5e4; font-size: 6.9pt; }
+  td { padding: 3.1pt 5.5pt; border-bottom: 1px solid #f0efed; vertical-align: top; }
   tr:last-child td { border-bottom: 0; }
   tr.best td { background: #f5f5f4; font-weight: 600; color: #141413; }
-  .pill { display: inline-block; font-size: 6.8pt; padding: 1.5pt 5pt; border-radius: 99pt; border: 1px solid #d6d3d1; background: #fff; color: #44403c; margin-right: 3pt; margin-bottom: 2pt; }
+  .pill { display: inline-block; font-size: 6.6pt; padding: 1pt 4.5pt; border-radius: 99pt; border: 1px solid #d6d3d1; background: #fff; color: #44403c; }
   .pill-warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
   .pill-ok { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
-  ul { margin: 3pt 0 0; padding-left: 12pt; }
-  li { margin-bottom: 2pt; }
-  .foot { position: absolute; left: 14mm; right: 14mm; bottom: 7.5mm; border-top: 1px solid #e7e5e4; padding-top: 3.5pt; display: flex; justify-content: space-between; font-size: 6.8pt; color: #78716c; }
-  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 7.3pt; background: #f5f5f4; padding: 0.5pt 2.5pt; border-radius: 3pt; }
+  ul { margin: 2.5pt 0 0; padding-left: 11pt; }
+  li { margin-bottom: 1.5pt; }
+  .foot { position: absolute; left: 13mm; right: 13mm; bottom: 7mm; border-top: 1px solid #e7e5e4; padding-top: 3pt; display: flex; justify-content: space-between; font-size: 6.8pt; color: #78716c; }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 7pt; background: #f5f5f4; padding: 0.5pt 2.5pt; border-radius: 3pt; }
+  a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -44,122 +45,122 @@
 <!-- ==================== PAGE 1 ==================== -->
 <section class="page">
   <div style="display:flex;justify-content:space-between;align-items:center">
-    <span class="eyebrow">UDGAM '27 · E-Cell IIT Guwahati · EnCode × Live2.ai</span>
+    <span class="eyebrow">UDGAM '27 · E-Cell IIT Guwahati · EnCode × Live2.ai · Team Auth2AI</span>
     <span class="pill">Technical Report</span>
   </div>
 
-  <div style="margin-top:12pt">
-    <h1 class="serif" style="font-size:27pt;line-height:1.06;letter-spacing:-.02em">Spend It Right</h1>
-    <p class="serif muted" style="font-size:12pt;margin:4pt 0 0">An AI-Native Co-Pilot for Planning Creator Campaigns Before Money Is Spent</p>
+  <div style="margin-top:10pt">
+    <h1 class="serif" style="font-size:26pt;line-height:1.05;letter-spacing:-.02em">Spend It Right</h1>
+    <p class="serif muted" style="font-size:11.5pt;margin:3pt 0 0">An AI-Native Co-Pilot for Planning Creator Campaigns Before Money Is Spent</p>
   </div>
 
-  <div class="card" style="margin-top:8pt;background:#f5f5f4;padding:6pt 9pt;font-size:7.4pt;line-height:1.55">
-    <strong>Live Prototype:</strong> <a href="https://spend-it-right-two.vercel.app/" style="color:#047857;font-weight:600;text-decoration:none">spend-it-right-two.vercel.app</a> &nbsp;|&nbsp;
-    <strong>GitHub Repo:</strong> <a href="https://github.com/darahas476-ux/SpendItRight" style="color:#1d4ed8;font-weight:600;text-decoration:none">github.com/darahas476-ux/SpendItRight</a> &nbsp;|&nbsp;
-    <strong>2-Min Demo:</strong> <a href="https://github.com/darahas476-ux/SpendItRight/blob/main/demo.mp4" style="color:#7c3aed;font-weight:600;text-decoration:none">Watch demo.mp4</a><br/>
-    <strong>API Health:</strong> <a href="https://spenditright.onrender.com/health" style="color:#57534e;text-decoration:none">spenditright.onrender.com/health</a> &nbsp;|&nbsp;
+  <div class="card" style="margin-top:8pt;background:#f5f5f4;padding:6pt 9pt;font-size:7.3pt;line-height:1.5">
+    <strong>Live Prototype:</strong> <a href="https://spend-it-right-two.vercel.app/" style="color:#047857">spend-it-right-two.vercel.app</a> &nbsp;|&nbsp;
+    <strong>GitHub Repo:</strong> <a href="https://github.com/darahas476-ux/SpendItRight">github.com/darahas476-ux/SpendItRight</a> &nbsp;|&nbsp;
+    <strong>2-Min Demo:</strong> <a href="https://github.com/darahas476-ux/SpendItRight/raw/main/demo.mp4" style="color:#7c3aed">Download/Watch demo.mp4</a> <em>(+ in ZIP)</em><br/>
+    <strong>API Health:</strong> <a href="https://spenditright.onrender.com/health" style="color:#57534e">spenditright.onrender.com/health</a> &nbsp;|&nbsp;
     <strong>Team Auth2AI:</strong> Darahas Thandra (Creator &amp; Lead Engineer) &amp; Hasita Devaraju (QA &amp; Review)
   </div>
 
   <hr class="rule" />
 
-  <p style="font-size:9.3pt;margin:0 0 9pt;color:#292524">
+  <p style="font-size:8.8pt;margin:0 0 8pt;color:#292524">
     Brand managers usually pick creators using search filters, follower counts, and guesswork—committing budget before knowing whether reach will hold or engagement is unusual. <strong>Spend It Right</strong> replaces forms and static dashboards with one interactive campaign memo driven by <strong>three trained ML agents</strong>, a <strong>mathematical MILP optimizer</strong>, and a <strong>zero-hallucination Gemini orchestration layer</strong>. A manager states a goal in plain words; the system asks only what would change the plan, allocates rupees with calibrated 80% uncertainty ranges, settles agent disagreements transparently, and re-optimizes live when challenged.
   </p>
 
-  <div class="grid4" style="margin-bottom:9pt">
+  <div class="grid4" style="margin-bottom:8pt">
     <div class="kpi"><div class="l">Cleaned / Modeled</div><div class="v">58,517</div><div class="tiny">59,955 raw · 1,438 IDs</div></div>
     <div class="kpi"><div class="l">3-Family Ensemble MAE</div><div class="v">0.4991</div><div class="tiny">vs 0.5225 avg (−4.5%)</div></div>
     <div class="kpi"><div class="l">80% Interval Coverage</div><div class="v">79.6%</div><div class="tiny">14,140 unseen future posts</div></div>
     <div class="kpi"><div class="l">Auditor Injection AUC</div><div class="v">0.8629</div><div class="tiny">78.0% recall @ 10% FPR</div></div>
   </div>
 
-  <div class="card" style="margin-bottom:9pt;padding:7pt 9pt">
-    <div class="eyebrow" style="margin-bottom:4pt">System Architecture — One Coherent Co-Pilot, Zero LLM-Invented Numbers</div>
-    <svg viewBox="0 0 700 164" width="100%" style="display:block" xmlns="http://www.w3.org/2000/svg">
+  <div class="card" style="margin-bottom:8pt;padding:6.5pt 9pt">
+    <div class="eyebrow" style="margin-bottom:3pt">System Architecture — One Coherent Co-Pilot, Zero LLM-Invented Numbers</div>
+    <svg viewBox="0 0 700 156" width="100%" style="display:block" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#78716c"/>
         </marker>
       </defs>
-      <rect x="6" y="48" width="110" height="64" rx="8" fill="#faf9f7" stroke="#1c1917" stroke-width="1.2"/>
-      <text x="61" y="70" font-size="9" font-weight="600" text-anchor="middle" fill="#141413">Brand Manager</text>
-      <text x="61" y="84" font-size="7.2" text-anchor="middle" fill="#57534e">Plain-word goal</text>
-      <text x="61" y="96" font-size="7.2" text-anchor="middle" fill="#57534e">&amp; live pushback</text>
+      <rect x="6" y="44" width="110" height="64" rx="8" fill="#faf9f7" stroke="#1c1917" stroke-width="1.2"/>
+      <text x="61" y="66" font-size="9" font-weight="600" text-anchor="middle" fill="#141413">Brand Manager</text>
+      <text x="61" y="80" font-size="7.2" text-anchor="middle" fill="#57534e">Plain-word goal</text>
+      <text x="61" y="92" font-size="7.2" text-anchor="middle" fill="#57534e">&amp; live pushback</text>
 
-      <rect x="148" y="32" width="122" height="96" rx="8" fill="#fff" stroke="#a8a29e" stroke-width="1.1"/>
-      <text x="209" y="50" font-size="8.5" font-weight="600" text-anchor="middle" fill="#141413">Gemini Orchestrator</text>
-      <text x="209" y="62" font-size="6.8" text-anchor="middle" fill="#57534e">gemini-3.5-flash-lite (failover)</text>
-      <line x1="160" y1="70" x2="258" y2="70" stroke="#e7e5e4"/>
-      <text x="209" y="83" font-size="6.9" text-anchor="middle" fill="#44403c">• User-turn intake parser</text>
-      <text x="209" y="95" font-size="6.9" text-anchor="middle" fill="#44403c">• Intent JSON + 12s timeout</text>
-      <text x="209" y="107" font-size="6.9" text-anchor="middle" fill="#92400e">• INR digit &amp; tone guard</text>
-      <text x="209" y="119" font-size="6.9" text-anchor="middle" fill="#57534e">• A2UI declarative widgets</text>
+      <rect x="148" y="28" width="122" height="96" rx="8" fill="#fff" stroke="#a8a29e" stroke-width="1.1"/>
+      <text x="209" y="46" font-size="8.5" font-weight="600" text-anchor="middle" fill="#141413">Gemini Orchestrator</text>
+      <text x="209" y="58" font-size="6.8" text-anchor="middle" fill="#57534e">gemini-3.5-flash-lite (failover)</text>
+      <line x1="160" y1="66" x2="258" y2="66" stroke="#e7e5e4"/>
+      <text x="209" y="79" font-size="6.9" text-anchor="middle" fill="#44403c">• User-turn intake parser</text>
+      <text x="209" y="91" font-size="6.9" text-anchor="middle" fill="#44403c">• Intent JSON + 12s timeout</text>
+      <text x="209" y="103" font-size="6.9" text-anchor="middle" fill="#92400e">• INR digit &amp; tone guard</text>
+      <text x="209" y="115" font-size="6.9" text-anchor="middle" fill="#57534e">• A2UI declarative widgets</text>
 
-      <rect x="302" y="8" width="144" height="42" rx="7" fill="#f0fdf4" stroke="#86efac"/>
-      <text x="374" y="25" font-size="8.3" font-weight="600" text-anchor="middle" fill="#166534">1. Trend Scout</text>
-      <text x="374" y="38" font-size="6.8" text-anchor="middle" fill="#3f6212">35 micro-niches + weekly share</text>
+      <rect x="302" y="6" width="144" height="40" rx="7" fill="#f0fdf4" stroke="#86efac"/>
+      <text x="374" y="23" font-size="8.3" font-weight="600" text-anchor="middle" fill="#166534">1. Trend Scout</text>
+      <text x="374" y="35" font-size="6.8" text-anchor="middle" fill="#3f6212">35 micro-niches + weekly share</text>
 
-      <rect x="302" y="60" width="144" height="44" rx="7" fill="#f5f5f4" stroke="#1c1917" stroke-width="1.2"/>
-      <text x="374" y="77" font-size="8.3" font-weight="600" text-anchor="middle" fill="#141413">2. Influencer Intel</text>
-      <text x="374" y="89" font-size="6.8" text-anchor="middle" fill="#57534e">PyTorch + LGB + CB · Eng · SHAP</text>
-      <text x="374" y="98" font-size="6.4" text-anchor="middle" fill="#78716c">Split-conformal 80% range</text>
+      <rect x="302" y="56" width="144" height="44" rx="7" fill="#f5f5f4" stroke="#1c1917" stroke-width="1.2"/>
+      <text x="374" y="73" font-size="8.3" font-weight="600" text-anchor="middle" fill="#141413">2. Influencer Intel</text>
+      <text x="374" y="85" font-size="6.8" text-anchor="middle" fill="#57534e">PyTorch + LGB + CB · Eng · SHAP</text>
+      <text x="374" y="94" font-size="6.4" text-anchor="middle" fill="#78716c">Split-conformal 80% range</text>
 
-      <rect x="302" y="114" width="144" height="42" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
-      <text x="374" y="131" font-size="8.3" font-weight="600" text-anchor="middle" fill="#92400e">3. Campaign Auditor</text>
-      <text x="374" y="144" font-size="6.8" text-anchor="middle" fill="#78350f">IsolationForest + topic fit</text>
+      <rect x="302" y="108" width="144" height="40" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+      <text x="374" y="125" font-size="8.3" font-weight="600" text-anchor="middle" fill="#92400e">3. Campaign Auditor</text>
+      <text x="374" y="137" font-size="6.8" text-anchor="middle" fill="#78350f">IsolationForest + topic fit</text>
 
-      <rect x="478" y="36" width="106" height="88" rx="8" fill="#fff" stroke="#1c1917" stroke-width="1.2"/>
-      <text x="531" y="55" font-size="8.3" font-weight="600" text-anchor="middle" fill="#141413">Conflict Policy</text>
-      <text x="531" y="66" font-size="8.3" font-weight="600" text-anchor="middle" fill="#141413">&amp; Optimizer</text>
-      <line x1="490" y1="74" x2="572" y2="74" stroke="#e7e5e4"/>
-      <text x="531" y="87" font-size="6.7" text-anchor="middle" fill="#44403c">SciPy HiGHS MILP</text>
-      <text x="531" y="98" font-size="6.7" text-anchor="middle" fill="#44403c">Smooth power-law CPM</text>
-      <text x="531" y="109" font-size="6.7" text-anchor="middle" fill="#44403c">28%/45% cap · γ=[1,.88,.78]</text>
-      <text x="531" y="119" font-size="6.7" text-anchor="middle" fill="#92400e">Flagged → 1 test post</text>
+      <rect x="478" y="32" width="106" height="88" rx="8" fill="#fff" stroke="#1c1917" stroke-width="1.2"/>
+      <text x="531" y="51" font-size="8.3" font-weight="600" text-anchor="middle" fill="#141413">Conflict Policy</text>
+      <text x="531" y="62" font-size="8.3" font-weight="600" text-anchor="middle" fill="#141413">&amp; Optimizer</text>
+      <line x1="490" y1="70" x2="572" y2="70" stroke="#e7e5e4"/>
+      <text x="531" y="83" font-size="6.7" text-anchor="middle" fill="#44403c">SciPy HiGHS MILP</text>
+      <text x="531" y="94" font-size="6.7" text-anchor="middle" fill="#44403c">Smooth power-law CPM</text>
+      <text x="531" y="105" font-size="6.7" text-anchor="middle" fill="#44403c">28%/45% cap · γ=[1,.88,.78]</text>
+      <text x="531" y="115" font-size="6.7" text-anchor="middle" fill="#92400e">Flagged → 1 test post</text>
 
-      <rect x="612" y="42" width="82" height="76" rx="8" fill="#1c1917"/>
-      <text x="653" y="66" font-size="8.3" font-weight="600" text-anchor="middle" fill="#fff">Living Memo</text>
-      <text x="653" y="79" font-size="6.7" text-anchor="middle" fill="#d6d3d1">React TSX UI</text>
-      <text x="653" y="91" font-size="6.7" text-anchor="middle" fill="#d6d3d1">CI + Charts</text>
-      <text x="653" y="103" font-size="6.7" text-anchor="middle" fill="#d6d3d1">Slider + Diffs</text>
+      <rect x="612" y="38" width="82" height="76" rx="8" fill="#1c1917"/>
+      <text x="653" y="62" font-size="8.3" font-weight="600" text-anchor="middle" fill="#fff">Living Memo</text>
+      <text x="653" y="75" font-size="6.7" text-anchor="middle" fill="#d6d3d1">React TSX UI</text>
+      <text x="653" y="87" font-size="6.7" text-anchor="middle" fill="#d6d3d1">CI + Charts</text>
+      <text x="653" y="99" font-size="6.7" text-anchor="middle" fill="#d6d3d1">Pin/Drop + Sim</text>
 
-      <line x1="116" y1="80" x2="146" y2="80" stroke="#78716c" stroke-width="1.2" marker-end="url(#arr)"/>
-      <line x1="270" y1="62" x2="300" y2="29" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
-      <line x1="270" y1="80" x2="300" y2="80" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
-      <line x1="270" y1="98" x2="300" y2="134" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
-      <line x1="446" y1="29" x2="476" y2="60" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
-      <line x1="446" y1="80" x2="476" y2="80" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
-      <line x1="446" y1="134" x2="476" y2="100" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
-      <line x1="584" y1="80" x2="610" y2="80" stroke="#78716c" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="116" y1="76" x2="146" y2="76" stroke="#78716c" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="270" y1="58" x2="300" y2="26" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
+      <line x1="270" y1="76" x2="300" y2="76" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
+      <line x1="270" y1="94" x2="300" y2="128" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
+      <line x1="446" y1="26" x2="476" y2="56" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
+      <line x1="446" y1="76" x2="476" y2="76" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
+      <line x1="446" y1="128" x2="476" y2="96" stroke="#78716c" stroke-width="1.1" marker-end="url(#arr)"/>
+      <line x1="584" y1="76" x2="610" y2="76" stroke="#78716c" stroke-width="1.2" marker-end="url(#arr)"/>
     </svg>
   </div>
 
-  <div class="grid2" style="margin-bottom:9pt">
+  <div class="grid2" style="margin-bottom:8pt">
     <div class="card">
       <div class="eyebrow">Key Engineering Choices</div>
       <ul class="small">
-        <li><strong>Lean architecture (no LangGraph bloat):</strong> Three focused backend modules (<code>optimizer.py</code>, <code>llm_copilot.py</code>, <code>main.py</code>) keep every tool accountable, fast, and easy to reproduce.</li>
-        <li><strong>Zero LLM number invention:</strong> Every rupee, view range, and like rate comes from our ML models and MILP solver. A regex INR guard blocks any drifted figure; no silent demo masquerading on API errors.</li>
-        <li><strong>A2UI-style native widgets:</strong> Backend emits declarative widget JSON (<code>budget_split</code>, <code>reach_bars</code>, <code>trend_bars</code>, <code>budget_diff</code>) rendered natively in React without bloated libraries.</li>
+        <li><strong>Lean architecture (no LangGraph bloat):</strong> Focused modules (<code>optimizer.py</code>, <code>llm_copilot.py</code>, <code>simulator.py</code>, <code>main.py</code>) keep every tool accountable, fast, and reproducible.</li>
+        <li><strong>Zero LLM number invention:</strong> Every rupee, view range, and like rate comes from ML models + MILP. Regex INR guard rejects drifted figures; explicit retry banner avoids silent demo masquerading.</li>
+        <li><strong>Live inference + A2UI widgets:</strong> <code>/api/simulate</code> runs live LightGBM inference on custom sponsored titles; backend emits declarative widget JSON natively rendered in React.</li>
       </ul>
     </div>
     <div class="card">
       <div class="eyebrow">All 4 Mandatory PDF Checks Verified</div>
       <ul class="small">
         <li><strong>Check 1 (Temporal Holdout):</strong> Trained ≤ Jul 25, 2023 15:24 UTC; tested on <strong>14,140 newer posts</strong> (≥ 15:30 UTC, zero overlap).</li>
-        <li><strong>Check 2 (Two Baselines):</strong> Beats recent 5-post mean (`0.4991 vs 0.5225` Log MAE) and <strong>live Gemini guess</strong> on same 39-post slice (`0.6738 vs 0.7024`).</li>
-        <li><strong>Check 3 (Calibration):</strong> Split-conformal 80% range captures <strong>79.6%</strong> of real unseen future posts (`q80=0.7799`).</li>
-        <li><strong>Check 4 (Backtest + Ablation):</strong> Beats biggest-reach baseline across ₹4L–₹15L (`+82.1%` at ₹10L smooth CPM; `+11.2%` uncapped; `29.0%` ablation shift).</li>
+        <li><strong>Check 2 (Two Baselines):</strong> Beats recent 5-post mean (<code>0.4991 vs 0.5225</code> Log MAE) and <strong>live Gemini guess</strong> on same <code>n=120</code> slice (<code>0.5359 vs 0.5781</code>).</li>
+        <li><strong>Check 3 (Calibration):</strong> Split-conformal 80% range captures <strong>79.6%</strong> of real unseen future posts (<code>q80=0.7799</code>).</li>
+        <li><strong>Check 4 (Backtest + Ablation):</strong> Beats biggest-reach baseline across ₹4L–₹15L (<code>+82.1%</code> at ₹10L smooth CPM; <code>+11.2%</code> uncapped; <code>29.0%</code> ablation shift).</li>
       </ul>
     </div>
   </div>
 
   <div class="card" style="background:#f5f5f4">
     <div class="eyebrow">Stack &amp; Security Hygiene</div>
-    <p class="small muted" style="margin:2.5pt 0 0">
+    <p class="small muted" style="margin:2pt 0 0">
       <strong>Training (Kaggle Tesla T4):</strong> PyTorch 2.11, <code>all-MiniLM-L6-v2</code>, LightGBM, CatBoost, SHAP, scikit-learn, SciPy HiGHS. &nbsp;
-      <strong>Production App:</strong> FastAPI on Render + React 19 / TypeScript / Tailwind v4 on Vercel with locked CORS, per-IP rate limiting, security headers, and strict <code>Creator_XXXX</code> anonymization.
+      <strong>Production App:</strong> FastAPI on Render + React 19 / TypeScript / Tailwind v4 on Vercel with locked CORS, 45 req/min rate limit, security headers, and strict <code>Creator_XXXX</code> anonymization.
     </p>
   </div>
 
@@ -169,82 +170,81 @@
 <!-- ==================== PAGE 2 ==================== -->
 <section class="page">
   <div class="eyebrow">Section 2 · Data, Privacy &amp; Specialist Agents</div>
-  <h2 class="serif" style="font-size:18pt;margin-top:2pt">Public Data Pipeline, Anonymization &amp; The Three Agents</h2>
+  <h2 class="serif" style="font-size:17pt;margin-top:2pt">Public Data Pipeline, Anonymization &amp; The Three Agents</h2>
   <hr class="rule" />
 
-  <div class="grid2" style="margin-bottom:9pt">
+  <div class="grid2" style="margin-bottom:7pt">
     <div class="card">
       <div class="eyebrow">Source &amp; Temporal Integrity</div>
       <ul class="small">
-        <li><strong>Public dataset:</strong> Kaggle <code>rsrishav/youtube-trending-video-dataset</code> (<code>IN_youtube_trending_data.csv</code>), Indian public YouTube posts.</li>
-        <li><strong>Continuous block:</strong> Filtered strictly <code>&lt; 2024-04-16</code> to exclude the Apr 2024–Dec 2026 collection gap.</li>
-        <li><strong>Deduplication &amp; history:</strong> Kept latest snapshot per <code>video_id</code> and creators with ≥8 posts → <strong>59,955 cleaned posts</strong> (`45,815` train / `14,140` test) across <strong>1,438 creators</strong>; <strong>58,517 modeled rows</strong> after dropping each creator’s 1st post (`prev_count ≥ 1`).</li>
-        <li><strong>Zero-overlap split:</strong> Train max <code>2023-07-25 15:24:40 UTC</code> &lt; Test min <code>2023-07-25 15:30:00 UTC</code> (`155` full train weeks / `38` full test weeks).</li>
+        <li><strong>Public source:</strong> Kaggle <code>rsrishav/youtube-trending-video-dataset</code> (<code>IN_youtube_trending_data.csv</code>), filtered <code>&lt; 2024-04-16</code> (continuous block).</li>
+        <li><strong>Deduplication &amp; history:</strong> Kept latest snapshot per <code>video_id</code> and creators with ≥8 posts → <strong>59,955 cleaned posts</strong> (<code>45,815</code> train / <code>14,140</code> test), <strong>1,438 creators</strong>, <strong>58,517 modeled rows</strong> (<code>prev_count ≥ 1</code>).</li>
+        <li><strong>Zero-overlap split:</strong> Train max <code>2023-07-25 15:24:40 UTC</code> &lt; Test min <code>2023-07-25 15:30:00 UTC</code> (<code>155</code> full train weeks / <code>38</code> full test weeks).</li>
       </ul>
     </div>
     <div class="card">
       <div class="eyebrow">Simulated Pricing &amp; Privacy Compliance</div>
       <ul class="small">
-        <li><strong>Strict anonymization:</strong> Mapped channels to <code>Creator_0001</code>–<code>Creator_xxxx</code>; scrubbed handles, URLs, emails, and channel names. Verified on disk: <strong>0 URLs, 0 @handles, 0 emails, 0 raw-name columns</strong>.</li>
-        <li><strong>Clean topic labels:</strong> Personal/creator-adjacent tokens scrubbed from micro-niche display names and <code>creator_topics.json</code>.</li>
-        <li><strong>Smooth simulated fees:</strong> Power-law CPM curve (<code>1200 + train_median_views^0.81 × 1.48</code>, min ₹12,000) built strictly from pre-cutoff train medians—eliminating our earlier ₹3.5L ceiling cliff—and labeled <strong>Simulated</strong> everywhere.</li>
+        <li><strong>Strict anonymization:</strong> Mapped channels to <code>Creator_XXXX</code>; scrubbed handles, URLs, emails, and names. Disk scan: <strong>0 URLs, 0 @handles, 0 emails, 0 raw-name columns</strong>.</li>
+        <li><strong>Clean topic labels:</strong> Personal tokens scrubbed from micro-niche labels and <code>creator_topics.json</code>.</li>
+        <li><strong>Smooth simulated fees:</strong> Power-law CPM (<code>1200 + train_median_views^0.81 × 1.48</code>, min ₹12K) built from train medians—eliminating the ₹3.5L cliff—labeled <strong>Simulated</strong> everywhere.</li>
       </ul>
     </div>
   </div>
 
-  <div class="eyebrow" style="margin:4pt 0 4pt">The Three Specialist Agents (Unified Behind One Decision)</div>
-  <table style="margin-bottom:9pt">
+  <div class="eyebrow" style="margin:2pt 0 3pt">The Three Specialist Agents (Unified Behind One Decision)</div>
+  <table style="margin-bottom:7pt">
     <thead>
       <tr><th style="width:16%">Agent</th><th style="width:27%">Model / Method</th><th style="width:30%">Strictly Causal Inputs</th><th style="width:27%">Output Into Plan</th></tr>
     </thead>
     <tbody>
       <tr>
         <td><strong>Trend Scout</strong><br/><span class="tiny">Topic momentum</span></td>
-        <td>Complete-week category share Ridge forecaster (lags 1–4) + <strong>MiniBatchKMeans (35 semantic niches)</strong> on MiniLM embeddings + 14 niche keywords</td>
+        <td>Complete-week category share Ridge forecaster + <strong>MiniBatchKMeans (35 semantic niches)</strong> on MiniLM embeddings + 14 niche keywords</td>
         <td>Timestamps &amp; title/tag embeddings on 155 <em>complete</em> train weeks (dropped 1 partial cutoff week after audit caught a 26.7% artifact).</td>
         <td>Blended category + micro-niche growth score (rising / steady / declining). <strong>Damped 0.15×</strong> due to noisy macro shifts.</td>
       </tr>
       <tr>
         <td><strong>Influencer Intel</strong><br/><span class="tiny">Views + Eng + SHAP</span></td>
-        <td><strong>3-family residual ensemble:</strong> 45% PyTorch GPU Multi-Quantile NN (<code>all-MiniLM-L6-v2</code> + creator/cat emb + Pinball Loss) + 30% LightGBM (L1) + 25% CatBoost (MAE) + LightGBM <code>like_rate</code> model</td>
+        <td><strong>3-family residual ensemble:</strong> 45% PyTorch GPU Multi-Quantile NN + 30% LightGBM (L1) + 25% CatBoost (MAE) + LightGBM <code>like_rate</code> model</td>
         <td>22 causal <code>shift(1)</code> features: rolling 5/20-post mean, median, std, like/comment rates, upload gap, cyclical time, title/tag features, past category momentum.</td>
         <td>Predicted views vs baseline, <strong>split-conformal 80% range</strong> (<code>q80=0.7799</code>), predicted like rate %, and LightGBM SHAP residual drivers.</td>
       </tr>
       <tr>
         <td><strong>Campaign Auditor</strong><br/><span class="tiny">Risk &amp; brand fit</span></td>
-        <td><strong>IsolationForest</strong> (<code>n=200</code>, <code>contamination=0.10</code>, train-only) + 8-vertical brand-fit gating using <code>creator_topics.json</code> (top 15 train terms/creator)</td>
+        <td><strong>IsolationForest</strong> (<code>n=200</code>, <code>contamination=0.10</code>, train-only) + Gemini &amp; 8-vertical brand-fit gating using <code>creator_topics.json</code></td>
         <td>8 behavioral stats: median/max-Z like &amp; comment rates, view volatility, &gt;4× spike rate, missing/disabled engagement rates + real post topics.</td>
         <td>Neutral status (<code>1,252 normal</code> | <code>178 review_recommended</code>), 0–1 risk score, plain review notes, and off-topic exclusion.</td>
       </tr>
     </tbody>
   </table>
 
-  <div class="grid2" style="margin-bottom:9pt">
+  <div class="grid2" style="margin-bottom:7pt">
     <div class="card">
-      <div class="eyebrow" style="margin-bottom:3pt">Explicit Agent Disagreement Policy</div>
-      <p class="small muted" style="margin:0 0 4pt">We detected <strong>80 real disagreement creators</strong> (<code>review_recommended</code> &amp; <code>trend_score &gt; 0.03</code>; 123 at <code>&gt; 0</code>). Rather than silently dropping or blindly spending:</p>
+      <div class="eyebrow" style="margin-bottom:2pt">Explicit Agent Disagreement Policy</div>
+      <p class="small muted" style="margin:0 0 3pt">We detected <strong>80 real disagreement creators</strong> (<code>review_recommended</code> &amp; <code>trend_score &gt; 0.03</code>; 123 at <code>&gt; 0</code>). Rather than dropping silently or spending blindly:</p>
       <ul class="small">
-        <li><strong>Rising topic + Review flag:</strong> Keep eligible, apply <strong>0.85× trust discount</strong>, cap to <strong>1 test post max</strong>, and display a neutral amber disagreement note.</li>
+        <li><strong>Rising topic + Review flag:</strong> Keep eligible, apply <strong>0.85× trust discount</strong>, cap to <strong>1 test post max</strong>, and show a Conflict Spotlight banner.</li>
         <li><strong>Strong creator + Cooling topic:</strong> Mildly damped (<code>0.15×</code> trend factor); retained if cost/expected-view dominates.</li>
         <li><strong>Over diversification cap:</strong> Excluded above <strong>28%</strong> (≥₹8L) or <strong>45%</strong> (&lt;₹8L), explained in <em>“Why not X?”</em>.</li>
-        <li><strong>User override:</strong> Toggling <em>“Clean only”</em> or dragging budget re-solves deterministically with live diffs.</li>
+        <li><strong>Sticky Pin / Drop:</strong> Manager overrides persist deterministically across all future cuts.</li>
       </ul>
     </div>
     <div class="card">
-      <div class="eyebrow" style="margin-bottom:3pt">Portfolio Optimizer (SciPy HiGHS MILP)</div>
-      <p class="small muted" style="margin:0 0 4pt">Binary slot variables <code>x[i,k] ∈ {0,1}</code> model diminishing returns across 1st, 2nd, and 3rd posts for the top-60 brand-fit candidates (with deterministic greedy fallback):</p>
-      <div style="background:#f5f5f4;border-radius:6pt;padding:5.5pt 8pt;font-family:ui-monospace,monospace;font-size:7.1pt;color:#292524;margin-bottom:4pt">
+      <div class="eyebrow" style="margin-bottom:2pt">Portfolio Optimizer (SciPy HiGHS MILP)</div>
+      <p class="small muted" style="margin:0 0 3pt">Binary slot variables <code>x[i,k] ∈ {0,1}</code> model diminishing returns across 1st, 2nd, and 3rd posts for the top-60 brand-fit candidates (with deterministic greedy fallback):</p>
+      <div style="background:#f5f5f4;border-radius:6pt;padding:4.5pt 7pt;font-family:ui-monospace,monospace;font-size:6.8pt;color:#292524;margin-bottom:3pt">
         max &nbsp;Σ x[i,k] · m[i] · rel[i] · (1+0.15·t[i]) · trust[i] · γ[k]<br/>
         s.t. Σ x[i,k] · price[i] ≤ Budget, &nbsp;spend[i] ≤ cap · Budget<br/>
         &nbsp;&nbsp;&nbsp;&nbsp; γ = [1.00, 0.88, 0.78], &nbsp;avg_eng = Σ(eng·mid)/Σmid
       </div>
-      <p class="small muted" style="margin:0">Where <code>m[i]</code> swaps between predicted <strong>views</strong> and <strong>likes (views × eng_rate)</strong>, and portfolio engagement is weighted by predicted views rather than spend.</p>
+      <p class="small muted" style="margin:0">Where <code>m[i]</code> swaps between predicted <strong>views</strong> and <strong>likes (views × eng_rate)</strong>, and engagement is view-weighted.</p>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" style="padding:6pt 8pt">
     <div class="eyebrow" style="margin-bottom:3pt">Cross-Vertical Live Sanity Verification (<code>test_two_cases.py</code>, ₹10L Each)</div>
-    <table style="margin-bottom:4pt">
+    <table style="margin-bottom:3pt">
       <thead><tr><th>Launch Brief (₹10L Target)</th><th>Spent (Sim)</th><th>Mid Views</th><th>Eng Rate</th><th>Creators Picked &amp; Niches</th></tr></thead>
       <tbody>
         <tr><td><strong>Sunscreen for college students</strong></td><td>₹9,99,100</td><td>10.12M</td><td>6.08%</td><td><strong>9</strong> (Howto &amp; Style, People &amp; Blogs, Youth Comedy — 0 gaming/trailers)</td></tr>
@@ -252,7 +252,7 @@
         <tr><td><strong>Budget 5G smartphone</strong></td><td>₹9,99,400</td><td>11.33M</td><td>5.17%</td><td><strong>9</strong> (8/9 Science &amp; Tech / Education unboxing &amp; phones)</td></tr>
       </tbody>
     </table>
-    <p class="tiny" style="margin:0">Overlap: <strong>0 creators</strong> between Sunscreen &amp; Tech; <strong>1 crossover</strong> (`Creator_1440`, food/lifestyle) between Sunscreen &amp; Fitness—each campaign selects distinct creators, views, engagement, and relevant skipped alternatives.</p>
+    <p class="tiny" style="margin:0">Overlap: <strong>0 creators</strong> between Sunscreen &amp; Tech; <strong>1 crossover</strong> (<code>Creator_1440</code>, food/lifestyle) between Sunscreen &amp; Fitness—each campaign selects distinct rosters, reach, and skipped alternatives.</p>
   </div>
 
   <div class="foot"><span>Spend It Right · EnCode × Live2.ai Problem Statement 2027</span><span>Page 2 / 5</span></div>
@@ -261,11 +261,11 @@
 <!-- ==================== PAGE 3 ==================== -->
 <section class="page">
   <div class="eyebrow">Section 3 · Mandatory Validation Checks #1, #2 &amp; #3</div>
-  <h2 class="serif" style="font-size:18pt;margin-top:2pt">Do The Predictions Work On Unseen Future Posts?</h2>
+  <h2 class="serif" style="font-size:17pt;margin-top:2pt">Do The Predictions Work On Unseen Future Posts?</h2>
   <hr class="rule" />
 
-  <div class="eyebrow" style="margin-bottom:4pt">Check 1 &amp; 2A · Full Temporal Holdout Benchmark (14,140 Unseen Future Posts, Zero Overlap)</div>
-  <table style="margin-bottom:8pt">
+  <div class="eyebrow" style="margin-bottom:3pt">Check 1 &amp; 2A · Full Temporal Holdout Benchmark (14,140 Unseen Future Posts, Zero Overlap)</div>
+  <table style="margin-bottom:7pt">
     <thead>
       <tr><th>Model</th><th>Log MAE ↓</th><th>Log RMSE ↓</th><th>Spearman ↑</th><th>Within 2× ↑</th><th>Raw Views MAE ↓</th></tr>
     </thead>
@@ -280,7 +280,7 @@
     </tbody>
   </table>
 
-  <div class="grid2" style="margin-bottom:8pt">
+  <div class="grid2" style="margin-bottom:7pt">
     <div>
       <div class="eyebrow" style="margin-bottom:3pt">Check 2B · Same-Sample LLM Baseline (n = 120 Posts)</div>
       <table>
@@ -291,7 +291,7 @@
           <tr><td>Baseline B: Gemini 3.5 Flash-Lite Guess</td><td>0.5781</td><td>0.8224</td></tr>
         </tbody>
       </table>
-      <p class="tiny" style="margin:3pt 0 0">Note: 39 of 40 sampled posts matched post-join (reported honestly as n=120). Recent Avg slightly edged Spearman on this tiny slice, while our Ensemble beat both on Log MAE (`0.6738`) and swept all 4 metrics on full `n=14,140`.</p>
+      <p class="tiny" style="margin:3pt 0 0">Tested on 120 unseen future posts. Gemini echoed the 5-post moving average (<code>0.5781</code>), while our 3-model ensemble beat both on Log MAE (<code>0.5359</code>) and Spearman (<code>0.8557</code>).</p>
     </div>
     <div>
       <div class="eyebrow" style="margin-bottom:3pt">Check 3 · 80% Confidence Interval Calibration</div>
@@ -305,21 +305,21 @@
           <tr><td>High-history (&gt;5 posts, n=13,944)</td><td>80.0%</td><td>77.1%</td></tr>
         </tbody>
       </table>
-      <p class="tiny" style="margin:3pt 0 0">Creator-mean views fall inside the serving interval <strong>82.7%</strong> of the time. Worst 10% residuals start at 1.15 log units (~3.2× off) from viral breakouts.</p>
+      <p class="tiny" style="margin:3pt 0 0">Creator-mean views fall inside the serving interval <strong>82.7%</strong> of the time. Worst 10% residuals start at 1.15 log units (~3.2× off).</p>
     </div>
   </div>
 
-  <div class="card" style="padding:6pt">
-    <div class="eyebrow" style="margin-bottom:3pt">PyTorch GPU Convergence, Unseen Scatter, Calibration &amp; Uncapped ₹10L Backtest</div>
-    <img src="backend/data/artifacts/validation_dashboard.png" alt="Validation Dashboard" style="width:100%;max-height:99mm;object-fit:contain;display:block;border-radius:4pt" />
-    <p class="tiny" style="margin:3pt 0 0;text-align:center">Figure 1: Direct output from Kaggle Tesla T4 training (early stopping saved best validation pinball loss 0.1550 before mild overfitting past epoch 13).</p>
+  <div class="card" style="padding:5pt">
+    <div class="eyebrow" style="margin-bottom:2pt">PyTorch GPU Convergence, Unseen Scatter, Calibration &amp; Uncapped ₹10L Backtest</div>
+    <img src="backend/data/artifacts/validation_dashboard.png" alt="Validation Dashboard" style="width:100%;max-height:92mm;object-fit:contain;display:block;border-radius:4pt" />
+    <p class="tiny" style="margin:3pt 0 0;text-align:center">Figure 1: Generated from Kaggle Tesla T4 training run (early stopping saved best validation pinball loss 0.1550 before mild overfitting past epoch 13).</p>
   </div>
 
-  <div class="card" style="margin-top:7pt;background:#f5f5f4">
+  <div class="card" style="margin-top:6pt;background:#f5f5f4">
     <div class="eyebrow">Real Single-Post Win &amp; Honest Failure Case</div>
-    <div class="grid2 small" style="margin-top:2.5pt">
-      <div><strong>Win — <code>Creator_1985</code> (Music):</strong> Recent 5-post avg predicted <strong>4.58M</strong>. PyTorch predicted a drop to <strong>665K</strong>. Actual unseen future post: <strong>146K</strong> — avoided a 4.4M-view error.</div>
-      <div><strong>Honest Miss — <code>Creator_0572</code> (Entertainment):</strong> Baseline <strong>2.71M</strong>, PyTorch <strong>2.60M</strong> (CI 1.54M–4.39M). Actual unseen post: <strong>27.71M</strong> — unpredictable 10× viral outlier.</div>
+    <div class="grid2 small" style="margin-top:2pt">
+      <div><strong>Win — <code>Creator_1985</code> (Music):</strong> Recent 5-post avg predicted <strong>4.58M</strong>. PyTorch predicted a drop to <strong>665K</strong>. Actual unseen post: <strong>146K</strong> — avoided a 4.4M error.</div>
+      <div><strong>Honest Miss — <code>Creator_0572</code> (Entertainment):</strong> Baseline <strong>2.71M</strong>, PyTorch <strong>2.60M</strong> (CI 1.54M–4.39M). Actual post: <strong>27.71M</strong> — unpredictable 10× viral outlier.</div>
     </div>
   </div>
 
@@ -329,12 +329,12 @@
 <!-- ==================== PAGE 4 ==================== -->
 <section class="page">
   <div class="eyebrow">Section 4 · Check #4 Backtest, Ablation &amp; Auxiliary Agents</div>
-  <h2 class="serif" style="font-size:18pt;margin-top:2pt">Does The Plan Beat Simple Baselines On Future Outcomes?</h2>
+  <h2 class="serif" style="font-size:17pt;margin-top:2pt">Does The Plan Beat Simple Baselines On Future Outcomes?</h2>
   <hr class="rule" />
 
-  <div class="grid2" style="margin-bottom:8pt">
+  <div class="grid2" style="margin-bottom:7pt">
     <div class="card">
-      <div class="eyebrow" style="margin-bottom:4pt">Uncapped ₹10L Backtest &amp; Ablation Proof</div>
+      <div class="eyebrow" style="margin-bottom:3pt">Uncapped ₹10L Backtest &amp; Ablation Proof</div>
       <table>
         <thead><tr><th>Portfolio (Same ₹10L, Same Prices)</th><th>Spent</th><th>Real Views</th></tr></thead>
         <tbody>
@@ -342,11 +342,11 @@
           <tr><td>Biggest-Reach Baseline (3 creators)*</td><td>₹9,98,000</td><td>164.36M</td></tr>
         </tbody>
       </table>
-      <p class="small" style="margin:5pt 0 0"><strong>+11.2% more real views for ₹15,500 less spend.</strong><br/><strong>Ablation Proof:</strong> Swapping Influencer Intel predictions for flat historical averages shifts <strong>29.0% of the budget</strong> — proving the trained model directly drives allocation.</p>
-      <p class="tiny" style="margin:3pt 0 0">*Trending CSV omits subscriber counts (0/1,438 non-null); baseline ranks by highest pre-cutoff historical views as a proxy for familiar mega-channels.</p>
+      <p class="small" style="margin:4pt 0 0"><strong>+11.2% more real views for ₹15,500 less spend.</strong><br/><strong>Ablation Proof:</strong> Swapping Influencer Intel predictions for flat averages shifts <strong>29.0% of the budget</strong> — proving the trained model drives allocation.</p>
+      <p class="tiny" style="margin:2.5pt 0 0">*Trending CSV omits subscriber counts (0/1,438 non-null); baseline ranks by highest pre-cutoff historical views as a proxy.</p>
     </div>
     <div class="card">
-      <div class="eyebrow" style="margin-bottom:4pt">Smooth-CPM Serving Optimizer Backtest (Diversified)</div>
+      <div class="eyebrow" style="margin-bottom:3pt">Smooth-CPM Serving Optimizer Backtest (Diversified)</div>
       <table>
         <thead><tr><th>Budget</th><th>AI Co-Pilot (Real)</th><th>Top-Reach Base</th><th>Lift</th></tr></thead>
         <tbody>
@@ -358,12 +358,12 @@
           <tr class="best"><td>₹15.0L (28% cap)</td><td>161.42M (14)</td><td>49.48M (5)</td><td>+226.2%</td></tr>
         </tbody>
       </table>
-      <p class="tiny" style="margin:3pt 0 0">Smooth power-law simulated pricing eliminated our initial ₹3.5L price ceiling cliff, delivering smooth scaling (`73.6M → 161.4M`) and consistent lifts across all 6 budgets.</p>
+      <p class="tiny" style="margin:2.5pt 0 0">Smooth power-law CPM pricing eliminated our initial ₹3.5L ceiling cliff, delivering smooth scaling (<code>73.6M → 161.4M</code>) across all 6 budgets.</p>
     </div>
   </div>
 
-  <div class="eyebrow" style="margin-bottom:4pt">Initial Capped-₹3.5L ₹10L Audit (Why We Added Diversification &amp; Smooth Pricing)</div>
-  <table style="margin-bottom:8pt">
+  <div class="eyebrow" style="margin-bottom:3pt">Initial Capped-₹3.5L ₹10L Audit (Why We Added Diversification &amp; Smooth Pricing)</div>
+  <table style="margin-bottom:6pt">
     <thead><tr><th>Creator ID</th><th>Category</th><th>Audit Status</th><th>Posts</th><th>Spend (Sim)</th><th>Pred Mid / Post</th><th>Actual Avg / Post</th><th>Actual Total</th></tr></thead>
     <tbody>
       <tr><td><code>Creator_0183</code></td><td>Entertainment</td><td>normal</td><td>2</td><td>₹1,98,200</td><td>642,560</td><td>699,077</td><td>1,398,154</td></tr>
@@ -373,23 +373,23 @@
       <tr><td><code>Creator_1812</code></td><td>Music</td><td>normal</td><td>1</td><td>₹86,400</td><td>296,200</td><td>1,093,954</td><td>1,093,954</td></tr>
     </tbody>
   </table>
-  <p class="small muted" style="margin:-4pt 0 9pt"><strong>Key lesson:</strong> Excluding <code>Creator_1665</code>’s breakout, the other 4 picks predicted 3.31M vs <strong>3.63M actual views</strong>, and capping flagged <code>Creator_1745</code> to 1 post limited downside (−46%). Re-testing under the fixed `₹3.5L`-capped `optimizer.py` earlier also exposed a `-38.1%` miss at `₹4L` (`1.73M vs 2.80M`) and `16×` cliff at `₹12.5L`, which prompted replacing the `₹3.5L` cap with smooth power-law CPM pricing above.</p>
+  <p class="small muted" style="margin:0 0 7pt"><strong>Key lesson:</strong> Excluding <code>Creator_1665</code>’s breakout, the other 4 picks predicted 3.31M vs <strong>3.63M actual views</strong>, and capping flagged <code>Creator_1745</code> limited downside (−46%). Re-testing under the fixed <code>₹3.5L</code>-capped <code>optimizer.py</code> exposed a <code>−38.1%</code> miss at <code>₹4L</code> and <code>16×</code> cliff at <code>₹12.5L</code>, prompting our smooth power-law CPM upgrade above.</p>
 
-  <div class="grid3" style="margin-bottom:9pt">
+  <div class="grid3" style="margin-bottom:7pt">
     <div class="card">
       <div class="eyebrow">Engagement Rate Model</div>
-      <div style="font-size:15pt;font-weight:600;margin:2pt 0;font-variant-numeric:tabular-nums">0.8893 <span class="tiny">Spearman</span></div>
-      <p class="small muted" style="margin:0">LightGBM predicting <code>like_rate %</code> beats recent average baseline: Log MAE <strong>0.1671 vs 0.1699</strong> (+1.6%), Spearman 0.8893 vs 0.8875. Live objective switches genuinely reshuffle the roster.</p>
+      <div style="font-size:14pt;font-weight:600;margin:2pt 0;font-variant-numeric:tabular-nums">0.8893 <span class="tiny">Spearman</span></div>
+      <p class="small muted" style="margin:0">LightGBM predicting <code>like_rate %</code> beats baseline: Log MAE <strong>0.1671 vs 0.1699</strong> (+1.6%), Spearman 0.8893 vs 0.8875. Live switches reshuffle the roster.</p>
     </div>
     <div class="card">
       <div class="eyebrow">Auditor Injection Validation</div>
-      <div style="font-size:15pt;font-weight:600;margin:2pt 0;font-variant-numeric:tabular-nums">0.8629 <span class="tiny">ROC-AUC</span></div>
-      <p class="small muted" style="margin:0">With no ground-truth fraud labels, we injected 4 synthetic anomaly modes into 150 normal creators. <code>IsolationForest</code> achieved <strong>78.0% recall @ 10% FPR</strong>.</p>
+      <div style="font-size:14pt;font-weight:600;margin:2pt 0;font-variant-numeric:tabular-nums">0.8629 <span class="tiny">ROC-AUC</span></div>
+      <p class="small muted" style="margin:0">With no ground-truth fraud labels, we injected 4 synthetic anomaly modes into 150 normal creators. <code>IsolationForest</code> hit <strong>78.0% recall @ 10% FPR</strong>.</p>
     </div>
     <div class="card">
       <div class="eyebrow">Trend Scout Honesty</div>
-      <div style="font-size:15pt;font-weight:600;margin:2pt 0;font-variant-numeric:tabular-nums">42.3% <span class="tiny">dir acc</span></div>
-      <p class="small muted" style="margin:0">Complete-week fix lifted category v2 direction acc from 26.7% → <strong>46.2%</strong>; 35 micro-niches hit 42.3%. Because macro timing is noisy, trend weight is damped to <strong>0.15×</strong>.</p>
+      <div style="font-size:14pt;font-weight:600;margin:2pt 0;font-variant-numeric:tabular-nums">42.3% <span class="tiny">dir acc</span></div>
+      <p class="small muted" style="margin:0">Complete-week fix lifted category dir acc from 26.7% → <strong>46.2%</strong>; 35 micro-niches hit 42.3%. Macro timing is noisy, so trend weight is damped to <strong>0.15×</strong>.</p>
     </div>
   </div>
 
@@ -404,7 +404,7 @@
         <tr><td><code>Creator_1877</code></td><td>39</td><td>12.8%</td><td>+2.6σ</td><td>+10.0σ</td><td>Unusual comment-to-view ratio spike on prior post.</td></tr>
       </tbody>
     </table>
-    <p class="tiny" style="margin:3pt 0 0">All IDs anonymized; flags prompt human review before spending and are never accusations of fraud or bots.</p>
+    <p class="tiny" style="margin:2.5pt 0 0">All IDs anonymized; flags prompt human review before spending and are never accusations of fraud or bots.</p>
   </div>
 
   <div class="foot"><span>Spend It Right · EnCode × Live2.ai Problem Statement 2027</span><span>Page 4 / 5</span></div>
@@ -413,67 +413,71 @@
 <!-- ==================== PAGE 5 ==================== -->
 <section class="page">
   <div class="eyebrow">Section 5 · Live Verification, Hardening &amp; Honest Limits</div>
-  <h2 class="serif" style="font-size:18pt;margin-top:2pt">From Static Predictions To A Hardened, Trustworthy Colleague</h2>
+  <h2 class="serif" style="font-size:17pt;margin-top:2pt">From Static Predictions To A Hardened, Trustworthy Colleague</h2>
   <hr class="rule" />
 
-  <div class="card" style="margin-bottom:9pt">
-    <div class="eyebrow" style="margin-bottom:4pt">Live Production QA &amp; Adversarial Audit Fixes (Verified on Render + Vercel)</div>
+  <div class="card" style="margin-bottom:7pt">
+    <div class="eyebrow" style="margin-bottom:3pt">Live Production QA &amp; Automated Tests (<code>pytest 5/5</code> + Live Vercel/Render QA)</div>
     <table>
-      <thead><tr><th style="width:24%">Check / Scenario</th><th style="width:64%">Verified Behavior on Live Production Deployment</th><th style="width:12%">Status</th></tr></thead>
+      <thead><tr><th style="width:24%">Check / Scenario</th><th style="width:64%">Verified Behavior on Production &amp; Automated Test Suite</th><th style="width:12%">Status</th></tr></thead>
       <tbody>
-        <tr><td><strong>1. Health &amp; Failover</strong></td><td><code>1,438 creators</code> · multi-key Gemini failover · stripped sensitive key metadata from <code>/health</code></td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
-        <tr><td><strong>2. Human Intake</strong></td><td>Reads user turns only (fixes AI-echo bug); handles <code>lakhs</code>/<code>crores</code>; ignores <code>"under ₹15,000"</code> &amp; <code>"20L backpack"</code></td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
-        <tr><td><strong>3. Cross-Brand Fit</strong></td><td>Sunscreen (`₹9.99L`, `6.08%` eng) vs Fitness (`₹9.99L`, `4.02%`) vs Tech (`₹9.99L`, `5.17%`) pick distinct topic-matched rosters</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
-        <tr><td><strong>4. Live Pushback &amp; Slider</strong></td><td><code>₹10L → ₹6L</code> cut (`₹5,99,600`), engagement switch (`roster_changed=true`), fixed slider <code>before_budget</code> diff</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
-        <tr><td><strong>5. Why Not &amp; Ethics</strong></td><td>Campaign-relevant skipped chips; truthful cap/off-topic reasons; refuses scammer labels &amp; view guarantees</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
-        <tr><td><strong>6. Security &amp; Reliability</strong></td><td>Locked CORS to Vercel/localhost; 45 req/min rate limit; CSP/Frame/Nosniff headers; no silent offline masquerading</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>1. Health &amp; Failover</strong></td><td><code>1,438 creators</code> · multi-key Gemini failover · stripped sensitive metadata from <code>/health</code></td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>2. Human Intake</strong></td><td>Reads user turns only (fixes AI-echo bug); parses <code>lakhs</code>/<code>crores</code>; ignores <code>"under ₹15,000"</code> &amp; <code>"20L backpack"</code></td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>3. Cross-Brand Fit</strong></td><td>Sunscreen (<code>6.08%</code> eng) vs Fitness (<code>4.02%</code>) vs Tech (<code>5.17%</code>) pick distinct topic-matched rosters</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>4. Sticky Pin/Drop &amp; Sim</strong></td><td>Sticky <code>pinned_ids</code>/<code>excluded_ids</code> survive budget cuts; live LightGBM <code>/api/simulate</code> predicts custom titles</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>5. Why Not &amp; Ethics</strong></td><td>Relevant skipped chips; truthful cap/off-topic reasons; refuses scammer labels &amp; view guarantees</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
+        <tr><td><strong>6. Security &amp; Reliability</strong></td><td>Locked CORS to Vercel/localhost; 45 req/min rate limit; security headers; no silent offline masquerading</td><td><span class="pill pill-ok" style="margin:0">PASS</span></td></tr>
       </tbody>
     </table>
-    <p class="tiny" style="margin:4pt 0 0"><strong>Critical issues caught &amp; resolved during teammate + Playwright testing:</strong> (1) Removed silent 5-creator fallback on timeouts; (2) pruned MILP to top-60 + greedy fallback to beat Render 0.1-CPU timeouts; (3) extracted <code>creator_topics.json</code> so skincare/fitness/tech select true niche creators; (4) rotated exposed git history key &amp; gated <code>?qa=1</code>.</p>
+    <p class="tiny" style="margin:3pt 0 0"><strong>Critical fixes applied from teammate &amp; Playwright testing:</strong> Removed silent 5-creator fallback on timeouts; pruned MILP to top-60 + greedy fallback for Render 0.1-CPU; extracted <code>creator_topics.json</code> for true niche relevance; rotated exposed key &amp; gated <code>?qa=1</code>.</p>
   </div>
 
-  <div class="grid2" style="margin-bottom:9pt">
+  <div class="grid2" style="margin-bottom:7pt">
     <div class="card">
-      <div class="eyebrow" style="margin-bottom:4pt">Honest Limitations &amp; Caveats</div>
+      <div class="eyebrow" style="margin-bottom:3pt">Honest Limitations &amp; Caveats</div>
       <ul class="small">
-        <li><strong>Trending-only bias:</strong> <code>IN_youtube_trending_data.csv</code> only contains videos that trended; regular/flop uploads are absent, pushing predicted view scales upward.</li>
+        <li><strong>Trending-only bias:</strong> <code>IN_youtube_trending_data.csv</code> only contains videos that trended; regular/flop uploads are absent, pushing predicted reach upward.</li>
         <li><strong>Snapshot metrics:</strong> Cumulative views at trending capture date rather than fixed T+7d horizons (minor leakage caveat disclosed).</li>
-        <li><strong>No subscriber counts:</strong> <code>followers_snapshot</code> is <code>0/1,438</code> non-null; baseline proxies by highest pre-cutoff historical views.</li>
-        <li><strong>Simulated pricing:</strong> Fees follow a deterministic power-law CPM model from train medians; real negotiated rates vary.</li>
+        <li><strong>No subscriber counts:</strong> <code>followers_snapshot</code> is <code>0/1,438</code> non-null; baseline proxies via highest pre-cutoff historical views.</li>
+        <li><strong>Simulated pricing:</strong> Fees follow a power-law CPM model from train medians; real negotiated rates vary.</li>
         <li><strong>Unlabeled anomalies:</strong> Auditor validation uses synthetic spike injection (<code>0.8629</code> AUC); flags prompt review, never prove bots.</li>
-        <li><strong>Precomputed serving:</strong> Production backend serves precomputed 3-family ensemble test outputs rather than running PyTorch live on 512MB RAM.</li>
+        <li><strong>Precomputed serving:</strong> Production backend serves precomputed 3-family ensemble outputs for the roster while <code>/api/simulate</code> runs live LightGBM inference.</li>
       </ul>
     </div>
     <div class="card">
-      <div class="eyebrow" style="margin-bottom:4pt">Post-Hackathon Roadmap</div>
+      <div class="eyebrow" style="margin-bottom:3pt">Post-Hackathon Roadmap</div>
       <ul class="small">
         <li><strong>Non-trending creator ingestion:</strong> Pull full channel upload histories via YouTube Data API v3 for unbiased distributions and real subscriber counts.</li>
-        <li><strong>Fixed T+24h / T+7d tracking:</strong> Eliminate trending-snapshot timing drift completely with scheduled post-upload snapshots.</li>
-        <li><strong>Platform-agnostic adapters:</strong> Our clean CSV schema plugs directly into Instagram Reels or Shorts without redesigning the 3 agents.</li>
-        <li><strong>Live embedding brand scorer:</strong> Serve quantized ONNX MiniLM embeddings on backend to match arbitrary product briefs directly against <code>creator_brand_embeddings.pkl</code>.</li>
+        <li><strong>Fixed T+24h / T+7d tracking:</strong> Eliminate trending-snapshot timing drift with scheduled post-upload snapshots.</li>
+        <li><strong>Platform-agnostic adapters:</strong> Our standardized CSV schema plugs directly into Instagram Reels or Shorts without redesigning the 3 agents.</li>
+        <li><strong>Live embedding brand scorer:</strong> Serve quantized ONNX MiniLM embeddings on backend to match arbitrary briefs directly against <code>creator_brand_embeddings.pkl</code>.</li>
       </ul>
     </div>
   </div>
 
   <div class="card" style="background:#fff">
-    <div class="eyebrow" style="margin-bottom:4pt">Reproducibility &amp; Submission Links</div>
+    <div class="eyebrow" style="margin-bottom:3pt">Reproducibility, Team (Auth2AI) &amp; Links</div>
     <div class="grid2 small">
       <div>
-        <strong>1. ML Training &amp; Upgrades:</strong> Kaggle Tesla T4 run (PyTorch Multi-Quantile NN, LightGBM, Trend Scout, Auditor) + local <code>ml_upgrade_pack.py</code> (CatBoost, Engagement model, SHAP, 35 micro-niches, Auditor AUC) + <code>build_creator_topics.py</code>.<br/>
-        <strong>2. LLM Baseline B:</strong> <code>python backend/run_llm_baseline.py</code> (39 unseen posts).
+        <strong>1. ML Pipeline:</strong> Kaggle T4 run + <code>training/ml_upgrade_pack.py</code> + <code>backend/scripts/build_creator_topics.py</code> + <code>run_llm_baseline.py</code>.<br/>
+        <strong>2. Team:</strong> <strong>Darahas Thandra</strong> (Creator &amp; Lead Engineer) · <strong>Hasita Devaraju</strong> (QA Testing &amp; Review).
       </div>
       <div>
-        <strong>3. Run Locally:</strong><br/>
-        <code>cd backend &amp;&amp; pip install -r requirements.txt &amp;&amp; uvicorn main:app --port 8000</code><br/>
+        <strong>3. Run Locally:</strong> <code>cd backend &amp;&amp; python -m pytest -v &amp;&amp; uvicorn main:app --port 8000</code><br/>
         <code>cd SpendItRight-frontend &amp;&amp; npm install &amp;&amp; npm run dev</code><br/>
-        <strong>4. Automated Checks:</strong> <code>verify_disk.py</code> · <code>test_two_cases.py</code> · <code>recheck_p0.py</code>
+        <strong>Ethics:</strong> Public accounts only · anonymized · zero contact · simulated fees labeled.
       </div>
     </div>
   </div>
 
-  <div style="margin-top:11pt;text-align:center">
-    <p class="serif muted" style="font-size:10.2pt;margin:0">“Not a search engine. Not a chatbot. A measurable, honest campaign strategist.”</p>
-    <p class="tiny" style="margin:3pt 0 0">Live: https://spend-it-right-two.vercel.app/ · API: https://spenditright.onrender.com/health · Repo: https://github.com/darahas476-ux/SpendItRight</p>
+  <div style="margin-top:9pt;text-align:center">
+    <p class="serif muted" style="font-size:10pt;margin:0">“Not a search engine. Not a chatbot. A measurable, honest campaign strategist.”</p>
+    <p class="tiny" style="margin:2.5pt 0 0">
+      <a href="https://spend-it-right-two.vercel.app/">Live App</a> ·
+      <a href="https://github.com/darahas476-ux/SpendItRight">GitHub Repo</a> ·
+      <a href="https://github.com/darahas476-ux/SpendItRight/raw/main/demo.mp4">Demo Video</a> ·
+      <a href="https://spenditright.onrender.com/health">API Health</a>
+    </p>
   </div>
 
   <div class="foot"><span>Spend It Right · EnCode × Live2.ai Problem Statement 2027</span><span>Page 5 / 5</span></div>
@@ -481,6 +485,3 @@
 
 </body>
 </html>
-'@ | Set-Content "report.html" -Encoding UTF8
-
-Start-Process "$PWD\report.html"
