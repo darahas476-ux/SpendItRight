@@ -7,11 +7,11 @@
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
   body { margin: 0; background: #e7e5e4; color: #1c1917; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; font-size: 8.3pt; line-height: 1.33; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { width: 210mm; height: 297mm; margin: 8mm auto; background: #faf9f7; padding: 10mm 13mm 14mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+  .page { width: 210mm; height: 297mm; margin: 8mm auto; background: #faf9f7; padding: 10mm 13mm 14mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; box-shadow: none; }
   .page:last-child { page-break-after: auto; break-after: auto; }
   @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; } }
 
-  h1, h2, h3 { margin: 0; font-weight: 500; color: #141413; }
+  h1, h2, h3 { margin: 0; font-weight: 600; color: #111111; }
   .serif { font-family: Georgia, "Times New Roman", serif; }
   .eyebrow { font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; color: #78716c; font-weight: 600; }
   .rule { border: 0; border-top: 1px solid #d6d3d1; margin: 6pt 0 8pt; }
@@ -64,17 +64,25 @@ img{max-height:82mm!important}
     <p class="serif muted" style="font-size:11.5pt;margin:3pt 0 0">An AI-Native Co-Pilot for Planning Creator Campaigns Before Money Is Spent</p>
   </div>
 
-  <div class="card" style="margin-top:8pt;background:#f5f5f4;padding:6pt 9pt;font-size:7.3pt;line-height:1.5">
-    <strong>Live Prototype:</strong> <a href="https://spend-it-right-two.vercel.app/" style="color:#047857">spend-it-right-two.vercel.app</a> &nbsp;|&nbsp;
-    <strong>GitHub Repo:</strong> <a href="https://github.com/darahas476-ux/SpendItRight">github.com/darahas476-ux/SpendItRight</a> &nbsp;|&nbsp;
-    <strong>2-Min Demo:</strong> <a href="https://github.com/darahas476-ux/SpendItRight/raw/main/demo.mp4" style="color:#7c3aed">Watch 1080p60 demo.mp4</a> <em>(+ in ZIP)</em><br/>
-    <strong>API Health:</strong> <a href="https://spenditright.onrender.com/health" style="color:#57534e">spenditright.onrender.com/health</a> &nbsp;|&nbsp;
-    <strong>Team Auth2AI:</strong> Darahas Thandra (Creator &amp; Lead Engineer) &amp; Hasita Devaraju (QA &amp; Review)
-  </div>
+  <table style="margin-top:8pt;margin-bottom:8pt;font-size:7.6pt;background:#f5f5f4">
+    <tbody>
+      <tr>
+        <td style="width:50%"><strong>Live Prototype:</strong> <a href="https://spend-it-right-two.vercel.app/" style="color:#047857">spend-it-right-two.vercel.app</a></td>
+        <td style="width:50%"><strong>GitHub Repo:</strong> <a href="https://github.com/darahas476-ux/SpendItRight">github.com/darahas476-ux/SpendItRight</a></td>
+      </tr>
+      <tr>
+        <td><strong>2-Min Demo:</strong> <a href="https://github.com/darahas476-ux/SpendItRight/raw/main/demo.mp4" style="color:#6d28d9">Watch 1080p60 demo.mp4</a></td>
+        <td><strong>API Health:</strong> <a href="https://spenditright.onrender.com/health" style="color:#374151">spenditright.onrender.com/health</a></td>
+      </tr>
+      <tr>
+        <td colspan="2"><strong>Team Auth2AI:</strong> Darahas Thandra (Creator &amp; Lead Engineer) &nbsp;·&nbsp; Hasita Devaraju (QA Testing &amp; Review)</td>
+      </tr>
+    </tbody>
+  </table>
 
   <hr class="rule" />
 
-  <div style="margin:0 0 8pt;font-size:8.9pt;line-height:1.42">
+  <div style="margin:0 0 8pt;font-size:8.9pt;line-height:1.42;color:#111111">
 <div><strong>Problem:</strong> Brands pick creators on follower counts and guesswork.</div>
 <div><strong>Solution:</strong> State a goal in plain words and get a budgeted creator plan with 80% view ranges that you can challenge live.</div>
 <div><strong>Proof:</strong> Lower error than a 5-post average on 14,140 future posts, and 82.1% more real views than a top-reach baseline in a simulated-price &#8377;10L backtest.</div>
