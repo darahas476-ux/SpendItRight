@@ -7,7 +7,7 @@
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
   body { margin: 0; background: #e7e5e4; color: #1c1917; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; font-size: 8.3pt; line-height: 1.33; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { width: 210mm; height: 297mm; margin: 8mm auto; background: #faf9f7; padding: 10mm 13mm 14mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; box-shadow: none; }
+  .page { width: 210mm; height: 297mm; margin: 8mm auto; background: #ffffff; padding: 14mm 14mm 14mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; box-shadow: none; }
   .page:last-child { page-break-after: auto; break-after: auto; }
   @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; } }
 
@@ -40,15 +40,22 @@
   a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
 </style>
 <style>
-.page{padding:9mm 13mm 14mm}
-body{font-size:8.45pt;line-height:1.36}
-.small{font-size:7.55pt;line-height:1.35}
-.tiny{font-size:6.8pt;color:#57534e}
-h2{color:#0f3d5c}
-.eyebrow{color:#0f5e8c}
-th{background:#eaf2f7}
-tr.best td{background:#e8f5ee}
-img{max-height:82mm!important}
+@page { size: A4; margin: 0; }
+.page { background: #ffffff !important; padding: 13mm 14mm 14mm !important; }
+body { background: #ffffff !important; color: #111111 !important; font-size: 8.1pt !important; line-height: 1.30 !important; }
+h1, h2, h3 { color: #0f3d5c !important; }
+.eyebrow { color: #0f5e8c !important; }
+.small { font-size: 7.15pt !important; line-height: 1.28 !important; }
+.tiny { font-size: 6.5pt !important; color: #44403c !important; line-height: 1.24 !important; }
+.rule { margin: 4.5pt 0 6pt !important; }
+.card { padding: 5.5pt 8pt !important; margin-bottom: 6pt !important; background: #ffffff !important; }
+.grid2, .grid3, .grid4 { gap: 6pt !important; margin-bottom: 6pt !important; }
+table { font-size: 7.05pt !important; margin-bottom: 5pt !important; }
+th { background: #eaf2f7 !important; padding: 3pt 5pt !important; }
+td { padding: 2.6pt 5pt !important; }
+tr.best td { background: #e8f5ee !important; }
+img { max-height: 76mm !important; }
+.foot { bottom: 10mm !important; left: 14mm !important; right: 14mm !important; color: #57534e !important; }
 </style></head>
 <body>
 
